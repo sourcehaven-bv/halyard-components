@@ -1,0 +1,24 @@
+{
+  "name": "Colour field",
+  "group": "inputs",
+  "status": "built",
+  "covers": "Components: input type halyard-components.color, #rrggbb with a picker (vocabulary 18).",
+  "check": "ok",
+  "outline": "# Palette\n  - Accent: #2f6feb\n  - Danger: #d1242f\n",
+  "page": {
+    "halyard": "2.0",
+    "path": "/w/input-colour",
+    "title": "Colour field",
+    "position": "p1",
+    "blocks": [
+      {"id": "in:accent", "type": "halyard.input@1", "label": "Accent", "props": {"name": "accent", "input": "halyard-components.color", "value": "#2f6feb", "pattern": "#[0-9a-fA-F]{6}"}},
+      {"id": "in:danger", "type": "halyard.input@1", "label": "Danger", "props": {"name": "danger", "input": "halyard-components.color", "value": "#d1242f", "pattern": "#[0-9a-fA-F]{6}"}}
+    ],
+    "markup": [
+      {"id": "form:f", "kind": "halyard.form@1", "label": "Palette", "start": "in:accent", "end": "in:danger"}
+    ],
+    "actions": [
+      {"id": "save", "kind": "submit", "label": "Save", "form": "form:f", "scope": {"level": "markup", "target": "form:f"}, "weight": "main"}
+    ]
+  }
+}

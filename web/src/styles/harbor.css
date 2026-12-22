@@ -1,0 +1,506 @@
+/*
+ * The Harbor theme: the look of the Harbor design. Inter at 14 px, 12 px grey
+ * labels over square fields, light-blue main buttons, a flat sidebar and a
+ * grey rule under the open tab. Put class `hy-harbor` on the root element to
+ * use it. It changes looks only: a page draws the same parts with or without
+ * it, and light and dark still follow `light`, `dark` and the system.
+ */
+:root.hy-harbor {
+  --rl-font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --rl-font-size-xs: 12px;
+  --rl-font-size-sm: 13px;
+  --rl-font-size-md: 14px;
+  --rl-font-size-lg: 16px;
+  --rl-font-size-xl: 18px;
+  --rl-radius-md: 4px;
+  --rl-control-height: 36px;
+  --rl-sidebar-width: 288px;
+  --rl-color-accent: #6696f5;
+  --rl-color-accent-hover: #4f84f2;
+  --rl-color-focus: #4f84f2;
+  /* Grey of labels, closed tabs and step names: #74798b keeps 4.5:1 on white, where the design's #8f929c does not. */
+  --hya-label: #74798b;
+  --hya-line: #74798b;
+  --hy-step-mark: 23px;
+  --hy-font: var(--rl-font-size-md) / 22px var(--rl-font-family);
+}
+/* In dark, labels and rules take the dark tokens. */
+html.hy-harbor.dark { --hya-label: var(--rl-color-text-subtle); --hya-line: var(--rl-color-text-muted); }
+@media (prefers-color-scheme: dark) {
+  html.hy-harbor:not(.light) { --hya-label: var(--rl-color-text-subtle); --hya-line: var(--rl-color-text-muted); }
+}
+
+/* Header: a plain title, a small status pill, no rule under it. */
+.hy-harbor halyard-app .hy-header { border-bottom: 0; padding: 12px var(--hy-gutter) 0; min-height: 52px; }
+.hy-harbor halyard-app .hy-header .hy-title { font-size: 18px; font-weight: 500; line-height: 24px; }
+.hy-harbor halyard-app .hy-fact-pill { padding: 0 8px; font-size: 12px; line-height: 20px; font-weight: 500; gap: 6px; }
+.hy-harbor halyard-app .hy-fact-pill[class*="hy-tone-"]::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+/* A surface@1 pill in the page, such as a status after a version: as small as the header pill. */
+.hy-harbor halyard-app .hy-decor-box.hy-surface--pill { padding: 0 8px; font-size: 12px; line-height: 20px; font-weight: 400; }
+.hy-harbor halyard-app .hy-header summary.hy-menu-text { min-height: 36px; padding: 0 12px; font-size: 14px; font-weight: 500; border-radius: 4px; }
+.hy-harbor halyard-app .hy-screen > .hy-page { padding-top: 12px; }
+
+/* Tabs: grey labels, the open one dark with a dark rule; the bar's rule runs the width of the page. */
+.hy-harbor .hy-tab-bar { gap: 16px; border-bottom-color: var(--rl-color-border); }
+/* A page's own tab bar runs its rule the width of the page. */
+.hy-harbor .hy-screen > .hy-page .hy-tab-bar:not(.hy-tab-panel .hy-tab-bar, .hy-placed .hy-tab-bar) { margin: 0 calc(-1 * var(--hy-gutter)); padding: 0 var(--hy-gutter); }
+.hy-harbor .hy-tab { padding: 3px 8px 8px; font-size: 14px; font-weight: 500; line-height: 22px; color: var(--hya-label); }
+.hy-harbor .hy-tab:hover, .hy-harbor .hy-tab--open { color: var(--rl-color-text); }
+.hy-harbor .hy-tab--open { border-bottom-color: var(--hya-line); }
+.hy-harbor .hy-tabs { gap: 24px; }
+
+/* Steps: the bar alone, as in the design; the block's label stays the group's accessible name. */
+.hy-harbor .hy-item .hy-steps-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hy-harbor .hy-step { color: var(--hya-label); font-size: 14px; font-weight: 500; }
+.hy-harbor .hy-step--current { color: var(--rl-color-text); font-weight: 600; }
+.hy-harbor .hy-step-mark { border: 1px solid var(--rl-color-border-strong); font-size: 13px; font-weight: 500; }
+.hy-harbor .hy-step--done .hy-step-mark { background: var(--rl-color-status-green); border-color: var(--rl-color-status-green); color: var(--rl-color-text-inverse); }
+.hy-harbor .hy-step--current .hy-step-mark { background: var(--rl-color-accent); border-color: var(--rl-color-accent); color: var(--rl-color-text-inverse); }
+.hy-harbor .hy-step--next .hy-step-mark { border-style: solid; border-color: var(--rl-color-border-strong); }
+.hy-harbor .hy-item .hy-step + .hy-step::before { background: var(--rl-color-border); }
+
+/* Forms: small grey labels over square fields; buttons start the line under a rule. */
+.hy-harbor .hy-input > label, .hy-harbor .hy-input > .hy-input-label { font-size: 12px; line-height: 18px; font-weight: 500; color: var(--hya-label); }
+.hy-harbor .hy-input input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), .hy-harbor .hy-input select, .hy-harbor .hy-input textarea { min-height: 36px; padding: 6px 12px; border-color: var(--rl-color-border); border-radius: 4px; line-height: 22px; }
+.hy-harbor .hy-input select, .hy-harbor dialog.hy-task .hy-input select.hy-choice-colored { appearance: none; padding-inline-end: 32px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2374798b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-position: right 10px center; background-size: 14px 14px; background-repeat: no-repeat; }
+.hy-harbor .hy-input select:dir(rtl) { background-position: left 10px center; }
+.hy-harbor .hyc-multi-trigger { min-height: 36px; padding: 6px 12px; border-color: var(--rl-color-border); border-radius: 4px; line-height: 22px; }
+.hy-harbor .hyc-multi-trigger svg { color: var(--hya-label); }
+.hy-harbor .hy-input textarea::placeholder, .hy-harbor .hy-input input::placeholder { color: var(--hya-label); }
+.hy-harbor .hy-form { max-width: 800px; gap: 16px; }
+.hy-harbor .hy-form .hy-placed.hc-grid { --hc-gap: 8px; row-gap: 16px; }
+.hy-harbor .hy-form > .hy-buttons { justify-content: flex-start; gap: 12px; margin-top: 8px; padding-top: 24px; border-top: 1px solid var(--rl-color-border); }
+.hy-harbor .hy-buttons button, .hy-harbor .hy-act:not(.hy-act--small) { min-height: 36px; padding: 0 16px; border-radius: 4px; font-size: 14px; font-weight: 500; }
+.hy-harbor halyard-app .hy-buttons button:not(.hy-main):not(.hy-danger) { border-color: var(--rl-color-border); }
+.hy-harbor halyard-app .hy-buttons button.hy-danger { background: var(--rl-color-bg); border-color: var(--rl-color-status-red); color: var(--rl-color-status-red); }
+.hy-harbor halyard-app .hy-buttons button.hy-danger:hover { background: var(--rl-color-danger-bg); border-color: var(--rl-color-status-red); }
+/* In a form with inputs, the first danger action starts a group of its own at the far end of the line, when other buttons share it. Without inputs the buttons stay together. */
+.hy-harbor .hy-form:has(.hy-input) > .hy-buttons:has(> button:not(.hy-danger)) > button.hy-danger:not(.hy-danger ~ .hy-danger) { margin-inline-start: auto; }
+.hy-harbor .hy-act { box-shadow: inset 0 0 0 1px var(--rl-color-border); border-radius: 4px; }
+.hy-harbor .hy-act--main { box-shadow: none; }
+.hy-harbor .hy-act--decline { box-shadow: inset 0 0 0 1px var(--rl-color-status-red); color: var(--rl-color-status-red); }
+
+/* Board cards keep the shared 12px by 16px padding. Wall lanes still flex. */
+.hy-harbor .hy-board:not(.hy-board--wall) .hy-lane:not(.hy-lane--collapsed) { width: 280px; flex-basis: auto; }
+.hy-harbor .hy-lane-head { min-height: 32px; padding: 0; align-items: center; margin-bottom: 8px; }
+.hy-harbor .hy-card-slot > .hy-block { border-radius: var(--rl-radius-md); }
+.hy-harbor .hy-board .hy-lane--collapsed { width: 48px; flex: none; padding: 12px; gap: 10px; border: 0; border-radius: var(--rl-radius-md); background: var(--rl-color-sidebar-bg); }
+.hy-harbor .hy-board .hy-lane--collapsed:hover { background: var(--rl-color-sidebar-hover); }
+
+/* Overview tables have a single shaded header band above the row grid. */
+.hy-harbor .hy-table thead th { height: 30px; padding-block: 4px; background: var(--rl-kit-grey-50); color: var(--hya-label); font-size: 12px; line-height: 20px; border-block: 0; }
+.hy-harbor .hy-table thead th + th:not(.hy-col-actions) { border-left: 0; }
+.hy-harbor .hy-table :is(th, td):first-child { padding-left: 24px; }
+.hy-harbor .hy-table :is(th, td):not(:first-child, .hy-col-title, .hy-row-actions) { padding-inline: 12px; }
+.hy-harbor .hy-table-group > :is(th, td) { background: var(--rl-color-bg); padding-block: 12px; border-bottom: 0; }
+.hy-harbor .hy-table-group-head .hy-mtitle { font-size: 16px; font-weight: 400; }
+.hy-harbor .hy-table-group-head .hy-count { font-weight: 400; color: var(--hya-label); }
+.hy-harbor .hy-table .hy-col-title .hy-title-link { color: inherit; font-weight: 400; }
+.hy-harbor .hy-table .hy-field-tags { gap: 8px; }
+.hy-harbor .hy-table .hy-row td[data-field] { font-size: 12px; color: var(--rl-color-text); }
+.hy-harbor .hy-table .hy-tag { min-width: 40px; justify-content: center; padding: 1px 6px; border-radius: 2px; font-size: 11px; font-weight: 400; }
+
+/* Item body: flat sections, no nesting indent, medium headings without rules. */
+.hy-harbor .hy-item .hy-markup .hy-markup { margin-left: 0; }
+.hy-harbor .hy-item .hy-markup-header { font-size: 16px; font-weight: 500; }
+.hy-harbor .hy-item .hy-markup .hy-markup .hy-markup-header { font-size: 14px; }
+.hy-harbor .hy-item-section > .hy-mhead { border-bottom: 0; padding-bottom: 0; }
+.hy-harbor .hy-item-section > .hy-mhead .hy-mtitle { font-size: 18px; font-weight: 600; }
+.hy-harbor .hy-item .hy-diff-label { font-size: 12px; color: var(--hya-label); }
+.hy-harbor .hy-item .hy-diff-body { font-size: 16px; line-height: 21px; }
+
+/* A record card beside other content, or in an aside. */
+.hy-harbor .hy-item .hy-placed .hy-block--record, .hy-harbor .hyc-aside .hy-block--record { border-width: 1px; padding: 12px 16px; border-radius: 4px; }
+.hy-harbor .hy-item .hy-placed .hy-block--record .hy-tone-dot, .hy-harbor .hyc-aside .hy-block--record .hy-tone-dot { display: none; }
+.hy-harbor .hy-item .hy-placed .hy-block--record .hy-title, .hy-harbor .hyc-aside .hy-block--record .hy-title { font-size: 14px; font-weight: 500; }
+.hy-harbor .hy-item .hy-placed .hy-block--record .hy-fields, .hy-harbor .hyc-aside .hy-block--record .hy-fields { grid-template-columns: minmax(90px, auto) 1fr; gap: 14px 16px; margin-top: 12px; }
+.hy-harbor .hy-item .hy-placed .hy-block--record dt, .hy-harbor .hyc-aside .hy-block--record dt { color: var(--hya-label); }
+/* An aside's buttons under a rule, as in the design's review card. */
+.hy-harbor .hyc-aside > .hy-actions { gap: 12px; padding-top: 12px; border-top: 1px solid var(--rl-color-border); }
+.hy-harbor .hyc-side { gap: 48px; }
+
+/* Reading aids: the contents column as the design's index. */
+.hy-harbor .hyc-nav--wide { grid-template-columns: minmax(0, 1fr) 266px; column-gap: 40px; }
+.hy-harbor .hyc-nav-list > li + li { margin-top: 24px; }
+.hy-harbor .hyc-nav-entry { padding: 7px 8px; font-size: 14px; line-height: 22px; border-radius: 4px; }
+.hy-harbor .hyc-nav-entry[aria-current] { background: var(--rl-color-sidebar-bg); }
+.hy-harbor .hyc-nav-entry.hyc-nav-entry--level0 { padding: 6px 8px; font-size: 12px; line-height: 18px; color: var(--hya-label); }
+/* The change stepper: one box with "n of m", then previous, next and the list. */
+/* The label above the box makes the bar taller. */
+.hy-harbor .hyc-nav { --hyc-nav-bar-room: 5.75rem; }
+.hy-harbor .hyc-nav-changes { flex: 1; flex-wrap: wrap; gap: 8px; }
+.hy-harbor .hyc-nav-compare { font-size: 14px; color: var(--hya-label); font-weight: 500; }
+.hy-harbor .hyc-nav-box { flex: 1; display: flex; align-items: center; gap: 4px; max-width: 683px; min-height: 36px; padding: 0 4px 0 12px; border: 1px solid var(--rl-color-border); border-radius: 4px; }
+.hy-harbor .hyc-nav-status { order: 1; flex: 1; min-width: 0; padding: 6px 0; border: 0; font-size: 14px; color: var(--hya-label); }
+.hy-harbor .hyc-nav-box > [data-hyc-step="previous"] { order: 2; }
+.hy-harbor .hyc-nav-box > [data-hyc-step="next"] { order: 3; }
+.hy-harbor .hyc-nav-box > .hyc-nav-pop { order: 4; }
+.hy-harbor .hyc-nav-box .hyc-nav-button { border: 0; }
+
+/* Sidebar. */
+.hy-harbor .hy-menu-lens { padding: 0 8px 8px; }
+.hy-harbor .hy-menu-sections { gap: 16px; }
+.hy-harbor .hy-menu-group-head { padding: 6px 8px; margin: 0; font-size: 12px; line-height: 18px; color: var(--hya-label); }
+.hy-harbor .hy-nav-item { padding: 5px 12px; gap: 8px; font-size: 14px; line-height: 22px; border-radius: 6px; }
+.hy-harbor .hy-nav-icon { width: 14px; height: 14px; color: var(--rl-kit-grey-700); }
+
+.hy-harbor .hy-menu-head { min-height: 52px; padding: 8px 0 8px; }
+.hy-harbor .hy-menu-title { font-weight: 500; }
+.hy-harbor halyard-app .hy-sidebar-footer { border-top: 0; }
+/* A record in a form needs no rule of its own: the buttons' rule follows. */
+.hy-harbor .hy-form .hy-block--record { border-bottom: 0; }
+/* The menu fills the sidebar, so its unlabelled last section sits at the bottom. */
+.hy-harbor halyard-app .hy-menu-page, .hy-harbor halyard-app .hy-menu-page > .hy-region-page, .hy-harbor .hy-menu-page .hy-lens--nav, .hy-harbor .hy-menu-lens { flex: 1 0 auto; display: flex; flex-direction: column; }
+.hy-harbor .hy-menu-lens > .hy-side-footer { margin-top: auto; padding-top: 16px; }
+
+/* Harbor uses the theme supplied by halyard-components. Leave enough
+   space for the task list when the inspector shares the screen. */
+.hy-harbor .hy-has-trailing .hy-main-area { --hy-gutter: 20px; }
+
+@media (max-width: 1039px) {
+  .hy-harbor .hy-has-trailing > :is(.hy-sidebar, .hy-sidebar-resize) { display: none; }
+}
+
+.hy-harbor .hy-regions-trailing {
+  flex-basis: clamp(23rem, 100vw - 42rem, min(45rem, 50vw));
+  --panel-inset: clamp(20px, 2.36vw, 34px);
+  padding: 0 var(--panel-inset);
+  & > .hy-region { padding-bottom: 32px; }
+  position: relative;
+  box-shadow: -4px 0 12px rgb(0 0 0 / 4%);
+  container: inspector / inline-size;
+
+  & .hy-region-header {
+    align-items: flex-start;
+    padding-top: 16px;
+    margin-bottom: 14px;
+  }
+  & .hy-heading { min-width: 0; }
+  & .hy-region-title {
+    font-size: clamp(18px, 4cqi, 24px);
+    font-weight: 400;
+    line-height: 1.5;
+    white-space: normal;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  & .hy-close, & .hy-field dt { color: var(--hya-label); }
+}
+
+/* Standalone item pages and the side inspector share property rows. */
+.hy-harbor .hy-lens--item { container: item / inline-size; }
+.hy-harbor .hy-lens--item {
+  & .hy-item-section > .hy-mhead .hy-mtitle,
+  & .hy-autosave-form .hy-markup-header {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--hya-label);
+  }
+
+  /* A single column of properties keeps the editable values aligned
+     with the read-only fields below, even on a wide desktop. */
+  & .hy-autosave-form {
+    gap: 8px;
+    & .hc-grid {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      row-gap: 8px;
+    }
+    & .hc-grid > .hy-cell { width: 100%; }
+    @container item (min-width: 320px) {
+      & .hy-input.hy-autosave:not(.hy-inline, [hidden]):has(> :is(label, .hy-input-label)) {
+        display: grid;
+        grid-template-columns: min(35%, 133px) minmax(0, 1fr);
+        column-gap: 8px;
+        align-items: center;
+        min-height: 36px;
+        & > :is(label, .hy-input-label) { font-size: 14px; font-weight: 400; }
+        & > select { justify-self: start; }
+        & > :is(.hy-help, .hy-error, .hy-save-state) { grid-column: 2; }
+      }
+    }
+  }
+}
+
+.hy-harbor .hy-tile-link { color: var(--rl-color-text); }
+.hy-harbor .hy-tile-link:hover { text-decoration: underline; }
+.hy-harbor .hy-tile-table thead th {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--hya-label);
+  background: var(--rl-color-bg-sunken);
+}
+.hy-harbor .hy-has-trailing .hy-tile-scroll { container-type: inline-size; }
+@container (max-width: 360px) {
+  .hy-harbor .hy-has-trailing .hy-tile-table :is(td, th) {
+    white-space: normal;
+    padding-inline: 4px;
+    overflow-wrap: anywhere;
+  }
+  .hy-harbor .hy-has-trailing .hy-tile-table tbody th { width: 50%; }
+}
+
+.hy-harbor .hy-region-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+  color: var(--hya-label);
+  & .hy-menu { margin: 0; }
+  & summary { list-style: none; }
+  & summary::-webkit-details-marker { display: none; }
+  & .hy-menu-list {
+    display: grid;
+    max-height: 70vh;
+    overflow: auto;
+    min-width: 12rem;
+    max-width: 80vw;
+  }
+}
+/* Dashboard tables keep their gutters as the inspector opens. */
+.hy-harbor .hy-tile:has(.hy-tile-table, .hy-tile-body > .hy-block--entry:only-child) {
+  padding: 0;
+  border: 0;
+  & .hy-tile-title { font-weight: 500; }
+  & .hy-tile-table { font-size: 14px; }
+  & tbody tr { height: 60px; }
+  & tbody th { padding-inline-start: 0; }
+  & td:last-child { padding-inline-end: 0; }
+}
+
+.hy-harbor .hy-regions-trailing {
+  scroll-padding-top: 56px;
+  & .hy-region-tools {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    min-height: 48px;
+    margin-inline: calc(-1 * var(--panel-inset));
+    padding-inline: var(--panel-inset);
+    border-bottom: 1px solid var(--rl-color-border);
+    background: var(--rl-color-bg);
+    color: var(--hya-label);
+  }
+}
+
+.hy-harbor .hy-lens--item {
+  & .hy-form:has([data-hy-optional-empty]:not([hidden])) > .hy-show-empty {
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+    gap: 12px;
+    background: none;
+    border: 0;
+    font: inherit;
+    font-size: 13px;
+    color: var(--hya-label);
+    cursor: pointer;
+    padding: 8px 0;
+    &::before, &::after { content: ""; flex: 1; height: 1px; background: var(--rl-color-border); }
+  }
+  & .hy-show-empty:hover { text-decoration: underline; }
+
+  & .hy-block--text .hy-markdown {
+    line-height: 1.5;
+    & > :is(p, h3, h4, h5, h6) { margin-block: 0; }
+    & > :is(p, h3, h4, h5, h6) + p { margin-top: 6px; }
+    & > :is(h3, h4, h5, h6):not(:first-child) { margin-top: 16px; }
+  }
+  & .hy-relations--inline .hy-relation-items { gap: 4px; }
+  & .hy-relations--inline .hy-relation-items > .hy-actions { margin-inline-start: 0; }
+  & .hy-relations--inline .hy-block { flex: 0 1 auto; }
+  & .hy-autosave .hyc-date { width: min(100%, 15ch); }
+  & .hy-autosave .hyc-date input.hyc-date-text { width: 100%; padding-inline: 0 32px; }
+  & .hy-autosave .hyc-multi-trigger { border-color: transparent; padding-inline: 0; background: transparent; width: fit-content; max-width: 100%; }
+  & .hy-autosave .hyc-multi-value.hy-field-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  & .hy-autosave .hy-tag { padding: 2px 8px; border-radius: 3px; font-size: 13px; font-weight: 400; }
+  @media (hover: hover) {
+    & .hy-autosave:not(:hover,:focus-within) :is(.hyc-date-button,.hyc-multi-trigger svg),
+    & .hy-relations--inline:not(:hover,:focus-within):has(.hy-block--record) .hy-act:has(.hy-action-plus) { opacity: 0; }
+  }
+}
+.hy-harbor .hy-input.hy-autosave:not(.hy-invalid) select.hy-choice-colored {
+  appearance: auto;
+  border-radius: 4px;
+  border-color: transparent;
+  background: radial-gradient(circle, var(--hy-choice-fg) 4px, transparent 5px) 0 center / 12px 12px no-repeat;
+  color: var(--rl-color-text);
+  align-self: center;
+  font-size: 14px;
+  padding-inline: 18px 4px;
+  font-weight: 400;
+}
+.hy-harbor dialog.hy-task {
+  scroll-padding-bottom: 80px;
+  & .hy-header { background: var(--rl-color-bg-raised); }
+  &:has(.hy-form > .hy-blocks > .hy-row:only-child hy-file):not(:has(.hy-form + .hy-form)) {
+    width: min(460px, 94vw);
+    & .hy-screen > .hy-page { padding-block: 12px 20px; }
+    & .hy-page > .hy-markup { margin-block: 0; }
+    & .hy-form > .hy-buttons { position: static; border: 0; padding-block: 4px 0; }
+  }
+  & .hy-form > .hy-buttons {
+    position: sticky;
+    bottom: 0;
+    padding-block: 12px;
+    z-index: 3;
+    background: var(--rl-color-bg-raised);
+  }
+  & .hy-input select.hy-choice-colored {
+    width: 100%;
+    height: 36px;
+    padding-inline: 12px 32px;
+    border-radius: 4px;
+    background-color: var(--rl-color-bg);
+    color: var(--rl-color-text);
+    font-weight: 400;
+  }
+  & .hy-input:not(.hy-invalid) select.hy-choice-colored { border-color: var(--rl-color-border); }
+  & input[type=file]::file-selector-button {
+    cursor: pointer;
+    color: var(--rl-color-text);
+    background: var(--rl-color-bg);
+    border: 1px solid var(--rl-color-border);
+    border-radius: 4px;
+    font: inherit;
+    padding: 6px 12px;
+    margin-inline-end: 10px;
+  }
+}
+
+/* Keep linked records readable in a narrow inspector. Long metadata
+   wraps below the title and never displaces the record actions. */
+.hy-harbor .hy-regions-trailing .hy-item-section > .hy-block--record {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 8px 0;
+  & > .hy-block-head {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  & > .hy-block-head .hy-key { order: 1; color: var(--hya-label); }
+  & > .hy-actions { margin: 0 0 0 auto; }
+  & > .hy-fields {
+    order: 2;
+    flex-basis: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    font-size: 13px;
+  }
+  & > .hy-fields > .hy-field {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    min-width: 0;
+  }
+}
+.hy-harbor .hy-lens--item .hy-has-edit .hy-edit-corner { opacity: 1; }
+.hy-harbor .hy-task hy-file input[type=file] { width: 100%; max-width: 100%; }
+.hy-harbor .hy-task .hy-input:has(hy-relation) { min-width: 0; }
+
+/* Retain native checkbox and focus semantics for picked values. */
+.hy-harbor .hy-task .hy-row:has(+ .hy-row hy-relation) hyc-multi-choice .hy-choices {
+  flex-flow: row wrap;
+  gap: 6px;
+  & .hy-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--rl-color-border);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+  & .hy-check:has(:checked) { background: var(--rl-color-bg-sunken); }
+  & .hy-check::after { content: "+" / ""; }
+  & .hy-check:has(:checked)::after { content: "×" / ""; }
+  & .hy-check:focus-within { outline: 2px solid var(--rl-color-accent); }
+  & input { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; }
+}
+
+.hy-harbor .hy-regions-trailing .hy-form:has(hyc-md-editor) > .hy-buttons {
+  position: sticky;
+  bottom: 0;
+  background: var(--rl-color-bg);
+  padding-block: 10px;
+  z-index: 2;
+}
+
+/* Machine keys still resolve record links and actions. */
+.hy-harbor .hy-key { display: none; }
+
+.hy-harbor .hyc-toolbar {
+  gap: 4px;
+  & :is(.hyc-search, .hyc-sort, .hyc-add-filter) {
+    background: transparent;
+    border: 0;
+    color: var(--hya-label);
+    height: 32px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    padding-inline: 8px;
+    gap: 6px;
+  }
+  & :is(.hyc-search, .hyc-sort, .hyc-add-filter):is(:hover, :focus-within) {
+    background: var(--rl-color-bg-hover);
+    color: var(--rl-color-text);
+  }
+  & :is(input[type=search], select) { font: inherit; field-sizing: content; }
+  & .hyc-search input { width: auto; min-width: 6ch; max-width: min(45vw, 20rem); }
+  & .hyc-search input::placeholder { color: inherit; opacity: 1; }
+  & .hyc-search input:placeholder-shown { color: inherit; }
+  & .hyc-search input:focus { min-width: min(40vw, 12rem); }
+  & .hyc-sort select { appearance: none; cursor: pointer; max-width: min(60vw, 18rem); }
+  & .hyc-sort select:has(option:checked[value=""]) { color: inherit; }
+}
+
+/* Item comments share one surface. Channel messages retain their avatars. */
+.hy-harbor .hy-item-section > .hy-message {
+  padding: 0;
+  border-radius: 0;
+  & + .hy-message { margin-top: 28px; }
+  & > .hy-avatar { display: none; }
+  & .hy-message-head { gap: 5px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+  & .hy-message-author, & .hy-message-at { font-size: 13px; font-weight: 400; overflow-wrap: anywhere; }
+  & .hy-message-at::before { content: "·"; margin-inline-end: 5px; }
+  & .hy-markdown, & .hy-message-text { font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+}
+
+.hy-harbor .hy-regions-overlay {
+  & .hy-region-header {
+    position: sticky;
+    top: calc(-1 * var(--rl-space-4));
+    z-index: 5;
+    background: var(--rl-color-bg);
+    margin: calc(-1 * var(--rl-space-4)) calc(-1 * var(--rl-space-4)) 16px;
+    padding: 8px var(--rl-space-4);
+    min-height: 48px;
+    border-bottom: 1px solid var(--rl-color-border);
+  }
+  & .hy-heading { min-width: 0; flex: 1; }
+  & .hy-region-actions { gap: 6px; }
+  & .hy-region-title { white-space: normal; overflow-wrap: anywhere; }
+  & .hy-region-page { container-type: inline-size; }
+  & .hy-region-page .hyc-date-text { box-sizing: border-box; max-width: 100%; }
+  @media (max-width: 540px) {
+    & .hy-region-header:has(.hy-region-actions) {
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      row-gap: 4px;
+      & .hy-heading { order: 1; flex: 0 0 100%; }
+      & .hy-region-title { font-size: 17px; }
+    }
+  }
+}

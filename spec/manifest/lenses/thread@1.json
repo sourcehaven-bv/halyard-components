@@ -1,0 +1,9 @@
+{
+  "doc": "Messages, oldest first, optionally in group@1 markup (for example per day).",
+  "blocks": [
+    "halyard-components.message@1"
+  ],
+  "markup": [
+    "halyard-components.group@1"
+  ]
+}

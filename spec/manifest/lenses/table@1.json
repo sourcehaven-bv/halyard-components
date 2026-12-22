@@ -1,0 +1,21 @@
+{
+  "doc": "A table of rows, optionally in groups. Every block is a record@1 or an entry@1.",
+  "props": {
+    "columns": {
+      "type": "list<column>",
+      "default": [],
+      "doc": "The columns. A table needs at least one."
+    },
+    "footer": {
+      "type": "string",
+      "default": "",
+      "doc": "Markdown shown below the lens. Empty: none."
+    }
+  },
+  "blocks": [
+    "halyard-components.record@1"
+  ],
+  "markup": [
+    "halyard-components.group@1"
+  ]
+}

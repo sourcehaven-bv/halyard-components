@@ -1,0 +1,37 @@
+{
+  "doc": "How one part of an item looks: a recognition colour, a tone or a place on a scale.",
+  "members": {
+    "key": {
+      "type": "string",
+      "role": "core",
+      "doc": "The part it applies to: a field key or a choice value."
+    },
+    "color": {
+      "type": "swatch",
+      "doc": "A recognition colour."
+    },
+    "tone": {
+      "type": "enum",
+      "values": [
+        "neutral",
+        "info",
+        "active",
+        "waiting",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "default": "neutral",
+      "doc": "A state. A tone other than neutral wins over scale and color."
+    },
+    "scale": {
+      "type": "scale",
+      "doc": "A place on a scale. Wins over color."
+    },
+    "icon": {
+      "type": "string",
+      "default": "",
+      "doc": "On a record only: an icon name from the vocabulary icon set (vocabulary 10) that stands for the field's label. A client that has the icon draws it in place of the label; the label stays the accessible name."
+    }
+  }
+}

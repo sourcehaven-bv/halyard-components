@@ -1,0 +1,25 @@
+{
+  "name": "Step bar",
+  "group": "navigation",
+  "status": "built",
+  "covers": "Components: item@1 with steps@1 (numbered, step paths) and text@1; Back and Next are page actions.",
+  "check": "ok",
+  "outline": "- ! halyard-components.record@1: Onboarding\n- ! halyard-components.steps@1: Onboarding steps\n- ! halyard-components.text@1: Who works with you?\n",
+  "page": {
+    "halyard": "2.0",
+    "path": "/w/nav-page-steps",
+    "title": "Step bar",
+    "position": "p1",
+    "subject": "onboarding",
+    "lens": "halyard-components.item@1",
+    "blocks": [
+      {"id": "onboarding", "type": "halyard-components.record@1", "label": "Onboarding", "props": {"fields": [{"field": "step", "label": "Step", "value": "2 of 3: Team"}]}},
+      {"id": "steps", "type": "halyard-components.steps@1", "label": "Onboarding steps", "props": {"numbered": true, "steps": [{"label": "Account", "state": "done", "path": "/w/nav-page-steps?step=account"}, {"label": "Team", "state": "current", "path": "/w/nav-page-steps?step=team"}, {"label": "Invite", "path": "/w/nav-page-steps?step=invite"}]}},
+      {"id": "prompt", "type": "halyard-components.text@1", "label": "Who works with you?", "props": {"text": "Add the people of your team. You can invite them in the next step."}}
+    ],
+    "actions": [
+      {"id": "back", "kind": "open", "label": "Back", "scope": {"level": "page"}, "to": "/w/nav-page-steps?step=account"},
+      {"id": "next", "kind": "open", "label": "Next", "scope": {"level": "page"}, "to": "/w/nav-page-steps?step=invite", "weight": "main"}
+    ]
+  }
+}

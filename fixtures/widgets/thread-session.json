@@ -1,0 +1,20 @@
+{
+  "name": "Session stepper",
+  "group": "thread",
+  "status": "built",
+  "covers": "Components: thread@1 with steps@1 first, then message@1.",
+  "check": "ok",
+  "outline": "- ! halyard-components.steps@1: Session: Release decision\n- ! halyard-components.message@1: Planner agent\n- ! halyard-components.message@1: Ann de Vries\n",
+  "page": {
+    "halyard": "2.0",
+    "path": "/w/thread-session",
+    "title": "Session stepper",
+    "position": "p1",
+    "lens": "halyard-components.thread@1",
+    "blocks": [
+      {"id": "session", "type": "halyard-components.steps@1", "label": "Session: Release decision", "props": {"steps": [{"label": "Proposed", "state": "done"}, {"label": "Discussing", "state": "current"}, {"label": "Decided", "state": "next"}]}},
+      {"id": "m1", "type": "halyard-components.message@1", "label": "Planner agent", "props": {"author": {"name": "Planner agent"}, "at": "2026-12-03T09:00:00Z", "text": "Proposal: ship 2.4 on Thursday."}},
+      {"id": "m2", "type": "halyard-components.message@1", "label": "Ann de Vries", "props": {"author": {"name": "Ann de Vries"}, "at": "2026-12-03T09:20:00Z", "text": "Agreed, once the migration test passes."}}
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Date and time field",
+  "group": "inputs",
+  "status": "built",
+  "covers": "Components: input type halyard-components.datetime, a wall-clock time in the shell time zone that the server converts (vocabulary 18).",
+  "check": "ok",
+  "outline": "# Meeting\n  - Starts: 2026-12-08T14:00\n  - Ends\n",
+  "page": {
+    "halyard": "2.0",
+    "path": "/w/input-datetime",
+    "title": "Date and time field",
+    "position": "p1",
+    "blocks": [
+      {"id": "in:starts", "type": "halyard.input@1", "label": "Starts", "props": {"name": "starts", "input": "halyard-components.datetime", "value": "2026-12-08T14:00", "pattern": "[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}", "help": "Times shown in Europe/Amsterdam."}},
+      {"id": "in:ends", "type": "halyard.input@1", "label": "Ends", "props": {"name": "ends", "input": "halyard-components.datetime", "pattern": "[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}", "help": "Times shown in Europe/Amsterdam."}}
+    ],
+    "markup": [
+      {"id": "form:f", "kind": "halyard.form@1", "label": "Meeting", "start": "in:starts", "end": "in:ends"}
+    ],
+    "actions": [
+      {"id": "save", "kind": "submit", "label": "Save", "form": "form:f", "scope": {"level": "markup", "target": "form:f"}, "weight": "main"}
+    ]
+  }
+}

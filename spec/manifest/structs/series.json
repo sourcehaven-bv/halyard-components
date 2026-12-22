@@ -1,0 +1,15 @@
+{
+  "doc": "One data series of a chart@1. Colour it with looks@1 on the chart, keyed by the series label.",
+  "members": {
+    "label": {
+      "type": "string",
+      "doc": "The series name.",
+      "role": "core"
+    },
+    "points": {
+      "type": "list<point>",
+      "doc": "The values, in order. At most 1000.",
+      "default": []
+    }
+  }
+}

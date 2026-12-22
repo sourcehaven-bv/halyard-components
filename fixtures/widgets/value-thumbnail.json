@@ -1,0 +1,25 @@
+{
+  "name": "Image thumbnail",
+  "group": "values",
+  "status": "built",
+  "covers": "Components: thumb@1 on record@1 rows (vocabulary 2), in a table@1.",
+  "check": "ok",
+  "outline": "# ! halyard-components.group@1: Documents\n  - ! halyard-components.record@1: Floor plan\n  - ! halyard-components.record@1: Site photo\n  - ! halyard-components.record@1: Supplier logo\n  - ! halyard-components.record@1: Contract\n",
+  "page": {
+    "halyard": "2.0",
+    "path": "/w/value-thumbnail",
+    "title": "Image thumbnail",
+    "position": "p1",
+    "lens": "halyard-components.table@1",
+    "props": {"columns": [{"field": "file", "label": "File"}, {"field": "kind", "label": "Kind"}]},
+    "blocks": [
+      {"id": "DOC-8", "type": "halyard-components.record@1", "label": "Floor plan", "props": {"key": "DOC-8", "fields": [{"field": "file", "label": "File", "value": "floor.png"}, {"field": "kind", "label": "Kind", "value": "Drawing"}]}, "decor": [{"name": "halyard-components.thumb@1", "props": {"path": "/files/DOC-8/floor.png"}}]},
+      {"id": "DOC-9", "type": "halyard-components.record@1", "label": "Site photo", "props": {"key": "DOC-9", "fields": [{"field": "file", "label": "File", "value": "site.jpg"}, {"field": "kind", "label": "Kind", "value": "Photo"}]}, "decor": [{"name": "halyard-components.thumb@1", "props": {"path": "/files/DOC-9/site.jpg"}}]},
+      {"id": "DOC-10", "type": "halyard-components.record@1", "label": "Supplier logo", "props": {"key": "DOC-10", "fields": [{"field": "file", "label": "File", "value": "logo.png"}, {"field": "kind", "label": "Kind", "value": "Image"}]}, "decor": [{"name": "halyard-components.thumb@1", "props": {"path": "https://cdn.example/logo.png"}}]},
+      {"id": "DOC-11", "type": "halyard-components.record@1", "label": "Contract", "props": {"key": "DOC-11", "fields": [{"field": "file", "label": "File", "value": "contract.pdf"}, {"field": "kind", "label": "Kind", "value": "Document"}]}}
+    ],
+    "markup": [
+      {"id": "g:docs", "kind": "halyard-components.group@1", "label": "Documents", "start": "DOC-8", "end": "DOC-11", "props": {"count": 4}}
+    ]
+  }
+}

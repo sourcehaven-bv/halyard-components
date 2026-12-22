@@ -1,0 +1,46 @@
+{
+  "doc": "Output of a running or finished job and where the job is. Fallback: entry@1 with the lines as text.",
+  "props": {
+    "lines": {
+      "type": "list<string>",
+      "doc": "The last output lines, oldest first. At most 1000.",
+      "default": []
+    },
+    "dropped": {
+      "type": "integer",
+      "doc": "Lines before the window that are not sent.",
+      "default": 0
+    },
+    "state": {
+      "type": "enum",
+      "values": [
+        "running",
+        "succeeded",
+        "failed"
+      ],
+      "default": "running",
+      "doc": "Where the job is: running, or ended with success or failure."
+    }
+  },
+  "fallback": [
+    {
+      "to": "halyard.entry@1",
+      "props": {
+        "fields": {
+          "each": "/props/lines",
+          "to": {
+            "object": {
+              "label": {
+                "value": "Line"
+              },
+              "value": {
+                "from": ""
+              }
+            }
+          }
+        }
+      },
+      "doc": "One Line field per line. Go servers write the lines as text with a Status field instead."
+    }
+  ]
+}
