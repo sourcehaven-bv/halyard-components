@@ -202,7 +202,7 @@ function commentButton(view: ViewContext, a: Action, id: string): TemplateResult
  * The edit action of a block as a pen in the block's top-right corner
  * (vocabulary 5.4). The label is its accessible name and, with the key
  * hint, its tooltip. The rail keeps the pen in view while a long block
- * scrolls, as halyard's inline edit does.
+ * scrolls.
  */
 export function editCorner(view: ViewContext, a: Action, perf: Performance): TemplateResult {
   const running = view.running(a.id);

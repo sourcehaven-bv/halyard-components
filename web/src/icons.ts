@@ -42,8 +42,7 @@
  */
 
 /**
- * The icon set of the web client, vendored from halyard-components (its
- * generated icons.ts), so the client draws the same glyphs as halyard's SPA.
+ * Shared icons for the Halyard web client.
  *
  * Icon artwork from Lucide (https://lucide.dev), ISC licensed. The SVG bodies
  * are vendored so this library ships no icon runtime dependency.

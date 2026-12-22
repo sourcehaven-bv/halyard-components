@@ -80,7 +80,7 @@ function menuLens(view: ViewContext, root: TreeNode, draw: (b: Block) => unknown
       // A group@1 inside indents its entries one level, under its label if it has one.
       if (!c.markup || level >= MAX_NAV_DEPTH) return nothing;
       return html`<div class="hy-menu-sub" data-hy-markup=${c.markup.id}>
-        ${c.markup.label ? html`<h3 class="hy-menu-sub-head" style=${`padding-left: calc(var(--rl-space-2) + ${(level + 1) * 16}px)`}>${labelOf(c.markup)}</h3>` : nothing}
+        ${c.markup.label ? html`<h3 class="hy-menu-sub-head" style=${`padding-left: calc(var(--hy-theme-space-2) + ${(level + 1) * 16}px)`}>${labelOf(c.markup)}</h3>` : nothing}
         ${entries(c, level + 1)}
       </div>`;
     });
@@ -231,7 +231,7 @@ function menuItem(view: ViewContext, block: Block, level: number): TemplateResul
   const hide = { handleEvent: (e: Event): void => void ((e.currentTarget as HTMLElement).hidden = true), capture: true };
   return html`<div class="hy-nav-row" data-hy-menuitem=${block.id}>
     <a class=${cls}
-      style=${level ? `padding-left: calc(var(--rl-space-2) + ${level * 16}px)` : nothing}
+      style=${level ? `padding-left: calc(var(--hy-theme-space-2) + ${level * 16}px)` : nothing}
       data-level=${level || nothing}
       href=${href ?? nothing}
       tabindex=${href ? nothing : "0"}

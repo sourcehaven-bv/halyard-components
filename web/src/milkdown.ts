@@ -1,11 +1,11 @@
 /*
- * The Milkdown editor behind `longtext` inputs, as in halyard's SPA. Loaded on
+ * The Milkdown editor behind `longtext` inputs. Loaded on
  * demand by mdeditor.ts, so pages without such an input do not pay for it.
  *
  * Safety: the editor reads and writes Markdown only. Raw HTML in the source
  * is a Milkdown `html` node, drawn as text. An HTML comment is a writing
  * hint from a template: it is drawn as a faint, non-editable hint showing
- * its inner text, as in halyard's SPA, and written back byte for byte. Images and links are drawn as
+ * its inner text, and written back byte for byte. Images and links are drawn as
  * text too, so the editor never fetches a server-supplied URL or offers a
  * clickable link with a server-supplied target.
  *

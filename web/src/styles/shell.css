@@ -1,6 +1,6 @@
 /*
  * The shell of the web client (`<halyard-app>` from @sourcehaven/halyard/lit)
- * in the look of halyard's SPA. Load this package's stylesheet instead of the
+ * uses the component theme. Load this package's stylesheet instead of the
  * client's own `style.css`: both use the same class names, so the two
  * should not be mixed.
  */
@@ -16,58 +16,58 @@ halyard-app .hy-sidebar { overflow-x: hidden; overflow-y: auto; }
 halyard-app .hy-sidebar .hy-nav-item { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 halyard-app .hy-menu-lens, halyard-app .hy-menu-group, halyard-app .hy-nav-row { min-width: 0; }
 /* The sidebar is a flex column: the title keeps its height when the menu is taller than the window. */
-halyard-app .hy-shell-title { flex: none; padding: var(--rl-space-4) var(--rl-space-5) var(--rl-space-2); font-weight: var(--rl-font-weight-semibold); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+halyard-app .hy-shell-title { flex: none; padding: var(--hy-theme-space-4) var(--hy-theme-space-5) var(--hy-theme-space-2); font-weight: var(--hy-theme-font-weight-semibold); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 halyard-app .hy-menu-head > *, halyard-app .hy-menu-title { min-width: 0; }
 halyard-app .hy-menu-title, halyard-app .hy-menu-group-head { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* A group's actions ("New ...") show as a "+" icon on the heading's row while the group is hovered or focused. */
 halyard-app .hy-menu-group:has(> .hy-menu-group-head) { position: relative; }
 halyard-app .hy-menu-group > .hy-menu-group-head { padding-right: 32px; }
-halyard-app .hy-menu-group-head + .hy-actions { position: absolute; top: -4px; right: 0; padding: 0; opacity: 0; transition: opacity var(--rl-duration-fast) var(--rl-ease); }
+halyard-app .hy-menu-group-head + .hy-actions { position: absolute; top: -4px; right: 0; padding: 0; opacity: 0; transition: opacity var(--hy-theme-duration-fast) var(--hy-theme-ease); }
 halyard-app .hy-menu-group:hover > .hy-menu-group-head + .hy-actions,
 halyard-app .hy-menu-group-head + .hy-actions:focus-within { opacity: 1; }
-halyard-app .hy-menu-group-head + .hy-actions .hy-act { width: 24px; min-height: 24px; height: 24px; padding: 0; box-shadow: none; background: transparent; color: var(--rl-color-text-muted); }
-halyard-app .hy-menu-group-head + .hy-actions .hy-act:hover { background: var(--rl-color-sidebar-hover); color: var(--rl-color-text); }
+halyard-app .hy-menu-group-head + .hy-actions .hy-act { width: 24px; min-height: 24px; height: 24px; padding: 0; box-shadow: none; background: transparent; color: var(--hy-theme-color-text-muted); }
+halyard-app .hy-menu-group-head + .hy-actions .hy-act:hover { background: var(--hy-theme-color-sidebar-hover); color: var(--hy-theme-color-text); }
 halyard-app .hy-menu-group-head + .hy-actions .hy-act::before { content: "+"; font-size: 16px; line-height: 1; }
 halyard-app .hy-menu-group-head + .hy-actions .hy-act-labels { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 halyard-app .hy-menu-group-head + .hy-actions kbd { display: none; }
 @media (hover: none) { halyard-app .hy-menu-group-head + .hy-actions { opacity: 1; } }
-halyard-app .hy-nav-item[aria-current="page"] { background: var(--rl-color-sidebar-active); }
+halyard-app .hy-nav-item[aria-current="page"] { background: var(--hy-theme-color-sidebar-active); }
 halyard-app .hy-side { flex: 1 0 auto; display: flex; flex-direction: column; }
 /* The head of the sidebar: the app's name, or the head the menu lens draws in its place (vocabulary 11.1), then the hide button. */
 halyard-app .hy-sidebar, halyard-app .hy-menu-view { position: relative; }
-halyard-app .hy-sidebar-head { flex: none; display: flex; align-items: center; gap: var(--rl-space-1); padding-right: var(--rl-space-2); }
+halyard-app .hy-sidebar-head { flex: none; display: flex; align-items: center; gap: var(--hy-theme-space-1); padding-right: var(--hy-theme-space-2); }
 halyard-app .hy-sidebar-head > .hy-shell-title { flex: 1; min-width: 0; }
-halyard-app .hy-head-over { position: absolute; top: var(--rl-space-3); right: var(--rl-space-2); z-index: 1; padding: 0; }
-halyard-app .hy-menu-page-head { flex: none; display: flex; align-items: center; gap: var(--rl-space-1); min-width: 0; min-height: 52px; padding: var(--rl-space-3) 44px var(--rl-space-2) var(--rl-space-3); }
+halyard-app .hy-head-over { position: absolute; top: var(--hy-theme-space-3); right: var(--hy-theme-space-2); z-index: 1; padding: 0; }
+halyard-app .hy-menu-page-head { flex: none; display: flex; align-items: center; gap: var(--hy-theme-space-1); min-width: 0; min-height: 52px; padding: var(--hy-theme-space-3) 44px var(--hy-theme-space-2) var(--hy-theme-space-3); }
 halyard-app .hy-menu-page-head > :first-child, halyard-app .hy-menu-head-switch { min-width: 0; }
 halyard-app .hy-menu-head-switch { display: flex; align-items: center; }
 halyard-app .hy-sidebar-icon { width: 18px; height: 18px; }
 /* A hidden sidebar takes no room; the show button leads the main area. */
 halyard-app .hy-sidebar[hidden], halyard-app .hy-sidebar-resize[hidden] { display: none !important; }
-halyard-app .hy-sidebar-show { flex: none; align-self: flex-start; position: sticky; top: 0; margin: var(--rl-space-3) 0 0 var(--rl-space-2); }
-halyard-app .hy-sidebar-show[data-hy-problem]::after { content: ""; position: absolute; top: 3px; right: 3px; width: 6px; height: 6px; border-radius: 50%; background: var(--rl-color-status-red); }
+halyard-app .hy-sidebar-show { flex: none; align-self: flex-start; position: sticky; top: 0; margin: var(--hy-theme-space-3) 0 0 var(--hy-theme-space-2); }
+halyard-app .hy-sidebar-show[data-hy-problem]::after { content: ""; position: absolute; top: 3px; right: 3px; width: 6px; height: 6px; border-radius: 50%; background: var(--hy-theme-color-status-red); }
 /* The drag handle on the sidebar's edge (role=separator; arrow keys resize, double-click resets). */
 halyard-app .hy-sidebar-resize { flex: none; width: 7px; margin: 0 -4px 0 -3px; position: relative; z-index: 2; cursor: col-resize; touch-action: none; }
-halyard-app .hy-sidebar-resize:hover, halyard-app .hy-sidebar-resize:focus-visible, halyard-app .hy-resizing .hy-sidebar-resize { background: var(--rl-color-accent); outline: none; }
+halyard-app .hy-sidebar-resize:hover, halyard-app .hy-sidebar-resize:focus-visible, halyard-app .hy-resizing .hy-sidebar-resize { background: var(--hy-theme-color-accent); outline: none; }
 halyard-app.hy-resizing { cursor: col-resize; user-select: none; }
 /* The footer is not sticky: it follows the menu and scrolls with it; margin-top: auto only pushes it down when the menu is short. */
-halyard-app .hy-sidebar-footer { margin-top: auto; padding: var(--rl-space-2) var(--rl-space-3) var(--rl-space-3); border-top: 1px solid var(--rl-color-border); }
+halyard-app .hy-sidebar-footer { margin-top: auto; padding: var(--hy-theme-space-2) var(--hy-theme-space-3) var(--hy-theme-space-3); border-top: 1px solid var(--hy-theme-color-border); }
 
 /* ---- Main column and page header ---- */
-halyard-app .hy-main-area { flex: 1; min-width: 0; height: 100%; overflow: auto; background: var(--hy-page-bg, var(--rl-color-bg)); }
+halyard-app .hy-main-area { flex: 1; min-width: 0; height: 100%; overflow: auto; background: var(--hy-page-bg, var(--hy-theme-color-bg)); }
 halyard-app .hy-screen { display: flex; flex-direction: column; min-height: 100%; }
 /* The header stays on view, so its actions are at hand anywhere on a long page. Above what sticks in the page, below its menus. */
 halyard-app .hy-header, halyard-app .hy-bar { position: sticky; top: 0; z-index: 10; }
 /* What sticks in a page stops under the header. The app measures the height. */
 halyard-app .hy-screen > .hy-page { --hy-sticky-top: var(--hy-header-height, 0px); }
-halyard-app .hy-header { display: flex; align-items: center; gap: var(--rl-space-3); min-height: 34px; padding: var(--rl-space-5) var(--hy-gutter) var(--rl-space-4); border-bottom: 1px solid var(--rl-color-border); background: var(--rl-color-bg); }
-halyard-app .hy-header .hy-title { flex: 0 1 auto; margin: 0; min-width: 0; font-size: var(--rl-font-size-xl); font-weight: var(--rl-font-weight-semibold); line-height: var(--rl-line-height-tight); }
+halyard-app .hy-header { display: flex; align-items: center; gap: var(--hy-theme-space-3); min-height: 34px; padding: var(--hy-theme-space-5) var(--hy-gutter) var(--hy-theme-space-4); border-bottom: 1px solid var(--hy-theme-color-border); background: var(--hy-theme-color-bg); }
+halyard-app .hy-header .hy-title { flex: 0 1 auto; margin: 0; min-width: 0; font-size: var(--hy-theme-font-size-xl); font-weight: var(--hy-theme-font-weight-semibold); line-height: var(--hy-theme-line-height-tight); }
 /* The title and the page's facts (core 2.2): facts follow the title and wrap below it. */
-halyard-app .hy-heading { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--rl-space-1) var(--rl-space-3); min-width: 0; }
-halyard-app .hy-facts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--rl-space-1) var(--rl-space-3); min-width: 0; font-size: var(--rl-font-size-sm); }
+halyard-app .hy-heading { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--hy-theme-space-1) var(--hy-theme-space-3); min-width: 0; }
+halyard-app .hy-facts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hy-theme-space-1) var(--hy-theme-space-3); min-width: 0; font-size: var(--hy-theme-font-size-sm); }
 halyard-app .hy-fact { overflow-wrap: anywhere; border: 0; background: none; padding: 0; font: inherit; color: inherit; }
-halyard-app .hy-fact-label { color: var(--rl-color-text-subtle); margin-right: var(--rl-space-1); }
-halyard-app .hy-fact-pill { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px; background: var(--rl-color-bg-sunken); font-weight: var(--rl-font-weight-medium); line-height: 20px; }
+halyard-app .hy-fact-label { color: var(--hy-theme-color-text-subtle); margin-right: var(--hy-theme-space-1); }
+halyard-app .hy-fact-pill { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px; background: var(--hy-theme-color-bg-sunken); font-weight: var(--hy-theme-font-weight-medium); line-height: 20px; }
 halyard-app button.hy-fact { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 0.2em; }
 halyard-app button.hy-fact-pill { text-decoration: none; }
 halyard-app button.hy-fact:hover:not(:disabled) { filter: brightness(0.95); }
@@ -78,19 +78,19 @@ halyard-app .hy-fact-pill.hy-tone-success { background: var(--hyc-t-success-bg);
 halyard-app .hy-fact-pill.hy-tone-warning { background: var(--hyc-t-warning-bg); color: var(--hyc-t-warning-fg); }
 halyard-app .hy-fact-pill.hy-tone-danger { background: var(--hyc-t-danger-bg); color: var(--hyc-t-danger-fg); }
 halyard-app .hy-visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-halyard-app .hy-header > .hy-badge { font-size: var(--rl-font-size-xs); color: var(--rl-color-text-subtle); background: none; padding: 2px var(--rl-space-2); }
+halyard-app .hy-header > .hy-badge { font-size: var(--hy-theme-font-size-xs); color: var(--hy-theme-color-text-subtle); background: none; padding: 2px var(--hy-theme-space-2); }
 /* A live stream is the normal state and needs no badge; Reconnecting, Sending and Gone still show. */
 halyard-app .hy-badge.hy-live { display: none; }
-halyard-app .hy-header > .hy-badge.hy-connecting::before { content: "●"; color: var(--rl-color-status-amber); margin-right: 4px; }
-halyard-app .hy-screen > .hy-page { display: block; min-height: 0; padding: var(--rl-space-4) var(--hy-gutter) var(--rl-space-8); flex: 1; }
+halyard-app .hy-header > .hy-badge.hy-connecting::before { content: "●"; color: var(--hy-theme-color-status-amber); margin-right: 4px; }
+halyard-app .hy-screen > .hy-page { display: block; min-height: 0; padding: var(--hy-theme-space-4) var(--hy-gutter) var(--hy-theme-space-8); flex: 1; }
 halyard-app .hy-sidebar .hy-page { padding: 0; }
 
 /* ---- Regions (core 10.2) ---- */
 /* Menus and bars of the main screen stay below the overlay. */
 halyard-app .hy-main-area { isolation: isolate; }
 halyard-app .hy-region-empty { min-height: 8rem; }
-halyard-app .hy-region-header { display: flex; align-items: center; gap: var(--rl-space-2); min-height: 28px; margin-bottom: var(--rl-space-3); }
-halyard-app .hy-region-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--rl-font-weight-semibold); }
+halyard-app .hy-region-header { display: flex; align-items: center; gap: var(--hy-theme-space-2); min-height: 28px; margin-bottom: var(--hy-theme-space-3); }
+halyard-app .hy-region-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--hy-theme-font-weight-semibold); }
 halyard-app .hy-region-page .hy-page { padding: 0; }
 /*
  * An overlay region (flyout@1) slides out from under the sidebar over the main screen, which does not move.
@@ -98,17 +98,17 @@ halyard-app .hy-region-page .hy-page { padding: 0; }
  * stays put. Only a new overlay and a new second page move; replacing a page moves nothing. A closed overlay or
  * second page slides back the same way: the client keeps it, as .hy-leaving, until its animation ends.
  */
-halyard-app .hy-regions-overlay { position: absolute; top: 0; bottom: 0; left: var(--hy-sidebar, var(--rl-sidebar-width)); z-index: var(--rl-z-shell-flyout); display: flex; max-width: calc(100% - var(--hy-sidebar, var(--rl-sidebar-width))); background: none; border: 0; box-shadow: none; animation: hyc-flyout-out var(--rl-duration-base) ease-out; }
+halyard-app .hy-regions-overlay { position: absolute; top: 0; bottom: 0; left: var(--hy-sidebar, var(--hy-theme-sidebar-width)); z-index: var(--hy-theme-z-shell-flyout); display: flex; max-width: calc(100% - var(--hy-sidebar, var(--hy-theme-sidebar-width))); background: none; border: 0; box-shadow: none; animation: hyc-flyout-out var(--hy-theme-duration-base) ease-out; }
 halyard-app .hy-regions-overlay > .hy-region:not(.hy-region-pages),
 halyard-app .hy-region-pages > .hy-region-column,
-halyard-app .hy-regions-overlay > .hy-region-column.hy-leaving { width: var(--hy-overlay, 360px); flex: none; min-width: 0; overflow: auto; padding: var(--rl-space-4); background: var(--rl-color-bg); border-right: 1px solid var(--rl-color-border); box-shadow: var(--rl-shadow-lg); }
+halyard-app .hy-regions-overlay > .hy-region-column.hy-leaving { width: var(--hy-overlay, 360px); flex: none; min-width: 0; overflow: auto; padding: var(--hy-theme-space-4); background: var(--hy-theme-color-bg); border-right: 1px solid var(--hy-theme-color-border); box-shadow: var(--hy-theme-shadow-lg); }
 halyard-app .hy-region-pages { display: flex; min-width: 0; }
 halyard-app .hy-region-pages > .hy-region-column + .hy-region-column { border-left: 0; }
 /* The second page shows an item, to read and edit without leaving the screen: it takes the free width, up to about a page. */
-halyard-app .hy-region-pages > .hy-region-column:last-child:not(:first-child) { width: 760px; flex: 0 1 auto; animation: hyc-flyout-out var(--rl-duration-base) ease-out; }
+halyard-app .hy-region-pages > .hy-region-column:last-child:not(:first-child) { width: 760px; flex: 0 1 auto; animation: hyc-flyout-out var(--hy-theme-duration-base) ease-out; }
 /* A closed second page slides back under the list beside it; a closed overlay slides back under the sidebar. */
-halyard-app .hy-regions-overlay > .hy-region-column.hy-leaving { width: 760px; flex: 0 1 auto; animation: hyc-flyout-back var(--rl-duration-base) ease-out forwards; }
-halyard-app .hy-regions-overlay.hy-leaving { animation: hyc-flyout-back var(--rl-duration-base) ease-out forwards; }
+halyard-app .hy-regions-overlay > .hy-region-column.hy-leaving { width: 760px; flex: 0 1 auto; animation: hyc-flyout-back var(--hy-theme-duration-base) ease-out forwards; }
+halyard-app .hy-regions-overlay.hy-leaving { animation: hyc-flyout-back var(--hy-theme-duration-base) ease-out forwards; }
 halyard-app .hy-regions-overlay.hy-leaving .hy-region-pages > .hy-region-column:last-child { animation: none; }
 /*
  * Moves a pane in from its own left edge and hides what has not crossed that edge yet, so it reads as
@@ -124,9 +124,9 @@ halyard-app .hy-regions-overlay.hy-leaving .hy-region-pages > .hy-region-column:
 }
 @media (prefers-reduced-motion: reduce) {
   halyard-app .hy-regions-overlay,
-  halyard-app .hy-region-pages > .hy-region-column:last-child:not(:first-child) { animation: hyc-flyout-fade var(--rl-duration-fast) var(--rl-ease); }
+  halyard-app .hy-region-pages > .hy-region-column:last-child:not(:first-child) { animation: hyc-flyout-fade var(--hy-theme-duration-fast) var(--hy-theme-ease); }
   halyard-app .hy-regions-overlay.hy-leaving,
-  halyard-app .hy-regions-overlay > .hy-region-column.hy-leaving { animation: hyc-flyout-fade-back var(--rl-duration-fast) var(--rl-ease) forwards; }
+  halyard-app .hy-regions-overlay > .hy-region-column.hy-leaving { animation: hyc-flyout-fade-back var(--hy-theme-duration-fast) var(--hy-theme-ease) forwards; }
 }
 @keyframes hyc-flyout-fade { from { opacity: 0; } }
 @keyframes hyc-flyout-fade-back { to { opacity: 0; } }
@@ -137,7 +137,7 @@ halyard-app .hy-regions-overlay.hy-leaving .hy-region-pages > .hy-region-column:
   halyard-app .hy-regions-overlay > .hy-region-column.hy-leaving { display: none; animation: none; }
 }
 /* One column: the overlay covers the window and shows only the top page (core 10.2.3). */
-halyard-app .hy-narrow > .hy-regions-overlay { position: fixed; inset: 0; max-width: none; overscroll-behavior: contain; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); background: var(--rl-color-bg); }
+halyard-app .hy-narrow > .hy-regions-overlay { position: fixed; inset: 0; max-width: none; overscroll-behavior: contain; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); background: var(--hy-theme-color-bg); }
 halyard-app .hy-narrow > .hy-regions-overlay > .hy-region:not(.hy-region-pages),
 halyard-app .hy-narrow .hy-region-pages,
 halyard-app .hy-narrow .hy-region-pages > .hy-region-column:last-child:not(:first-child),
@@ -153,17 +153,17 @@ halyard-app .hy-narrow.hy-has-tabs > .hy-menu-view { padding-bottom: calc(var(--
 halyard-app .hy-narrow > .hy-main-area[hidden] { display: none; }
 /* Only the bar with the controls stays; the title has the full width under it and scrolls away. */
 halyard-app .hy-narrow .hy-header-narrow { display: contents; }
-halyard-app .hy-narrow .hy-bar { display: flex; align-items: center; gap: var(--rl-space-2); margin: 0; min-height: 44px; border-bottom: 1px solid var(--rl-color-border); background: var(--rl-color-bg); padding: var(--rl-space-1) max(var(--rl-space-4), env(safe-area-inset-right)) var(--rl-space-1) max(var(--rl-space-2), env(safe-area-inset-left)); }
+halyard-app .hy-narrow .hy-bar { display: flex; align-items: center; gap: var(--hy-theme-space-2); margin: 0; min-height: 44px; border-bottom: 1px solid var(--hy-theme-color-border); background: var(--hy-theme-color-bg); padding: var(--hy-theme-space-1) max(var(--hy-theme-space-4), env(safe-area-inset-right)) var(--hy-theme-space-1) max(var(--hy-theme-space-2), env(safe-area-inset-left)); }
 halyard-app .hy-bar-space { flex: 1; }
-halyard-app .hy-narrow .hy-header-narrow > .hy-heading { flex: none; margin: 0; padding: var(--rl-space-3) max(var(--rl-space-4), env(safe-area-inset-right)) var(--rl-space-3) max(var(--rl-space-4), env(safe-area-inset-left)); }
-halyard-app .hy-narrow .hy-screen > .hy-page { padding-left: max(var(--rl-space-4), env(safe-area-inset-left)); padding-right: max(var(--rl-space-4), env(safe-area-inset-right)); }
+halyard-app .hy-narrow .hy-header-narrow > .hy-heading { flex: none; margin: 0; padding: var(--hy-theme-space-3) max(var(--hy-theme-space-4), env(safe-area-inset-right)) var(--hy-theme-space-3) max(var(--hy-theme-space-4), env(safe-area-inset-left)); }
+halyard-app .hy-narrow .hy-screen > .hy-page { padding-left: max(var(--hy-theme-space-4), env(safe-area-inset-left)); padding-right: max(var(--hy-theme-space-4), env(safe-area-inset-right)); }
 halyard-app .hy-narrow > .hy-menu-view { width: 100%; height: auto; min-height: 100dvh; border-right: 0; padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
-halyard-app .hy-menu-view-header { display: flex; align-items: center; gap: var(--rl-space-2); padding: var(--rl-space-3) var(--rl-space-3) 0 var(--rl-space-5); }
-halyard-app .hy-menu-view-header > .hy-shell-title { flex: 1; min-width: 0; font-weight: var(--rl-font-weight-semibold); }
+halyard-app .hy-menu-view-header { display: flex; align-items: center; gap: var(--hy-theme-space-2); padding: var(--hy-theme-space-3) var(--hy-theme-space-3) 0 var(--hy-theme-space-5); }
+halyard-app .hy-menu-view-header > .hy-shell-title { flex: 1; min-width: 0; font-weight: var(--hy-theme-font-weight-semibold); }
 halyard-app .hy-menu-view-header > .hy-shell-title:focus { outline: none; }
-halyard-app .hy-tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--rl-z-shell-panel); display: flex; height: calc(var(--hy-tabbar) + env(safe-area-inset-bottom)); padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); background: var(--rl-color-sidebar-bg); border-top: 1px solid var(--rl-color-border); }
-halyard-app .hy-tabbar-item { flex: 1 1 0; min-width: 0; min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 2px; border: 0; border-radius: 0; background: none; font: inherit; font-size: var(--rl-font-size-xs); color: var(--rl-color-text-muted); text-decoration: none; cursor: pointer; }
-halyard-app .hy-tabbar-item[aria-current="page"], halyard-app .hy-tabbar-item[aria-expanded="true"] { color: var(--hy-accent-text, var(--rl-color-accent)); font-weight: var(--rl-font-weight-semibold); }
+halyard-app .hy-tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--hy-theme-z-shell-panel); display: flex; height: calc(var(--hy-tabbar) + env(safe-area-inset-bottom)); padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); background: var(--hy-theme-color-sidebar-bg); border-top: 1px solid var(--hy-theme-color-border); }
+halyard-app .hy-tabbar-item { flex: 1 1 0; min-width: 0; min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 2px; border: 0; border-radius: 0; background: none; font: inherit; font-size: var(--hy-theme-font-size-xs); color: var(--hy-theme-color-text-muted); text-decoration: none; cursor: pointer; }
+halyard-app .hy-tabbar-item[aria-current="page"], halyard-app .hy-tabbar-item[aria-expanded="true"] { color: var(--hy-accent-text, var(--hy-theme-color-accent)); font-weight: var(--hy-theme-font-weight-semibold); }
 halyard-app .hy-tabbar-icon { width: 22px; height: 22px; flex: none; }
 halyard-app .hy-tabbar-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* The tab bar never rides on the on-screen keyboard. */
@@ -173,136 +173,136 @@ halyard-app .hy-narrow:has(input:focus, textarea:focus, select:focus, [contented
   halyard-app .hy-tabbar { position: static; }
   halyard-app .hy-narrow.hy-has-tabs > .hy-main-area, halyard-app .hy-narrow.hy-has-tabs > .hy-menu-view { padding-bottom: 0; }
 }
-halyard-app .hy-sheet { position: fixed; inset: 0; z-index: var(--rl-z-shell-panel-full); display: flex; flex-direction: column; overflow: auto; overscroll-behavior: contain; background: var(--rl-color-bg); padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+halyard-app .hy-sheet { position: fixed; inset: 0; z-index: var(--hy-theme-z-shell-panel-full); display: flex; flex-direction: column; overflow: auto; overscroll-behavior: contain; background: var(--hy-theme-color-bg); padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 halyard-app .hy-sheet:focus { outline: none; }
-halyard-app .hy-sheet-header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: var(--rl-space-2); padding: var(--rl-space-2) var(--rl-space-4); background: var(--rl-color-bg); border-bottom: 1px solid var(--rl-color-border); }
-halyard-app .hy-sheet-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--rl-font-weight-semibold); }
-halyard-app .hy-sheet > .hy-region { padding: var(--rl-space-4); }
-halyard-app .hy-sheet-close, halyard-app .hy-sheet-open { min-height: 36px; padding: 0 var(--rl-space-3); border: 1px solid var(--rl-color-border); border-radius: var(--rl-radius-md); background: var(--rl-color-bg); font: inherit; color: var(--rl-color-text); cursor: pointer; }
-halyard-app .hy-narrow > .hy-toasts { left: var(--rl-space-3); right: var(--rl-space-3); }
-halyard-app .hy-narrow.hy-has-tabs > .hy-toasts { bottom: calc(var(--hy-tabbar) + env(safe-area-inset-bottom) + var(--rl-space-3)); }
+halyard-app .hy-sheet-header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: var(--hy-theme-space-2); padding: var(--hy-theme-space-2) var(--hy-theme-space-4); background: var(--hy-theme-color-bg); border-bottom: 1px solid var(--hy-theme-color-border); }
+halyard-app .hy-sheet-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--hy-theme-font-weight-semibold); }
+halyard-app .hy-sheet > .hy-region { padding: var(--hy-theme-space-4); }
+halyard-app .hy-sheet-close, halyard-app .hy-sheet-open { min-height: 36px; padding: 0 var(--hy-theme-space-3); border: 1px solid var(--hy-theme-color-border); border-radius: var(--hy-theme-radius-md); background: var(--hy-theme-color-bg); font: inherit; color: var(--hy-theme-color-text); cursor: pointer; }
+halyard-app .hy-narrow > .hy-toasts { left: var(--hy-theme-space-3); right: var(--hy-theme-space-3); }
+halyard-app .hy-narrow.hy-has-tabs > .hy-toasts { bottom: calc(var(--hy-tabbar) + env(safe-area-inset-bottom) + var(--hy-theme-space-3)); }
 /* Touch targets of at least 44px. */
 halyard-app .hy-narrow .hy-icon-button { min-width: 44px; height: 44px; }
 halyard-app .hy-narrow button, halyard-app .hy-narrow summary.hy-act, halyard-app .hy-narrow .hy-sheet-close, halyard-app .hy-narrow .hy-sheet-open { min-height: 44px; }
 halyard-app .hy-narrow .hy-menu-lens a, halyard-app .hy-narrow .hy-menu-lens button { min-height: 44px; }
 
 /* ---- Buttons and menus of the shell ---- */
-halyard-app .hy-icon-button { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; padding: 0 6px; border: 0; border-radius: var(--rl-radius-md); background: transparent; font: inherit; color: var(--rl-color-text-muted); cursor: pointer; list-style: none; text-decoration: none; }
-halyard-app .hy-icon-button:hover { background: var(--rl-color-bg-hover); color: var(--rl-color-text); }
+halyard-app .hy-icon-button { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; padding: 0 6px; border: 0; border-radius: var(--hy-theme-radius-md); background: transparent; font: inherit; color: var(--hy-theme-color-text-muted); cursor: pointer; list-style: none; text-decoration: none; }
+halyard-app .hy-icon-button:hover { background: var(--hy-theme-color-bg-hover); color: var(--hy-theme-color-text); }
 halyard-app summary.hy-icon-button::-webkit-details-marker,
 halyard-app summary.hy-act::-webkit-details-marker,
 halyard-app summary.hy-menu-button::-webkit-details-marker { display: none; }
 halyard-app summary { list-style: none; }
-halyard-app .hy-menu-item { display: block; width: 100%; padding: 6px 8px; border: 0; border-radius: var(--rl-radius-sm); background: none; font: inherit; color: inherit; text-align: left; text-decoration: none; cursor: pointer; white-space: nowrap; }
-halyard-app .hy-menu-item:hover { background: var(--rl-color-bg-hover); }
-halyard-app .hy-menu-item.hy-danger { color: var(--rl-color-danger); }
-halyard-app .hy-menu-item.hy-danger:hover { background: var(--rl-color-danger-bg); }
+halyard-app .hy-menu-item { display: block; width: 100%; padding: 6px 8px; border: 0; border-radius: var(--hy-theme-radius-sm); background: none; font: inherit; color: inherit; text-align: left; text-decoration: none; cursor: pointer; white-space: nowrap; }
+halyard-app .hy-menu-item:hover { background: var(--hy-theme-color-bg-hover); }
+halyard-app .hy-menu-item.hy-danger { color: var(--hy-theme-color-danger); }
+halyard-app .hy-menu-item.hy-danger:hover { background: var(--hy-theme-color-danger-bg); }
 halyard-app .hy-menu-item.hy-decline { color: inherit; }
-halyard-app .hy-menu-item.hy-main { font-weight: var(--rl-font-weight-semibold); }
-halyard-app .hy-menu-heading { padding: 6px 8px 2px; font-size: var(--rl-font-size-xs); color: var(--rl-color-text-subtle); }
-halyard-app .hy-indent { padding-left: var(--rl-space-5); }
+halyard-app .hy-menu-item.hy-main { font-weight: var(--hy-theme-font-weight-semibold); }
+halyard-app .hy-menu-heading { padding: 6px 8px 2px; font-size: var(--hy-theme-font-size-xs); color: var(--hy-theme-color-text-subtle); }
+halyard-app .hy-indent { padding-left: var(--hy-theme-space-5); }
 halyard-app .hy-link { color: inherit; text-decoration: none; }
 halyard-app button.hy-link { border: 0; background: none; padding: 0; font: inherit; text-align: left; cursor: pointer; }
 
 /* ---- The list layout ---- */
-halyard-app .hy-blocks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--rl-space-2); }
-halyard-app .hy-blocks > .hy-row { display: flex; align-items: flex-start; gap: var(--rl-space-2); }
+halyard-app .hy-blocks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--hy-theme-space-2); }
+halyard-app .hy-blocks > .hy-row { display: flex; align-items: flex-start; gap: var(--hy-theme-space-2); }
 halyard-app .hy-blocks > .hy-row > .hy-content { flex: 1; min-width: 0; }
-halyard-app .hy-blocks > .hy-row.hy-highlight > .hy-content > * { box-shadow: 0 0 0 2px var(--rl-color-focus); }
+halyard-app .hy-blocks > .hy-row.hy-highlight > .hy-content > * { box-shadow: 0 0 0 2px var(--hy-theme-color-focus); }
 halyard-app .hy-blocks > .hy-row.hy-busy { opacity: 0.65; }
 /* A click on the row opens it. The title is the link; a row without a title link has its own, shown with keyboard focus. */
 halyard-app .hy-blocks > .hy-row > .hy-open:not(:focus-visible) { position: absolute; width: 1px; height: 1px; min-width: 0; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
 halyard-app .hy-blocks > .hy-row:has(> .hy-content a.hy-title-link) > .hy-open { display: none; }
 /* The block draws its actions as buttons, so a menu with the same ones adds nothing. A menu with groups has more: marks and drop targets. */
 halyard-app .hy-blocks > .hy-row:has(> .hy-content > .hy-block > .hy-actions) > .hy-menu:not(:has(.hy-menu-group)) { display: none; }
-halyard-app .hy-blocks > .hy-row:focus-visible { outline: 2px solid var(--rl-color-focus); outline-offset: 2px; border-radius: var(--rl-radius-md); }
-halyard-app .hy-markup { margin: var(--rl-space-5) 0; }
-halyard-app .hy-markup .hy-markup { margin: var(--rl-space-3) 0 var(--rl-space-3) var(--rl-space-4); }
-halyard-app .hy-markup.hy-drop-target { outline: 2px dashed var(--rl-color-accent); outline-offset: 4px; border-radius: var(--rl-radius-md); }
-halyard-app .hy-markup-header { display: flex; align-items: center; gap: var(--rl-space-2); margin-bottom: var(--rl-space-2); }
+halyard-app .hy-blocks > .hy-row:focus-visible { outline: 2px solid var(--hy-theme-color-focus); outline-offset: 2px; border-radius: var(--hy-theme-radius-md); }
+halyard-app .hy-markup { margin: var(--hy-theme-space-5) 0; }
+halyard-app .hy-markup .hy-markup { margin: var(--hy-theme-space-3) 0 var(--hy-theme-space-3) var(--hy-theme-space-4); }
+halyard-app .hy-markup.hy-drop-target { outline: 2px dashed var(--hy-theme-color-accent); outline-offset: 4px; border-radius: var(--hy-theme-radius-md); }
+halyard-app .hy-markup-header { display: flex; align-items: center; gap: var(--hy-theme-space-2); margin-bottom: var(--hy-theme-space-2); }
 halyard-app .hy-markup-header > .hy-content { flex: 1; }
-halyard-app .hy-links { margin-top: var(--rl-space-6); }
+halyard-app .hy-links { margin-top: var(--hy-theme-space-6); }
 halyard-app .hy-unavailable,
-halyard-app .hy-loading { padding: var(--rl-space-8) var(--hy-gutter); text-align: center; color: var(--rl-color-text-muted); }
-halyard-app .hy-notices { list-style: none; margin: 0 0 var(--rl-space-3); padding: var(--rl-space-3) var(--rl-space-4); border-radius: var(--rl-radius-sm); border-left: 3px solid; }
-halyard-app .hy-notices.hy-refused { background: var(--rl-color-bg-sunken); border-color: var(--rl-color-danger); }
-halyard-app .hy-notices.hy-warnings { background: var(--hy-warning-bg); border-color: var(--rl-color-status-amber); color: var(--hy-warning-fg); }
-halyard-app .hy-outline { white-space: pre-wrap; font: var(--rl-font-size-sm) var(--hy-mono); }
+halyard-app .hy-loading { padding: var(--hy-theme-space-8) var(--hy-gutter); text-align: center; color: var(--hy-theme-color-text-muted); }
+halyard-app .hy-notices { list-style: none; margin: 0 0 var(--hy-theme-space-3); padding: var(--hy-theme-space-3) var(--hy-theme-space-4); border-radius: var(--hy-theme-radius-sm); border-left: 3px solid; }
+halyard-app .hy-notices.hy-refused { background: var(--hy-theme-color-bg-sunken); border-color: var(--hy-theme-color-danger); }
+halyard-app .hy-notices.hy-warnings { background: var(--hy-warning-bg); border-color: var(--hy-theme-color-status-amber); color: var(--hy-warning-fg); }
+halyard-app .hy-outline { white-space: pre-wrap; font: var(--hy-theme-font-size-sm) var(--hy-mono); }
 
 /* ---- Filter bar, bulk bar and form pages ---- */
-halyard-app .hy-filters { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: flex-end; gap: var(--rl-space-3); margin-bottom: var(--rl-space-4); }
-halyard-app .hy-filter { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--rl-space-3); }
+halyard-app .hy-filters { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: flex-end; gap: var(--hy-theme-space-3); margin-bottom: var(--hy-theme-space-4); }
+halyard-app .hy-filter { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--hy-theme-space-3); }
 /* The bulk bar floats over the bottom of the screen, so choosing a row never moves the rows. */
-halyard-app .hy-bulk { position: fixed; bottom: var(--rl-space-6, 24px); left: 50%; transform: translateX(-50%); z-index: var(--rl-z-drawer); display: flex; align-items: center; gap: var(--rl-space-2); margin: 0; padding: var(--rl-space-2) var(--rl-space-3); border-radius: var(--rl-radius-lg); background: var(--rl-color-bg-raised); border: 1px solid var(--rl-color-border-raised); box-shadow: var(--rl-shadow-lg, var(--rl-shadow-md)); white-space: nowrap; max-width: calc(100vw - 2 * var(--rl-space-4, 16px)); overflow-x: auto; }
-halyard-app .hy-bulk button:not(.hy-icon-button) { min-height: var(--rl-control-height); padding: 0 var(--rl-space-3); border: 1px solid var(--rl-color-border-strong); border-radius: var(--rl-radius-md); background: var(--rl-color-bg); font: inherit; cursor: pointer; }
-halyard-app .hy-inline-form { display: flex; flex-direction: column; gap: var(--rl-space-4); max-width: 560px; }
+halyard-app .hy-bulk { position: fixed; bottom: var(--hy-theme-space-6, 24px); left: 50%; transform: translateX(-50%); z-index: var(--hy-theme-z-drawer); display: flex; align-items: center; gap: var(--hy-theme-space-2); margin: 0; padding: var(--hy-theme-space-2) var(--hy-theme-space-3); border-radius: var(--hy-theme-radius-lg); background: var(--hy-theme-color-bg-raised); border: 1px solid var(--hy-theme-color-border-raised); box-shadow: var(--hy-theme-shadow-lg, var(--hy-theme-shadow-md)); white-space: nowrap; max-width: calc(100vw - 2 * var(--hy-theme-space-4, 16px)); overflow-x: auto; }
+halyard-app .hy-bulk button:not(.hy-icon-button) { min-height: var(--hy-theme-control-height); padding: 0 var(--hy-theme-space-3); border: 1px solid var(--hy-theme-color-border-strong); border-radius: var(--hy-theme-radius-md); background: var(--hy-theme-color-bg); font: inherit; cursor: pointer; }
+halyard-app .hy-inline-form { display: flex; flex-direction: column; gap: var(--hy-theme-space-4); max-width: 560px; }
 
 /* ---- Dialogs: forms, targets, tasks, palette, shortcuts ---- */
-halyard-app dialog.hy-dialog { color: var(--rl-color-text); }
-halyard-app dialog.hy-dialog::backdrop { background: var(--rl-color-scrim); }
-halyard-app dialog.hy-dialog h2 { margin: 0; font-size: var(--rl-font-size-lg); font-weight: var(--rl-font-weight-semibold); }
-halyard-app dialog.hy-dialog form { display: flex; flex-direction: column; gap: var(--rl-space-4); }
-halyard-app .hy-buttons { display: flex; justify-content: flex-end; gap: var(--rl-space-2); }
+halyard-app dialog.hy-dialog { color: var(--hy-theme-color-text); }
+halyard-app dialog.hy-dialog::backdrop { background: var(--hy-theme-color-scrim); }
+halyard-app dialog.hy-dialog h2 { margin: 0; font-size: var(--hy-theme-font-size-lg); font-weight: var(--hy-theme-font-weight-semibold); }
+halyard-app dialog.hy-dialog form { display: flex; flex-direction: column; gap: var(--hy-theme-space-4); }
+halyard-app .hy-buttons { display: flex; justify-content: flex-end; gap: var(--hy-theme-space-2); }
 /* A form's danger actions go last in its row. Visual order only: the reading and focus order stay the action
    order, so a server that wants them last for everyone lists them last (core may later draw them last). */
 halyard-app .hy-form > .hy-buttons > button.hy-danger { order: 1; }
-halyard-app .hy-buttons button { min-height: var(--rl-control-height); padding: 0 var(--rl-space-4); border: 1px solid var(--rl-color-border-strong); border-radius: var(--rl-radius-md); background: var(--rl-color-bg); font: inherit; color: var(--rl-color-text); cursor: pointer; }
-halyard-app .hy-buttons button:where(.hy-main) { font-weight: var(--hy-main-weight, var(--rl-font-weight-normal)); }
-halyard-app .hy-buttons button.hy-main { background: var(--rl-color-accent); border-color: var(--rl-color-accent); color: var(--rl-color-text-inverse); }
-halyard-app .hy-buttons button.hy-main:hover { background: var(--rl-color-accent-hover); border-color: var(--rl-color-accent-hover); }
-halyard-app .hy-buttons button.hy-danger { background: var(--rl-color-danger); border-color: var(--rl-color-danger); color: var(--rl-color-text-inverse); }
-halyard-app .hy-buttons button.hy-danger:hover { background: var(--rl-color-danger-hover); border-color: var(--rl-color-danger-hover); }
-halyard-app .hy-buttons button:not(.hy-main):not(.hy-danger):hover { background: var(--rl-color-bg-hover); }
+halyard-app .hy-buttons button { min-height: var(--hy-theme-control-height); padding: 0 var(--hy-theme-space-4); border: 1px solid var(--hy-theme-color-border-strong); border-radius: var(--hy-theme-radius-md); background: var(--hy-theme-color-bg); font: inherit; color: var(--hy-theme-color-text); cursor: pointer; }
+halyard-app .hy-buttons button:where(.hy-main) { font-weight: var(--hy-main-weight, var(--hy-theme-font-weight-normal)); }
+halyard-app .hy-buttons button.hy-main { background: var(--hy-theme-color-accent); border-color: var(--hy-theme-color-accent); color: var(--hy-theme-color-text-inverse); }
+halyard-app .hy-buttons button.hy-main:hover { background: var(--hy-theme-color-accent-hover); border-color: var(--hy-theme-color-accent-hover); }
+halyard-app .hy-buttons button.hy-danger { background: var(--hy-theme-color-danger); border-color: var(--hy-theme-color-danger); color: var(--hy-theme-color-text-inverse); }
+halyard-app .hy-buttons button.hy-danger:hover { background: var(--hy-theme-color-danger-hover); border-color: var(--hy-theme-color-danger-hover); }
+halyard-app .hy-buttons button:not(.hy-main):not(.hy-danger):hover { background: var(--hy-theme-color-bg-hover); }
 halyard-app dialog.hy-confirm { width: min(420px, 94vw); }
 
 /* ---- Header actions: page actions of weight main, with their key hint ---- */
-halyard-app .hy-header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--rl-space-2); }
-halyard-app .hy-header-actions button { display: inline-flex; align-items: center; min-height: var(--rl-control-height); padding: 0 var(--rl-space-3); border: 1px solid var(--rl-color-border-strong); border-radius: var(--rl-radius-md); background: var(--rl-color-bg); font: inherit; color: var(--rl-color-text); cursor: pointer; }
-halyard-app .hy-header-actions button:hover:not(:disabled) { background: var(--rl-color-bg-hover); }
-halyard-app .hy-header-actions button.hy-main { background: var(--rl-color-accent); border-color: var(--rl-color-accent); color: var(--rl-color-text-inverse); }
-halyard-app .hy-header-actions button.hy-main:hover:not(:disabled) { background: var(--rl-color-accent-hover); border-color: var(--rl-color-accent-hover); }
-halyard-app .hy-header-actions button.hy-danger { border-color: var(--rl-color-danger); color: var(--rl-color-danger); }
-halyard-app .hy-header-actions button.hy-danger:hover:not(:disabled) { background: var(--rl-color-danger-bg); }
+halyard-app .hy-header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hy-theme-space-2); }
+halyard-app .hy-header-actions button { display: inline-flex; align-items: center; min-height: var(--hy-theme-control-height); padding: 0 var(--hy-theme-space-3); border: 1px solid var(--hy-theme-color-border-strong); border-radius: var(--hy-theme-radius-md); background: var(--hy-theme-color-bg); font: inherit; color: var(--hy-theme-color-text); cursor: pointer; }
+halyard-app .hy-header-actions button:hover:not(:disabled) { background: var(--hy-theme-color-bg-hover); }
+halyard-app .hy-header-actions button.hy-main { background: var(--hy-theme-color-accent); border-color: var(--hy-theme-color-accent); color: var(--hy-theme-color-text-inverse); }
+halyard-app .hy-header-actions button.hy-main:hover:not(:disabled) { background: var(--hy-theme-color-accent-hover); border-color: var(--hy-theme-color-accent-hover); }
+halyard-app .hy-header-actions button.hy-danger { border-color: var(--hy-theme-color-danger); color: var(--hy-theme-color-danger); }
+halyard-app .hy-header-actions button.hy-danger:hover:not(:disabled) { background: var(--hy-theme-color-danger-bg); }
 halyard-app .hy-header-actions button:disabled { opacity: 0.6; cursor: default; }
-halyard-app summary.hy-menu-text { display: inline-flex; align-items: center; gap: var(--rl-space-1); min-height: var(--rl-control-height); padding: 0 var(--rl-space-3); border: 1px solid var(--rl-color-border-strong); border-radius: var(--rl-radius-md); background: var(--rl-color-bg); color: var(--rl-color-text); list-style: none; cursor: pointer; }
+halyard-app summary.hy-menu-text { display: inline-flex; align-items: center; gap: var(--hy-theme-space-1); min-height: var(--hy-theme-control-height); padding: 0 var(--hy-theme-space-3); border: 1px solid var(--hy-theme-color-border-strong); border-radius: var(--hy-theme-radius-md); background: var(--hy-theme-color-bg); color: var(--hy-theme-color-text); list-style: none; cursor: pointer; }
 halyard-app summary.hy-menu-text::-webkit-details-marker { display: none; }
-halyard-app summary.hy-menu-text:hover { background: var(--rl-color-bg-hover); }
-halyard-app summary.hy-menu-text.hy-main { background: var(--rl-color-accent); border-color: var(--rl-color-accent); color: var(--rl-color-text-inverse); }
-halyard-app summary.hy-menu-text.hy-main:hover { background: var(--rl-color-accent-hover); border-color: var(--rl-color-accent-hover); }
-halyard-app .hy-header-actions kbd { margin-left: var(--rl-space-2); font: inherit; font-size: var(--rl-font-size-xs); opacity: 0.7; }
-halyard-app .hy-error { color: var(--rl-color-danger); font-size: var(--rl-font-size-sm); }
+halyard-app summary.hy-menu-text:hover { background: var(--hy-theme-color-bg-hover); }
+halyard-app summary.hy-menu-text.hy-main { background: var(--hy-theme-color-accent); border-color: var(--hy-theme-color-accent); color: var(--hy-theme-color-text-inverse); }
+halyard-app summary.hy-menu-text.hy-main:hover { background: var(--hy-theme-color-accent-hover); border-color: var(--hy-theme-color-accent-hover); }
+halyard-app .hy-header-actions kbd { margin-left: var(--hy-theme-space-2); font: inherit; font-size: var(--hy-theme-font-size-xs); opacity: 0.7; }
+halyard-app .hy-error { color: var(--hy-theme-color-danger); font-size: var(--hy-theme-font-size-sm); }
 halyard-app .hy-input.hy-inline { flex-direction: row; align-items: center; }
 halyard-app .hy-choices { display: flex; flex-direction: column; gap: 2px; }
 halyard-app .hy-help { margin: 0; color: var(--hy-muted); }
-halyard-app .hy-targets { display: flex; flex-direction: column; gap: var(--rl-space-2); }
+halyard-app .hy-targets { display: flex; flex-direction: column; gap: var(--hy-theme-space-2); }
 halyard-app dialog.hy-task { width: min(860px, 94vw); padding: 0; }
 halyard-app dialog.hy-task .hy-screen { min-height: 0; }
-halyard-app .hy-palette { gap: var(--rl-space-2); padding: var(--rl-space-3); }
-halyard-app .hy-palette-input { width: 100%; min-height: var(--rl-control-height); padding: 6px var(--rl-space-3); border: 1px solid var(--rl-color-border-strong); border-radius: var(--rl-radius-md); background: var(--rl-color-bg); font: inherit; color: var(--rl-color-text); }
+halyard-app .hy-palette { gap: var(--hy-theme-space-2); padding: var(--hy-theme-space-3); }
+halyard-app .hy-palette-input { width: 100%; min-height: var(--hy-theme-control-height); padding: 6px var(--hy-theme-space-3); border: 1px solid var(--hy-theme-color-border-strong); border-radius: var(--hy-theme-radius-md); background: var(--hy-theme-color-bg); font: inherit; color: var(--hy-theme-color-text); }
 halyard-app .hy-palette-list,
 halyard-app .hy-relation-list { list-style: none; margin: 0; padding: 0; max-height: 320px; overflow: auto; }
 halyard-app .hy-palette-list li,
-halyard-app .hy-relation-list li { display: flex; justify-content: space-between; gap: var(--rl-space-3); padding: 6px 8px; border-radius: var(--rl-radius-sm); cursor: pointer; }
+halyard-app .hy-relation-list li { display: flex; justify-content: space-between; gap: var(--hy-theme-space-3); padding: 6px 8px; border-radius: var(--hy-theme-radius-sm); cursor: pointer; }
 halyard-app .hy-palette-list li.hy-active,
-halyard-app .hy-relation-list li.hy-active { background: var(--rl-color-bg-hover); }
+halyard-app .hy-relation-list li.hy-active { background: var(--hy-theme-color-bg-hover); }
 halyard-app hy-relation { position: relative; display: block; }
-halyard-app .hy-relation-list { position: absolute; z-index: var(--rl-z-menu); left: 0; right: 0; padding: 4px; background: var(--rl-color-bg-raised); border: 1px solid var(--rl-color-border-raised); border-radius: var(--rl-radius-lg); box-shadow: var(--rl-shadow-lg); }
+halyard-app .hy-relation-list { position: absolute; z-index: var(--hy-theme-z-menu); left: 0; right: 0; padding: 4px; background: var(--hy-theme-color-bg-raised); border: 1px solid var(--hy-theme-color-border-raised); border-radius: var(--hy-theme-radius-lg); box-shadow: var(--hy-theme-shadow-lg); }
 
 /* ---- Notices and progress ---- */
-halyard-app .hy-toasts { position: fixed; right: var(--rl-space-4); bottom: var(--rl-space-4); z-index: var(--rl-z-modal); display: flex; flex-direction: column; gap: var(--rl-space-2); }
-halyard-app .hy-toast { display: flex; align-items: flex-start; gap: var(--rl-space-2); max-width: 380px; overflow-wrap: anywhere; padding: var(--rl-space-3) var(--rl-space-4); border-radius: var(--rl-radius-lg); background: var(--rl-color-bg-raised); border: 1px solid var(--rl-color-border-raised); box-shadow: var(--rl-shadow-lg); }
-halyard-app .hy-progress { animation: hy-progress 1.4s ease-in-out infinite; background: var(--rl-color-accent); }
+halyard-app .hy-toasts { position: fixed; right: var(--hy-theme-space-4); bottom: var(--hy-theme-space-4); z-index: var(--hy-theme-z-modal); display: flex; flex-direction: column; gap: var(--hy-theme-space-2); }
+halyard-app .hy-toast { display: flex; align-items: flex-start; gap: var(--hy-theme-space-2); max-width: 380px; overflow-wrap: anywhere; padding: var(--hy-theme-space-3) var(--hy-theme-space-4); border-radius: var(--hy-theme-radius-lg); background: var(--hy-theme-color-bg-raised); border: 1px solid var(--hy-theme-color-border-raised); box-shadow: var(--hy-theme-shadow-lg); }
+halyard-app .hy-progress { animation: hy-progress 1.4s ease-in-out infinite; background: var(--hy-theme-color-accent); }
 @media (prefers-reduced-motion: reduce) {
   halyard-app .hy-progress { animation: none; }
 }
 
 /* ---- Marks and quotes (core 3.1, 6.4; vocabulary 12.2) ---- */
 /* A mark only adds a background and an underline; the text stays as it is. */
-halyard-app .hy-mark { background: var(--rl-color-bg-selected); color: inherit; border-bottom: 2px solid var(--rl-color-accent); border-radius: 2px; cursor: pointer; }
-halyard-app .hy-mark:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--rl-color-focus); }
-halyard-app .hy-mark-heading { padding: 6px 8px 2px; font-weight: var(--rl-font-weight-semibold); }
+halyard-app .hy-mark { background: var(--hy-theme-color-bg-selected); color: inherit; border-bottom: 2px solid var(--hy-theme-color-accent); border-radius: 2px; cursor: pointer; }
+halyard-app .hy-mark:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--hy-theme-color-focus); }
+halyard-app .hy-mark-heading { padding: 6px 8px 2px; font-weight: var(--hy-theme-font-weight-semibold); }
 /* The floating quote button sits over the text selection. */
-halyard-app .hy-quote-button { position: fixed; z-index: 30; padding: 4px 10px; border: 1px solid var(--rl-color-border); border-radius: var(--rl-radius-md); background: var(--rl-color-bg); color: var(--rl-color-text); font: inherit; box-shadow: 0 2px 8px rgb(0 0 0 / 0.2); cursor: pointer; }
+halyard-app .hy-quote-button { position: fixed; z-index: 30; padding: 4px 10px; border: 1px solid var(--hy-theme-color-border); border-radius: var(--hy-theme-radius-md); background: var(--hy-theme-color-bg); color: var(--hy-theme-color-text); font: inherit; box-shadow: 0 2px 8px rgb(0 0 0 / 0.2); cursor: pointer; }
 /* Lenses on a phone: heads wrap, and a small menu button gets a 44px touch area without moving. */
 halyard-app .hy-narrow .hy-cal-head { flex-wrap: wrap; }
 halyard-app .hy-narrow summary.hy-menu-button { position: relative; }
@@ -342,8 +342,8 @@ halyard-app .hy-regions-trailing {
   flex: 0 0 min(35rem, 50vw);
   min-width: 0;
   overflow: auto;
-  padding: var(--rl-space-4) var(--rl-space-5);
-  border-left: 1px solid var(--rl-color-border);
+  padding: var(--hy-theme-space-4) var(--hy-theme-space-5);
+  border-left: 1px solid var(--hy-theme-color-border);
 }
 .hy-regions-trailing .hy-fields { overflow-wrap: anywhere; }
 
@@ -370,13 +370,13 @@ halyard-app .hy-regions-trailing {
 .hy-lost, .hy-toast {
   display: flex;
   align-items: center;
-  gap: var(--rl-space-3);
-  padding: var(--rl-space-3);
-  background: var(--rl-color-bg);
-  color: var(--rl-color-text);
-  border: 1px solid var(--rl-color-border);
-  border-radius: var(--rl-radius-md);
-  box-shadow: var(--rl-shadow-lg);
+  gap: var(--hy-theme-space-3);
+  padding: var(--hy-theme-space-3);
+  background: var(--hy-theme-color-bg);
+  color: var(--hy-theme-color-text);
+  border: 1px solid var(--hy-theme-color-border);
+  border-radius: var(--hy-theme-radius-md);
+  box-shadow: var(--hy-theme-shadow-lg);
   overflow-wrap: anywhere;
 }
 .hy-lost {
@@ -387,19 +387,19 @@ halyard-app .hy-regions-trailing {
 .hy-toasts {
   bottom: 1rem;
   display: grid;
-  gap: var(--rl-space-2);
+  gap: var(--hy-theme-space-2);
   width: min(24rem, calc(100vw - 2rem));
 }
 .hy-toast > button { margin-left: auto; }
 
-halyard-app .hy-saved-views { padding: .5rem; border-bottom: 1px solid var(--rl-color-border); overflow: auto; }
-halyard-app .hy-saved-views summary { cursor: pointer; color: var(--rl-color-text-muted); }
+halyard-app .hy-saved-views { padding: .5rem; border-bottom: 1px solid var(--hy-theme-color-border); overflow: auto; }
+halyard-app .hy-saved-views summary { cursor: pointer; color: var(--hy-theme-color-text-muted); }
 halyard-app dialog.hy-dialog .hy-saved-views :is(form, div) { display: flex; flex-direction: row; align-items: center; gap: .5rem; margin-block: .5rem; }
-halyard-app .hy-saved-views input { padding: .4rem; border: 1px solid var(--rl-color-border); border-radius: var(--rl-radius-md); background: var(--rl-color-bg); color: inherit; }
+halyard-app .hy-saved-views input { padding: .4rem; border: 1px solid var(--hy-theme-color-border); border-radius: var(--hy-theme-radius-md); background: var(--hy-theme-color-bg); color: inherit; }
 halyard-app .hy-saved-views :is(input, button:first-child) { flex: 1; min-width: 0; text-align: start; overflow-wrap: anywhere; }
-halyard-app .hy-saved-views div button:first-child { border: 0; padding: .4rem; border-radius: var(--rl-radius-md); color: var(--rl-color-text); background: transparent; font: inherit; cursor: pointer; }
-halyard-app .hy-saved-views div button:first-child:hover { background: var(--rl-color-bg-hover); }
-halyard-app .hy-saved-views small, halyard-app .hy-palette-detail { color: var(--rl-color-text-muted); font-size: .875em; }
+halyard-app .hy-saved-views div button:first-child { border: 0; padding: .4rem; border-radius: var(--hy-theme-radius-md); color: var(--hy-theme-color-text); background: transparent; font: inherit; cursor: pointer; }
+halyard-app .hy-saved-views div button:first-child:hover { background: var(--hy-theme-color-bg-hover); }
+halyard-app .hy-saved-views small, halyard-app .hy-palette-detail { color: var(--hy-theme-color-text-muted); font-size: .875em; }
 halyard-app .hy-saved-views form { flex-wrap: wrap; }
 halyard-app .hy-saved-views form input { flex-basis: 10rem; }
 halyard-app dialog.hy-columns { gap: .25rem; }

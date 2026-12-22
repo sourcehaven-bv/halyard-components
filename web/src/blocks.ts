@@ -244,7 +244,7 @@ function chart(view: ViewContext, block: Block, p: ChartV1): TemplateResult {
     body = html`<ul class="hy-bar-list" aria-label=${block.label || nothing}>${listRows()}</ul>`;
   } else if (kind === "pie") {
     body = html`<svg class="hy-chart-svg hy-chart-pie" viewBox=${`0 0 ${2 * R} ${2 * R}`} role=${block.label ? "img" : nothing} aria-label=${block.label || nothing} aria-hidden=${block.label ? nothing : "true"}>
-      ${slices.map((s) => svg`<path d=${s.d} fill=${s.fill} stroke="var(--rl-color-bg)" stroke-width="1"><title>${s.label}: ${s.v}</title></path>`)}
+      ${slices.map((s) => svg`<path d=${s.d} fill=${s.fill} stroke="var(--hy-theme-color-bg)" stroke-width="1"><title>${s.label}: ${s.v}</title></path>`)}
     </svg>`;
   } else {
     body = html`<svg class="hy-chart-svg" viewBox=${`0 0 ${W} ${H}`} role=${block.label ? "img" : nothing} aria-label=${block.label || nothing} aria-hidden=${block.label ? nothing : "true"}>
@@ -275,7 +275,7 @@ function chart(view: ViewContext, block: Block, p: ChartV1): TemplateResult {
 
 /**
  * A `halyard-components.diff@1`: the before and after texts rebuilt from the server's hunks
- * and drawn as halyard's history page draws them. Markdown renders through the
+ * and displayed with the changes highlighted. Markdown renders through the
  * Markdown renderer with changed words and blocks marked; text shows a word
  * diff. Inserts are underlined and deletes struck through. When the rendered
  * diff exceeds its bounds, the hunks show as they came. At most 2000 hunks;

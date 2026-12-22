@@ -82,7 +82,7 @@ where credentials go. Changes and new paths:
 | Icons inject markup. | Icons are vendored Lucide bodies in a closed map, drawn with Lit's `unsafeSVG` from those constant strings only, after a `hasOwnProperty` check. A name outside the map draws nothing. Server text never reaches the icon path. |
 | A download saves under a hostile name or runs in the page. | Downloads pass `validPath`, go to the app's own origin, and save through a blob URL with `download`. The name from `Content-Disposition` is cleaned of path separators and control and format characters and cut to 200 characters. sample sends `attachment` and `nosniff`. |
 | An upload is sent to another host. | Uploads go through the app's `files` transport to the configured base only. |
-| Cookie credentials enable CSRF. | `credentials` stays `"omit"` by default. An app may pass its own `fetch` (sample: same-origin cookies with `Origin` and `Referer`). Such a server must check the origin of every state-changing request; sample's `guard.go` requires JSON submits and an allowed origin. The `fetch` passed in is still wrapped in `boundedFetch`: no redirects, and 8 MiB for page bodies and stream events. Downloads are not capped, because a file may be larger than a page (residual risk: a large download uses memory until it is saved). |
+| Cookie credentials enable CSRF. | `credentials` stays `"omit"` by default. An app may pass its own `fetch` (sample: same-origin cookies with `Origin` and `Referer`). Such a server must check the origin of every state-changing request; the sample application's `guard.go` requires JSON submits and an allowed origin. The `fetch` passed in is still wrapped in `boundedFetch`: no redirects, and 8 MiB for page bodies and stream events. Downloads are not capped, because a file may be larger than a page (residual risk: a large download uses memory until it is saved). |
 | Path routing turns a page path into a URL path. | The URL path is the page path only after `validPath` and a same-origin check; backslashes, also as `%5c`, and control characters are refused. A path that fails falls back to home. |
 | Theme preference in storage. | The theme choice is stored in `localStorage` under `halyard-theme`: `light` or `dark`, or nothing for system. It is a user preference, holds no personal data, and is listed in the README. |
 | Log, diff and chart data exhaust the page. | The limits of vocabulary 13 are kept: 1000 log lines, 2000 diff hunks, 32 series and 1000 points, 500 nodes and 2000 edges, 50 avatars and switch entries, 50 relation choices, 500 bulk subjects. Log lines are cleaned of ANSI, C0, C1 and bidi controls. |
@@ -155,7 +155,7 @@ app chooses, for example `:root.hy-coral`, and on that class with `.dark`
 and `prefers-color-scheme: dark`. It may add selectors where no property
 reaches, as `harbor.css` does.
 
-- **The contract.** A theme sets the `--rl-*` tokens of
+- **The contract.** A theme sets the `--hy-theme-*` tokens of
   `src/styles/tokens.css` and the `--hy-*` properties that the README lists.
   Other class names and properties are internal and may change.
 - **New properties.** A few values are fixed in the rules today. They
@@ -164,10 +164,10 @@ reaches, as `harbor.css` does.
 
   | Property | Used by | Fallback |
   |---|---|---|
-  | `--hy-page-bg` | the main area behind the page | `--rl-color-bg` |
-  | `--hy-accent-text` | links, title links and other accent text | `--rl-color-accent` |
-  | `--hy-card-radius`, `--hy-card-padding` | cards (`.hy-block`) and dashboard tiles | `--rl-radius-lg`; today's padding |
-  | `--hy-tag-radius` | tags and badges | `--rl-radius-sm` |
+  | `--hy-page-bg` | the main area behind the page | `--hy-theme-color-bg` |
+  | `--hy-accent-text` | links, title links and other accent text | `--hy-theme-color-accent` |
+  | `--hy-card-radius`, `--hy-card-padding` | cards (`.hy-block`) and dashboard tiles | `--hy-theme-radius-lg`; today's padding |
+  | `--hy-tag-radius` | tags and badges | `--hy-theme-radius-sm` |
   | `--hy-main-weight` | main action buttons and main form buttons | today's weight |
 
   `--hy-accent-text` exists because a bright brand colour often fails

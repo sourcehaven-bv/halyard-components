@@ -126,7 +126,7 @@ function stripComments(text: string): string {
   return out + text.slice(at);
 }
 
-/** Drops HTML comments outside fenced code, as halyard's SPA does, keeping the number of lines. Other raw HTML is kept, to be shown as text. */
+/** Drops HTML comments outside fenced code, keeping the number of lines. Other raw HTML is kept, to be shown as text. */
 export function dropComments(lines: string[]): string[] {
   const out: string[] = [];
   let run: string[] = [];

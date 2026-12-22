@@ -2,7 +2,7 @@
 
 Status: accepted by Jeroen on 2026-12-07
 
-Long, dense item pages, such as sample's review and version screen, need
+Long, dense item pages, such as the sample application's review and version screen, need
 two aids: a list of the page's sections, and a stepper over the changes
 in its `diff@1` blocks ("Wijziging 3 van 22"). This design adds one
 `item@1` lens prop, `navigate`. The server says which aids the page

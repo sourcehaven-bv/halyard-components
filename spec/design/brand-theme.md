@@ -17,7 +17,7 @@ brand colour. Existing apps keep their look.
 
 The app-themes work (`web/DESIGN-lit.md` section 8, branch
 `jv/coral-skin-3eced6`) defines what a theme is: a stylesheet the app
-imports after `style.css`, which sets the `--rl-*` tokens and a listed set
+imports after `style.css`, which sets the `--hy-theme-*` tokens and a listed set
 of `--hy-*` properties on a root class such as `:root.hy-coral`. Its
 example, `demo/themes/coral.css`, sets each colour by hand and checks
 contrast by hand.
@@ -33,8 +33,8 @@ generator is a way to write one that is correct for any brand colour.
 - A **ramp** is the set of colours with one hue and chroma at every
   lightness, in OKLCH. OKLCH is a colour space where equal steps of
   lightness look equal, so lightness can be chosen per role.
-- A **role** is a token with a job, such as `--rl-color-text` or
-  `--rl-color-accent`.
+- A **role** is a token with a job, such as `--hy-theme-color-text` or
+  `--hy-theme-color-accent`.
 - A **contrast target** is the WCAG 2 contrast ratio a role must reach
   against the roles it is drawn on or under.
 - A **mode** is light, dark, light with more contrast or dark with more
@@ -220,6 +220,6 @@ Reviewed with Jeroen on 2026-12-21. He approved every proposal:
 
 ## 12. Found on the way
 
-`hy-harbor` sets `--rl-color-accent: #6696f5`, which is 2.90:1 against
+`hy-harbor` sets `--hy-theme-color-accent: #6696f5`, which is 2.90:1 against
 white button text and fails WCAG 1.4.3. Generated from that seed, the
 light accent is `#4572ce` (4.61:1). This is a separate fix.

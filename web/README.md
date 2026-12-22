@@ -47,8 +47,7 @@ takes its place.
 - For an input with `suggest`, a typed trigger opens the list of
   suggestions. Arrows move in it, Enter or Tab picks, Escape closes it.
   A pick replaces the query with its `insert`, read as inline Markdown.
-- A Markdown input has a formatting toolbar with sample's buttons in sample's
-  order: bold, italic, strikethrough, inline code, link; headings 1 to 3,
+- The Markdown toolbar offers bold, italic, strikethrough, inline code, link; headings 1 to 3,
   bullet, numbered and task list, quote, code block, divider; undo and
   redo. It is one tab stop; arrow keys, Home and End move between the
   buttons. Each button has a name and a tooltip with its shortcut, shows
@@ -63,9 +62,8 @@ takes its place.
   unchanged.
 
 Load this package's stylesheet instead of the client's own `style.css`.
-Both use the same class names; this one also styles the client's shell in
-the look of sample's SPA, from its tokens (`src/styles/tokens.css`), in
-light, dark or system theme.
+Both stylesheets use the same class names. The component stylesheet uses
+the `--hy-theme-` tokens in `src/styles/tokens.css` for light, dark and system themes.
 
 `registerComponents(r)` registers the manifest, every lens, block, markup
 kind, link kind and decoration of the vocabulary, the `span` optimistic
@@ -106,7 +104,7 @@ and external menu entries follow vocabulary 12 and 15 (`markdown.ts`,
 
 `<hyc-theme-switch>` offers system, light and dark. It stores the choice in
 `localStorage` under `halyard-theme` and sets class `light` or `dark` on
-the root element. Override colours with the `--hy-*` and `--rl-*` custom
+the root element. Override colours with the `--hy-*` and `--hy-theme-*` custom
 properties.
 
 Class `hy-harbor` on the root element draws the Harbor design: Inter at
@@ -124,7 +122,7 @@ import "./my-theme.css";
 document.documentElement.classList.add("my-theme");
 ```
 
-In the stylesheet, set the `--rl-*` tokens of `src/styles/tokens.css`
+In the stylesheet, set the `--hy-theme-*` tokens of `src/styles/tokens.css`
 (colours, font, sizes, radii, shadows) and the `--hy-*` properties below on
 `:root.my-theme`. Repeat the colours for dark on `:root.my-theme.dark` and,
 inside `@media (prefers-color-scheme: dark)`, on
@@ -133,16 +131,16 @@ selectors only where no property reaches; other class names may change.
 
 | Property | What it styles | Without a theme |
 |---|---|---|
-| `--hy-font` | the client's font shorthand | `--rl-font-size-md` / normal line height, `--rl-font-family` |
-| `--hy-page-bg` | the main area behind the page | `--rl-color-bg` |
-| `--hy-accent-text` | links and other text in the accent colour | `--rl-color-accent` |
-| `--hy-card-radius`, `--hy-card-padding` | cards and dashboard tiles | `--rl-radius-lg`, 12 px by 16 px (tiles 16 px) |
-| `--hy-tag-radius` | tags and badges | `--rl-radius-sm` |
+| `--hy-font` | the client's font shorthand | `--hy-theme-font-size-md` / normal line height, `--hy-theme-font-family` |
+| `--hy-page-bg` | the main area behind the page | `--hy-theme-color-bg` |
+| `--hy-accent-text` | links and other text in the accent colour | `--hy-theme-color-accent` |
+| `--hy-card-radius`, `--hy-card-padding` | cards and dashboard tiles | `--hy-theme-radius-lg`, 12 px by 16 px (tiles 16 px) |
+| `--hy-tag-radius` | tags and badges | `--hy-theme-radius-sm` |
 | `--hy-main-weight` | the text of main action buttons and main form buttons (not header actions or header menus) | 500 (form buttons 400) |
 
 Keep WCAG AA contrast: 4.5:1 for text on its background, in light and
 dark. A bright brand colour often fails as text on white; set it as
-`--rl-color-accent` for fills and a darker shade as `--hy-accent-text`.
+`--hy-theme-color-accent` for fills and a darker shade as `--hy-accent-text`.
 
 The theme is the app's choice. The server never sends styles, colours or a
 theme name.

@@ -314,7 +314,7 @@ export function paletteCSS(): string {
     // A neutral surface has nothing to say: the plain page border and sunken background.
     out.push(
       t === "neutral"
-        ? `.hy-surface--tone-neutral { --hy-surface-line: var(--hy-border); --hy-surface-tint: var(--rl-color-bg-sunken); }`
+        ? `.hy-surface--tone-neutral { --hy-surface-line: var(--hy-border); --hy-surface-tint: var(--hy-theme-color-bg-sunken); }`
         : `.hy-surface--tone-${t} { --hy-surface-line: var(--hyc-t-${t}-strong); --hy-surface-tint: var(--hyc-t-${t}-bg); }`,
     );
   }

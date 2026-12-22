@@ -1,8 +1,6 @@
 /*
- * The formatting toolbar of the Markdown editor (mdeditor.ts), with the
- * buttons of halyard's SPA in the same order: marks and link, then blocks,
- * then undo and redo. halyard's table and entity reference buttons are left
- * out: the editor has no table tools and no entity picker.
+ * The Markdown toolbar groups inline formatting and links, followed by
+ * blocks, undo and redo. The editor has no table tools or entity picker.
  *
  * It is a toolbar for assistive technology: one tab stop, arrow keys move
  * between the buttons, Home and End go to the ends. Each button has a name

@@ -3,7 +3,7 @@
  * ProseMirror commands on the editor's schema. Loaded with milkdown.ts.
  *
  * Each block button toggles: pressed again where its block is active, it
- * undoes it, as in halyard's SPA. A command run without dispatch tells whether
+ * undoes it. A command run without dispatch tells whether
  * it would do anything, which disables the button where it would not.
  */
 import { lift, setBlockType, toggleMark, wrapIn } from "@milkdown/prose/commands";

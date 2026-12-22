@@ -18,13 +18,13 @@ describe("shell stylesheet", () => {
 
   it("slides a closed overlay and a closed second page back the way they came, and fades them with reduced motion", () => {
     const rule = (sel: string): string => shell.match(new RegExp(`${sel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} \\{([^}]*)\\}`))?.[1] ?? "";
-    expect(rule("halyard-app .hy-regions-overlay.hy-leaving")).toMatch(/animation: hyc-flyout-back var\(--rl-duration-base\) ease-out forwards/);
+    expect(rule("halyard-app .hy-regions-overlay.hy-leaving")).toMatch(/animation: hyc-flyout-back var\(--hy-theme-duration-base\) ease-out forwards/);
     expect(shell).toMatch(/^halyard-app \.hy-regions-overlay > \.hy-region-column\.hy-leaving \{ width: 760px;[^}]*animation: hyc-flyout-back/m);
     // The open animation of the second page inside a leaving overlay does not play again.
     expect(rule("halyard-app .hy-regions-overlay.hy-leaving .hy-region-pages > .hy-region-column:last-child")).toContain("animation: none");
     expect(shell).toMatch(/@keyframes hyc-flyout-back \{\s*from \{ transform: none;[^}]*\}\s*to \{ transform: translateX\(-100%\);/);
     const reduced = shell.match(/@media \(prefers-reduced-motion: reduce\) \{\n  halyard-app \.hy-regions-overlay,[\s\S]*?\n\}/)?.[0] ?? "";
-    expect(reduced).toMatch(/\.hy-leaving \{ animation: hyc-flyout-fade-back var\(--rl-duration-fast\)/);
+    expect(reduced).toMatch(/\.hy-leaving \{ animation: hyc-flyout-fade-back var\(--hy-theme-duration-fast\)/);
   });
 });
 

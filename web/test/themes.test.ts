@@ -40,19 +40,19 @@ function contrast(a: string, b: string): number {
 
 /** Text on background pairs that must reach 4.5:1 where a theme sets both. */
 const pairs: [string, string][] = [
-  ["--rl-color-text", "--rl-color-bg"],
-  ["--rl-color-text", "--hy-page-bg"],
-  ["--rl-color-text-muted", "--rl-color-bg"],
-  ["--rl-color-text-muted", "--hy-page-bg"],
-  ["--hy-accent-text", "--rl-color-bg"],
-  ["--hy-accent-text", "--rl-color-bg-selected"],
-  ["--rl-color-text-inverse", "--rl-color-accent"],
-  ["--rl-color-text-inverse", "--rl-color-accent-hover"],
-  ["--rl-color-text-inverse", "--rl-color-danger"],
-  ["--rl-color-danger", "--rl-color-bg"],
-  ["--rl-color-danger", "--rl-color-danger-bg"],
-  ["--rl-color-success-fg", "--rl-color-success-bg"],
-  ["--rl-color-warning-fg", "--rl-color-warning-bg"],
+  ["--hy-theme-color-text", "--hy-theme-color-bg"],
+  ["--hy-theme-color-text", "--hy-page-bg"],
+  ["--hy-theme-color-text-muted", "--hy-theme-color-bg"],
+  ["--hy-theme-color-text-muted", "--hy-page-bg"],
+  ["--hy-accent-text", "--hy-theme-color-bg"],
+  ["--hy-accent-text", "--hy-theme-color-bg-selected"],
+  ["--hy-theme-color-text-inverse", "--hy-theme-color-accent"],
+  ["--hy-theme-color-text-inverse", "--hy-theme-color-accent-hover"],
+  ["--hy-theme-color-text-inverse", "--hy-theme-color-danger"],
+  ["--hy-theme-color-danger", "--hy-theme-color-bg"],
+  ["--hy-theme-color-danger", "--hy-theme-color-danger-bg"],
+  ["--hy-theme-color-success-fg", "--hy-theme-color-success-bg"],
+  ["--hy-theme-color-warning-fg", "--hy-theme-color-warning-bg"],
 ];
 
 describe("theme properties of the package", () => {
