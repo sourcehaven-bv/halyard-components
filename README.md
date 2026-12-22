@@ -170,6 +170,6 @@ machine. The separate `TestWorstCase` checks time limits on 60,000 blocks.
 
 ## Source
 
-This repository starts from the [upstream MIT-licensed snapshot](https://github.com/vloothuis-lieuwes/halyard-components/tree/46b59849a2bac70682050b124e2bfb01ea7998b6).
+This repository starts from the [upstream MIT-licensed snapshot](https://github.com/vloothuis-lieuwes/halyard-components/tree/9b30526111ff528e1670b19f6335dcb3efae8e1d).
 It uses [Halyard](https://github.com/sourcehaven-bv/halyard) for the protocol and clients.
 The standalone clients are HalyardApp and `halyard-tui`. The example themes are Harbor and Coral.

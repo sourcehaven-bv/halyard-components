@@ -84,7 +84,7 @@ jobs:
           base=$(git merge-base origin/main HEAD)
           if ! git cat-file -e "$base:go/go.mod" 2>/dev/null; then
             # The first review compares the import to its upstream source.
-            base=46b59849a2bac70682050b124e2bfb01ea7998b6
+            base=9b30526111ff528e1670b19f6335dcb3efae8e1d
             git fetch --no-tags --depth=1 https://github.com/vloothuis-lieuwes/halyard-components.git "$base"
           fi
           for module in go go/tuilens gallery; do
