@@ -16,6 +16,10 @@ updates:
       interval: daily
     cooldown:
       default-days: 3
+    # The modules build against each other, so they move together.
+    groups:
+      go:
+        patterns: ["*"]
   - package-ecosystem: npm
     directories:
       - "/"
@@ -24,6 +28,10 @@ updates:
       interval: daily
     cooldown:
       default-days: 3
+    # The two package.json files must list the same dependencies.
+    groups:
+      npm:
+        patterns: ["*"]
   - package-ecosystem: swift
     directories:
       - "/swift"
