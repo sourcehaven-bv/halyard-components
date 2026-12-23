@@ -13,7 +13,7 @@ require (
 	github.com/sourcehaven-bv/halyard-components/go v0.0.0-00010101000000-000000000000
 	github.com/sourcehaven-bv/halyard/go v0.0.0-20261222100323-651dc23eebbe
 	github.com/sourcehaven-bv/halyard/go/client/tui v0.0.0-20261222100323-651dc23eebbe
-	github.com/yuin/goldmark v1.8.5
+	github.com/yuin/goldmark v1.8.8
 )
 
 require (
