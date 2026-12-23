@@ -24,3 +24,10 @@ updates:
       interval: daily
     cooldown:
       default-days: 3
+  - package-ecosystem: swift
+    directories:
+      - "/swift"
+    schedule:
+      interval: daily
+    cooldown:
+      default-days: 3
