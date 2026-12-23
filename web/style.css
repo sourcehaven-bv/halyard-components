@@ -1,0 +1,4 @@
+.hy-quick-add { padding: var(--hy-theme-space-2) var(--hy-gutter); border-bottom: 1px solid var(--hy-theme-color-border); }
+.hy-quick-add-button { display: inline-flex; align-items: center; gap: var(--hy-theme-space-2); padding: 2px 0; border: 0; background: none; font: inherit; color: var(--hy-theme-color-text-muted); cursor: pointer; }
+.hy-quick-add-button:hover { color: var(--hy-theme-color-text); }
+.hy-quick-add input { width: 100%; max-width: 640px; height: 30px; padding: 0 var(--hy-theme-space-2); border: 1px solid var(--hy-theme-color-border-strong); border-radius: var(--hy-theme-radius-md); background: var(--hy-theme-color-bg); font: inherit; color: inherit; }

@@ -1,0 +1,19 @@
+{
+  "doc": "A time axis with bars, group summary bars and depends arrows. Every block is an entry@1 or a record@1 with a valid span.",
+  "blocks": [
+    "halyard-components.record@1"
+  ],
+  "markup": [
+    "halyard-components.group@1"
+  ],
+  "links": [
+    "halyard-components.depends@1"
+  ],
+  "props": {
+    "footer": {
+      "type": "string",
+      "default": "",
+      "doc": "Markdown shown below the lens. Empty: none."
+    }
+  }
+}

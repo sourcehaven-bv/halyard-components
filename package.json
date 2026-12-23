@@ -1,0 +1,45 @@
+{
+  "name": "@sourcehaven/halyard-components",
+  "version": "0.2.0",
+  "description": "Lit renderers for the halyard-components vocabulary of the Halyard server-driven UI protocol.",
+  "type": "module",
+  "license": "MIT",
+  "repository": "github:sourcehaven-bv/halyard-components",
+  "exports": {
+    ".": {
+      "types": "./web/dist/types/index.d.ts",
+      "import": "./web/dist/halyard-components.js"
+    },
+    "./style.css": "./web/dist/halyard-components.css"
+  },
+  "main": "./web/dist/halyard-components.js",
+  "types": "./web/dist/types/index.d.ts",
+  "files": [
+    "web/dist",
+    "web/THIRD_PARTY_NOTICES.md"
+  ],
+  "sideEffects": [
+    "*.css",
+    "./web/dist/halyard-components.js"
+  ],
+  "scripts": {
+    "prepare": "npm --prefix web ci && npm --prefix web run build"
+  },
+  "dependencies": {
+    "@milkdown/core": "7.22.3",
+    "@milkdown/ctx": "7.22.3",
+    "@milkdown/plugin-history": "7.22.3",
+    "@milkdown/preset-commonmark": "7.22.3",
+    "@milkdown/preset-gfm": "7.22.3",
+    "@milkdown/prose": "7.22.3",
+    "@milkdown/utils": "7.22.3",
+    "re2js": "^2.11.0"
+  },
+  "peerDependencies": {
+    "@sourcehaven/halyard": "^0.2.0",
+    "lit": "^3.3.3"
+  },
+  "devDependencies": {
+    "@sourcehaven/halyard": "github:sourcehaven-bv/halyard#651dc23eebbee21c93952e9694a62733495ec4e6"
+  }
+}

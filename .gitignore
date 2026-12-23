@@ -1,0 +1,8 @@
+.DS_Store
+/go/demo-server
+/go/demo-tui
+*.test
+*.out
+node_modules/
+dist/
+Package.resolved

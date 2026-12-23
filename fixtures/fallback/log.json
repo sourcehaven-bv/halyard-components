@@ -1,0 +1,14 @@
+{
+  "name": "log",
+  "outline": "- Build\n  Status: running\n  > (3 earlier lines)\ncompile\ntest\n",
+  "declared": "- Build\n  Line: compile\n  Line: test\n",
+  "page": {
+    "halyard": "2.0",
+    "path": "/log",
+    "title": "log",
+    "position": "p1",
+    "blocks": [
+      {"id": "job", "type": "halyard-components.log@1", "label": "Build", "props": {"dropped": 3, "lines": ["compile", "test"]}}
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "@-mention menu",
+  "group": "inputs",
+  "status": "covered",
+  "covers": "Core: input: longtext with format: markdown and suggest; the source page's blocks carry props.insert (6.5.2).",
+  "check": "ok",
+  "outline": "# Details\n  - Description: Blocked by \n",
+  "page": {
+    "halyard": "2.0",
+    "path": "/w/input-mention",
+    "title": "@-mention menu",
+    "position": "p1",
+    "blocks": [
+      {"id": "in:body", "type": "halyard.input@1", "label": "Description", "props": {"name": "body", "input": "longtext", "format": "markdown", "value": "Blocked by ", "suggest": [{"trigger": "@", "source": "/w/input-mention/pick"}], "help": "Type @ to mention an item."}}
+    ],
+    "markup": [
+      {"id": "form:f", "kind": "halyard.form@1", "label": "Details", "start": "in:body", "end": "in:body"}
+    ],
+    "actions": [
+      {"id": "save", "kind": "submit", "label": "Save", "form": "form:f", "scope": {"level": "markup", "target": "form:f"}, "weight": "main"}
+    ]
+  },
+  "more": [
+    {
+      "page": {
+        "halyard": "2.0",
+        "path": "/w/input-mention/pick",
+        "title": "Mention candidates",
+        "position": "p1",
+        "blocks": [
+          {"id": "TKT-9", "type": "halyard.entry@1", "label": "TKT-9 Session store", "props": {"insert": "`TKT-9`"}},
+          {"id": "EPC-2", "type": "halyard.entry@1", "label": "EPC-2 Login revamp", "props": {"insert": "`EPC-2`"}}
+        ]
+      }
+    }
+  ]
+}

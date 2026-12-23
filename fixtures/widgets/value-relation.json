@@ -1,0 +1,34 @@
+{
+  "name": "Relation",
+  "group": "values",
+  "status": "covered",
+  "covers": "Components: a field action of kind open drawn as the value (vocabulary 5), related records in a group@1.",
+  "check": "ok",
+  "outline": "- ! halyard-components.record@1: Fix login after session expiry\n# Related\n  # ! halyard-components.group@1: Blocks\n    - ! halyard-components.record@1: Session store\n    - ! halyard-components.record@1: Release 4.2\n",
+  "page": {
+    "halyard": "2.0",
+    "path": "/w/value-relation",
+    "title": "Relation",
+    "position": "p1",
+    "subject": "TKT-12",
+    "lens": "halyard-components.item@1",
+    "blocks": [
+      {"id": "TKT-12", "type": "halyard-components.record@1", "label": "Fix login after session expiry", "props": {"key": "TKT-12", "fields": [{"field": "epic", "label": "Epic", "value": "EPC-2 Login revamp"}, {"field": "assignee", "label": "Assignee", "value": "Bas Kok"}]}, "class": "h"},
+      {"id": "TKT-9", "type": "halyard-components.record@1", "label": "Session store", "props": {"key": "TKT-9", "fields": [{"label": "Status", "value": "Open"}]}, "class": "auto"},
+      {"id": "TKT-20", "type": "halyard-components.record@1", "label": "Release 4.2", "props": {"key": "TKT-20", "fields": [{"label": "Status", "value": "Planned"}]}, "class": "auto"}
+    ],
+    "markup": [
+      {"id": "s:rel", "kind": "halyard.section@1", "label": "Related", "start": "TKT-9", "end": "TKT-20"},
+      {"id": "p:blocks", "kind": "halyard-components.group@1", "label": "Blocks", "parent": "s:rel", "start": "TKT-9", "end": "TKT-20"}
+    ],
+    "actions": [
+      {"id": "go:epic", "kind": "open", "label": "Open epic", "scope": {"level": "field", "target": "TKT-12", "field": "epic"}, "to": "/w/item-header"},
+      {"id": "set:assignee", "kind": "submit", "label": "Change assignee", "scope": {"level": "field", "target": "TKT-12", "field": "assignee"}, "touches": ["assignee"]},
+      {"id": "go:row", "kind": "open", "label": "Open", "scope": {"level": "block", "target": {"class": "auto"}}, "to": "/w/item-header"}
+    ],
+    "classes": {
+      "auto": {"edit": ["assignee", "epic"]},
+      "h": {"edit": ["assignee", "epic"]}
+    }
+  }
+}

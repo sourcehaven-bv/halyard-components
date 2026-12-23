@@ -1,0 +1,36 @@
+╭─ Engineering ────────────────────╮╭──────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│  ◂ Engineering ▸                 ││ Graded radio field                                                                                   │
+│  (AD) Ann de Vries · (BK) Bas K… ││ ──────────────────────────────────────────────────────────────────────────────────────────────────── │
+│                                  ││   Question 3                                                                                         │
+│  WORK                            ││   Which hormone do the testes make?                                                                  │
+│   ▣ Inbox                      3 ││   Your answer                                                                                        │
+│   ★ Next action                  ││     (•) Progesterone ✗                                                                               │
+│   # Bugs                     ▲ 5 ││     ( ) Testosterone ✓                                                                               │
+│   ▥ Board                        ││     ( ) Oestrogen                                                                                    │
+│   ═ Gantt                        ││     ( ) A pituitary hormone                                                                          │
+│   ▦ Calendar                     ││                                                                                                      │
+│   ◫ Dashboard                    ││   ! Result                                                                                           │
+│                                  ││   Not right. The answer is Testosterone.                                                             │
+│  OPEN WORK                       ││                                                                                                      │
+│   ▢ TKT-12 Fix login             ││                                                                                                      │
+│   ▢ DOC-3 Release notes          ││                                                                                                      │
+│                                  ││                                                                                                      │
+│  MORE                            ││                                                                                                      │
+│   ⌕ Search                       ││                                                                                                      │
+│   ⚙ Settings                     ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+╰──────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ r reload · esc menu · tab pane · q quit · ? help

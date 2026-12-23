@@ -1,0 +1,36 @@
+╭─ Engineering ────────────────────╮╭──────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│  ◂ Engineering ▸                 ││ Banners                                                                                              │
+│  (AD) Ann de Vries · (BK) Bas K… ││ ──────────────────────────────────────────────────────────────────────────────────────────────────── │
+│                                  ││ ▌ ┃ Showing the state at Dec 1, 2026 ›                                                               │
+│  WORK                            ││ ▌ ┃ You see the data as it was on Dec 1, 2026.                                                       │
+│   ▣ Inbox                      3 ││                                                                                                      │
+│   ★ Next action                  ││   ┃ Read only                                                                                        │
+│   # Bugs                     ▲ 5 ││   ┃ This workspace is read only during the migration.                                                │
+│   ▥ Board                        ││                                                                                                      │
+│   ═ Gantt                        ││   ┃ Tip                                                                                              │
+│   ▦ Calendar                     ││   ┃ Drag a card to change its status.                                                                │
+│   ◫ Dashboard                    ││                                                                                                      │
+│                                  ││                                                                                                      │
+│  OPEN WORK                       ││                                                                                                      │
+│   ▢ TKT-12 Fix login             ││                                                                                                      │
+│   ▢ DOC-3 Release notes          ││                                                                                                      │
+│                                  ││                                                                                                      │
+│  MORE                            ││                                                                                                      │
+│   ⌕ Search                       ││                                                                                                      │
+│   ⚙ Settings                     ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││ ! Sync is 2 hours behind.                                                                            │
+│                                  ││                                                                                                      │
+╰──────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ r reload · enter open · a actions · esc menu · tab pane · q quit · ? help

@@ -1,0 +1,46 @@
+{
+  "doc": "Steps in order, such as the states of a session or the pages of a wizard, the current one marked. Fallback: entry@1 with a field per step.",
+  "props": {
+    "steps": {
+      "type": "list<step>",
+      "doc": "The steps, in order. At most 50.",
+      "default": []
+    },
+    "numbered": {
+      "type": "boolean",
+      "doc": "Draw each step's number in its marker, as a wizard does. Presentation only.",
+      "default": false
+    },
+    "sections": {
+      "type": "list<string>",
+      "default": [],
+      "doc": "Optional IDs of sibling sections in the same form, one per step. A wizard can show one section at a time and skip sections whose inputs are all hidden. Absent or malformed lists leave every section visible."
+    },
+    "phases": {
+      "type": "list<step>",
+      "doc": "Optional upper navigation row. Its first current phase contains the displayed steps, which are then numbered within it. The client derives a link to the phase after it from that phase's path. Up to 50.",
+      "default": []
+    }
+  },
+  "fallback": [
+    {
+      "to": "halyard.entry@1",
+      "props": {
+        "fields": {
+          "each": "/props/steps",
+          "to": {
+            "object": {
+              "label": {
+                "from": "/label"
+              },
+              "value": {
+                "from": "/state"
+              }
+            }
+          }
+        }
+      },
+      "doc": "One field per step: its label and its state."
+    }
+  ]
+}
