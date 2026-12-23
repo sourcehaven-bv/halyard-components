@@ -313,7 +313,7 @@ describe("halyard-components.nav@1", () => {
     expect(a1.getAttribute("target")).toBeNull();
     expect(a1.getAttribute("data-level")).toBe("2");
     expect(a1.getAttribute("style")).toContain("32px");
-    expect(app.querySelector('[data-hy-markup="g2"] .hy-menu-sub-head')!.textContent).toBe("Sub");
+    expect(app.querySelector('[data-hy-markup="g2"] .hy-menu-sub-head > bdi')!.textContent).toBe("Sub");
     const a2 = a(items[2]!.id);
     expect(a2.getAttribute("href")).not.toContain("javascript");
     expect(a2.getAttribute("data-level")).toBeNull();
@@ -508,7 +508,7 @@ describe("nav@1 in the top bar (placement top)", () => {
       // It holds the whole menu in its sidebar form.
       menu.open = true;
       await settle(app);
-      expect([...menu.querySelectorAll(".hy-menu-group-head")].map(text)).toEqual(["Work", "Open work"]);
+      expect([...menu.querySelectorAll(".hy-menu-group-head > bdi")].map(text)).toEqual(["Work", "Open work"]);
       expect(menu.querySelector('a[data-hy-block="board"]')!.getAttribute("aria-current")).toBe("page");
       room = 800;
       el.requestUpdate();

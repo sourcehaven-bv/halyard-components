@@ -114,7 +114,7 @@ function sectionEntries(view: ViewContext, s: TreeNode, draw: (b: Block) => unkn
     // A group@1 inside indents its entries one level, under its label if it has one.
     if (!c.markup || level >= MAX_NAV_DEPTH) return nothing;
     return html`<div class="hy-menu-sub" data-hy-markup=${c.markup.id}>
-      ${c.markup.label ? html`<h3 class="hy-menu-sub-head" style=${`padding-left: calc(var(--hy-theme-space-2) + ${(level + 1) * 16}px)`}>${labelOf(c.markup)}</h3>` : nothing}
+      ${c.markup.label ? html`<h3 class="hy-menu-sub-head" style=${`padding-left: calc(var(--hy-theme-space-2) + ${(level + 1) * 16}px)`}><bdi>${labelOf(c.markup)}</bdi></h3>` : nothing}
       ${sectionEntries(view, c, draw, level + 1)}
     </div>`;
   });
@@ -204,7 +204,7 @@ function sectionHead(view: ViewContext, m: Markup): unknown {
   if (!m.label) return bar;
   const label = labelOf(m);
   return html`<div class="hy-menu-group-row">
-    <h2 class="hy-menu-group-head">${label}</h2>
+    <h2 class="hy-menu-group-head"><bdi>${label}</bdi></h2>
     ${bar === nothing ? nothing : moreMenu("ellipsis", `${t("more")}: ${label}`, bar)}
   </div>`;
 }

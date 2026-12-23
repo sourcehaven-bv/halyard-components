@@ -147,7 +147,7 @@ paths:
 
 | Threat | Mitigation |
 |---|---|
-| Server text in the bar becomes markup or reorders text. | Labels go through Lit text bindings, never HTML. Section and entry labels are `<bdi>` elements, in the bar and the sidebar. Tested with 200 entries whose labels hold markup, Markdown, U+2028, U+0085, a bidi override and 10,000 characters: no element comes from a label, and the output is one link per entry. Badge values and the `title` tooltip are not isolated (residual risk, as in the sidebar). |
+| Server text in the bar becomes markup or reorders text. | Labels go through Lit text bindings, never HTML. Section, group and entry labels are `<bdi>` elements, in the bar and the sidebar. Tested with 200 entries whose labels hold markup, Markdown, U+2028, U+0085, a bidi override and 10,000 characters: no element comes from a label, and the output is one link per entry. Badge values and the `title` tooltip are not isolated (residual risk, as in the sidebar). |
 | The server now picks the menu's placement. | It picks between two layouts that the client draws. No server string is written into a class or a style. The app's own controls (`footer`) and the dialogs stay where the client puts them in both layouts. Core maps any answer other than `top` to the sidebar. An app that does not want the bar can register its own `nav@1` lens after `registerComponents`, without `placement`. |
 | The layout flips between screens to disorient the user or to hide a control. | The layout changes only when a menu page or a new version of it arrives, or when the window crosses the narrow width. The menu is always shown, in the bar or the sidebar (core 10.6). Back buttons and task dialogs are not affected. Focus that was in the old menu moves to the current screen. Tested in core. |
 | A long menu pushes the app's controls (theme switch, sign-out) off screen or covers them. | The brand slot and the app's actions are `flex: none`. The menu takes what remains, with `min-width: 0`, and collapses into one Menu dropdown when its items need more than that room. Tested: with 200 entries the app's controls stay last in the bar, and a row that does not fit collapses and expands again. |
@@ -180,5 +180,3 @@ Reviewed with Jeroen on 2026-12-21.
   `w-nav-topbar`.
 - The collapse measures the sum of the row's items, not the row's own width,
   so the row never clips its dropdowns.
-- Until core's branch is merged, `web/package.json` still pins the earlier
-  core commit. The pin moves with the core merge.
