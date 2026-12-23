@@ -45,7 +45,7 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "@milkdown/core": "7.22.3",
+    "@milkdown/core": "7.26.1",
     "@milkdown/ctx": "7.22.3",
     "@milkdown/plugin-history": "7.22.3",
     "@milkdown/preset-commonmark": "7.22.3",
