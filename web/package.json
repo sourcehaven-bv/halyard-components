@@ -34,7 +34,7 @@
     "lit": "^3.3.3"
   },
   "devDependencies": {
-    "@sourcehaven/halyard": "github:sourcehaven-bv/halyard#77399eb9077bed4c1d7a79abc42a65636b7317a1",
+    "@sourcehaven/halyard": "github:sourcehaven-bv/halyard#651dc23eebbee21c93952e9694a62733495ec4e6",
     "@types/node": "^26.6.11",
     "happy-dom": "^21.0.4",
     "lit": "^3.3.3",

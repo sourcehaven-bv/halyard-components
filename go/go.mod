@@ -2,12 +2,14 @@ module github.com/sourcehaven-bv/halyard-components/go
 
 go 1.26.5
 
+toolchain go1.26.12
+
 require (
 	github.com/charmbracelet/bubbles v1.0.1
 	github.com/charmbracelet/bubbletea v1.3.11
 	github.com/charmbracelet/lipgloss v1.1.1
 	github.com/charmbracelet/x/ansi v0.12.0
-	github.com/sourcehaven-bv/halyard/go v0.0.0-20261222075500-77399eb9077b
+	github.com/sourcehaven-bv/halyard/go v0.0.0-20261222100323-651dc23eebbe
 )
 
 require (

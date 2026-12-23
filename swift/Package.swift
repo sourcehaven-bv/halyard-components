@@ -13,7 +13,7 @@ let package = Package(
         .library(name: "HalyardSettings", targets: ["HalyardSettings"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/sourcehaven-bv/halyard", revision: "77399eb9077bed4c1d7a79abc42a65636b7317a1"),
+        .package(url: "https://github.com/sourcehaven-bv/halyard", revision: "651dc23eebbee21c93952e9694a62733495ec4e6"),
         .package(url: "https://github.com/vloothuis/buttermilk", revision: "25d7ff19a9af9272d4e720a7a4a9dfd630238434"),
         .package(url: "https://github.com/swiftlang/swift-markdown.git", exact: "0.9.0"),
         .package(url: "https://github.com/swiftlang/swift-cmark.git", exact: "0.9.0"),
