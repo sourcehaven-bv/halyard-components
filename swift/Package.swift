@@ -4,7 +4,8 @@ import PackageDescription
 // The Halyard core package is the halyard repository. During development it
 // is pinned to a pushed commit; a release depends on a tagged version.
 // Buttermilk, the native Markdown editor, is pinned to a commit too, and so
-// is the version of swift-markdown it parses with, as no lockfile is kept.
+// is the version of swift-markdown it parses with. Package.resolved is
+// committed so that the security scan can read the versions in use.
 let package = Package(
     name: "HalyardComponents",
     platforms: [.iOS(.v17), .macOS(.v14)],
