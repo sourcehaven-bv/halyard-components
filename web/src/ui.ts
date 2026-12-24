@@ -476,7 +476,8 @@ export function blockCard(view: ViewContext, block: Block, opts: CardOptions = {
   const downloads = actions.filter((a) => a.kind === T.download);
   const file = block.type === T.entry && titled && !nav && !opts.menu && !p.text && !quotable &&
     fields.length === 1 && fields[0]?.field === "size" && !view.resolver.fieldActions(block.id, "size").length &&
-    downloads.length === 1 && actions.length === 1
+    downloads.length === 1 && (actions.length === 1 ||
+      (actions.length === 2 && actions.some(a => a.kind === "submit" && a.props?.["icon"] === "unlink")))
     ? downloads[0]! : undefined;
   const cls = [
     "hy-block",
@@ -523,7 +524,7 @@ export function blockCard(view: ViewContext, block: Block, opts: CardOptions = {
     ${opts.showText === false ? nothing : blockText(view, block, p, tick, marks, quotable, titled ? nothing : textLead(block, p.tone))}
     `}
     ${problems.map((x) => html`<p class="hy-block-problem" role="alert">${x.detail || x.code}</p>`)}
-    ${opts.menu || file ? nothing : actionBar(view, actions, perf, true)}
+    ${opts.menu ? nothing : actionBar(view, file ? actions.filter(a => a !== file) : actions, perf, true)}
   </article>`;
 }
 

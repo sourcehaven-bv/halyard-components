@@ -146,6 +146,25 @@ describe("halyard-components.item@1", () => {
     expect(calls).toEqual(["/files/TKT-12/session.har"]);
   });
 
+  it("keeps removal separate from the file download and preserves other actions", async () => {
+    const page = fixturePage("widgets/value-file.json");
+    page.classes = { file: { actions: ["remove"] }, image: { actions: ["remove", "rename"] } };
+    for (const id of ["f:har", "f:png"]) {
+      page.blocks.find(b => b.id === id)!.class = id === "f:har" ? "file" : "image";
+      page.blocks.find(b => b.id === id)!.props = { fields: [{ field: "size", label: "Size", value: "1 MB" }] };
+    }
+    page.actions!.push({ id: "remove", kind: "submit", label: "Remove", confirm: "Remove?",
+        props: { icon: "unlink" }, scope: { level: "block", target: { type: T.entry } } });
+    page.actions!.push({ id: "rename", kind: "submit", label: "Rename", scope: { level: "block", target: "f:png" } });
+    const { app } = await show(page, { upload: async () => "", download: async () => {} });
+    const card = app.querySelector(".hy-attachment")!;
+    expect(card.querySelectorAll(".hy-download")).toHaveLength(1);
+
+    expect(card.querySelector(".hy-actions .hy-action-unlink")).not.toBeNull();
+    expect(app.querySelectorAll(".hy-attachment")).toHaveLength(1);
+    expect(text(app.querySelector('[data-hy-block="f:png"]'))).toContain("Rename");
+  });
+
   it("draws a download action on its file card and fetches with the file transport, never navigating", async () => {
     const calls: [string, string][] = [];
     const files: FileTransport = {
