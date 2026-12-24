@@ -18,8 +18,8 @@ require (
 	github.com/charmbracelet/x/vt v0.1.2
 	github.com/sourcehaven-bv/halyard-components/go v0.0.0
 	github.com/sourcehaven-bv/halyard-components/go/tuilens v0.0.0
-	github.com/sourcehaven-bv/halyard/go v0.0.0-20261222100323-651dc23eebbe
-	github.com/sourcehaven-bv/halyard/go/client/tui v0.0.0-20261222100323-651dc23eebbe
+	github.com/sourcehaven-bv/halyard/go v0.0.0-20261224090254-078882668846
+	github.com/sourcehaven-bv/halyard/go/client/tui v0.0.0-20261224090254-078882668846
 )
 
 require (
@@ -45,14 +45,14 @@ require (
 	github.com/muesli/cancelreader v0.2.2 // indirect
 	github.com/rivo/uniseg v0.4.8-0.20261110175422-3a370411ca06 // indirect
 	github.com/skip2/go-qrcode v0.0.0-20200617195104-da1b6568686e // indirect
-	github.com/srwiley/oksvg v0.0.0-20221011165216-be6e8873101c // indirect
-	github.com/srwiley/rasterx v0.0.0-20220730225603-2ab79fcdd4ef // indirect
+	github.com/srwiley/oksvg v0.1.0 // indirect
+	github.com/srwiley/rasterx v0.0.0-20261128041338-3ef3aeed05cd // indirect
 	github.com/xo/terminfo v1.0.0 // indirect
 	github.com/yuin/goldmark v1.8.8 // indirect
 	github.com/yuin/goldmark-emoji v1.0.5 // indirect
-	golang.org/x/image v0.45.0 // indirect
+	golang.org/x/image v0.49.0 // indirect
 	golang.org/x/net v0.64.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
-	golang.org/x/sys v0.50.0 // indirect
-	golang.org/x/text v0.44.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
 )
