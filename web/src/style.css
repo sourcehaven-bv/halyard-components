@@ -1430,3 +1430,32 @@ halyard-app .hy-menu-list {
 .hy-columns:not([open]) { display: none; }
 .hy-columns[open] { width: min(22rem, 92vw); text-align: start; font-weight: normal; white-space: normal; }
 .hy-columns label { display: flex; align-items: center; gap: .5rem; padding-block: .4rem; cursor: pointer; }
+
+/* Board metadata with icon labels fits on a shared line. Keep text labels
+   beside their own values, including the fallback for repeated icons. */
+.hy-card-slot .hy-fields:has(.hyc-label-icon) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: baseline;
+  & > .hy-field {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  & > .hy-field:not(:has(.hyc-label-icon)) {
+    flex-basis: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 35%) minmax(0, 1fr);
+  }
+  & > .hy-field:has(.hyc-label-icon) {
+    font-size: var(--hy-theme-font-size-xs);
+    color: var(--hy-theme-color-text-muted);
+  }
+  & > .hy-field:has(.hyc-label-icon):first-child,
+  & > .hy-field:not(:has(.hyc-label-icon)) + .hy-field:has(.hyc-label-icon) {
+    margin-inline-end: auto;
+  }
+}
