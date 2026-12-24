@@ -2,8 +2,9 @@
 name: Scheduled security scan
 
 # Weekly secret scanning over the full history (gitleaks), SAST (semgrep),
-# dependency CVE checks for Go and npm (osv-scanner) and reachable Go
+# dependency CVE checks for Go, npm and Swift (osv-scanner) and reachable Go
 # vulnerabilities (govulncheck). Adapted from rela-sail's security-scan.yml.
+# osv-scanner skips Swift packages pinned to a commit instead of a version.
 #
 # Scheduled, not on pull_request: a finding in code that is already merged
 # is not a defect of the PR in flight, so it must not block it.
@@ -83,7 +84,7 @@ jobs:
           semgrep scan --config p/default --severity ERROR --metrics off \
             --quiet --sarif --output semgrep.sarif "${excludes[@]}" .
 
-      - name: osv-scanner (SCA, go.mod and package-lock.json)
+      - name: osv-scanner (SCA, go.mod, package-lock.json and Package.resolved)
         run: |
           # Exit 1 means vulnerabilities found; counted from the SARIF below.
           osv-scanner scan source -r --format sarif --output-file osv-scanner.sarif . || [ $? -eq 1 ]
