@@ -40,6 +40,6 @@
     "lit": "^3.3.3"
   },
   "devDependencies": {
-    "@sourcehaven/halyard": "github:sourcehaven-bv/halyard#456b92a353b9ee280c2557c9b698b446298ce737"
+    "@sourcehaven/halyard": "github:sourcehaven-bv/halyard#0788826688467533ef7aa54e88fa6cc847088d84"
   }
 }

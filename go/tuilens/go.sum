@@ -64,10 +64,10 @@ github.com/rivo/uniseg v0.4.8-0.20261110175422-3a370411ca06 h1:e3d0GqpC//2tTV8c4
 github.com/rivo/uniseg v0.4.8-0.20261110175422-3a370411ca06/go.mod h1:f2N4/YqLrDrVp5TT4AefKt4trMkR5vN6+yaqpJBUerQ=
 github.com/skip2/go-qrcode v0.0.0-20200617195104-da1b6568686e h1:MRM5ITcdelLK2j1vwZ3Je0FKVCfqOLp5zO6trqMLYs0=
 github.com/skip2/go-qrcode v0.0.0-20200617195104-da1b6568686e/go.mod h1:XV66xRDqSt+GTGFMVlhk3ULuV0y9ZmzeVGR4mloJI3M=
-github.com/sourcehaven-bv/halyard/go v0.0.0-20261224085743-456b92a353b9 h1:Qt5qeKZAvCvDgrUZD5BBLzJVRVN1i/g/NgSYj3dGV6Q=
-github.com/sourcehaven-bv/halyard/go v0.0.0-20261224085743-456b92a353b9/go.mod h1:6zfnAg/+YdBnjCtZ9IKhZlbSE/vN8JkTaoGkucp35RY=
-github.com/sourcehaven-bv/halyard/go/client/tui v0.0.0-20261224085743-456b92a353b9 h1:Mtguja2U/ZMeTgzFDZog1FO1Y484G+/v5+uXcT/na0g=
-github.com/sourcehaven-bv/halyard/go/client/tui v0.0.0-20261224085743-456b92a353b9/go.mod h1:FW6kjDbRnlKDnkDe1t8U7pHlfI0bvrZnb74OQ7XFwMg=
+github.com/sourcehaven-bv/halyard/go v0.0.0-20261224090254-078882668846 h1:n+Am8OGQU4BIwy9zyw4dvM/T6Sde+QgZFsiTNIzlg8M=
+github.com/sourcehaven-bv/halyard/go v0.0.0-20261224090254-078882668846/go.mod h1:6zfnAg/+YdBnjCtZ9IKhZlbSE/vN8JkTaoGkucp35RY=
+github.com/sourcehaven-bv/halyard/go/client/tui v0.0.0-20261224090254-078882668846 h1:oRUPMu4XqdT5rSlYY8eLtVij5w1/rGiykIeDTr8Jkxg=
+github.com/sourcehaven-bv/halyard/go/client/tui v0.0.0-20261224090254-078882668846/go.mod h1:FW6kjDbRnlKDnkDe1t8U7pHlfI0bvrZnb74OQ7XFwMg=
 github.com/srwiley/oksvg v0.1.0 h1:WYY1gktZNJXeu6i/yNN+IcnGiizc6Q2ifnucz/mm38E=
 github.com/srwiley/oksvg v0.1.0/go.mod h1:/IDkhd6oVxHu5mGDgEZ4saN5eGQzFLH8gM5fUh8Q4uk=
 github.com/srwiley/rasterx v0.0.0-20261128041338-3ef3aeed05cd h1:qtTnFHvzN4Jrsd80VskcgMhelsMHSUO6xTV+6FYl5AM=
