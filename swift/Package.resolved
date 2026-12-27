@@ -1,0 +1,40 @@
+{
+  "originHash" : "a81fb67f85bc821d31b990e4576394152e7612b0066c6d61e1fca4ec49a762dc",
+  "pins" : [
+    {
+      "identity" : "buttermilk",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/vloothuis/buttermilk",
+      "state" : {
+        "revision" : "25d7ff19a9af9272d4e720a7a4a9dfd630238434"
+      }
+    },
+    {
+      "identity" : "halyard",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/sourcehaven-bv/halyard",
+      "state" : {
+        "revision" : "651dc23eebbee21c93952e9694a62733495ec4e6"
+      }
+    },
+    {
+      "identity" : "swift-cmark",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/swiftlang/swift-cmark.git",
+      "state" : {
+        "revision" : "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+        "version" : "0.9.0"
+      }
+    },
+    {
+      "identity" : "swift-markdown",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/swiftlang/swift-markdown.git",
+      "state" : {
+        "revision" : "25cb61d3482054b09ae76ca4f281b1bfe7fe5a43",
+        "version" : "0.9.0"
+      }
+    }
+  ],
+  "version" : 3
+}

@@ -77,6 +77,8 @@ jobs:
         with:
           persist-credentials: false
       - run: swift --version
+      # The security scan reads Package.resolved, so it must match Package.swift.
+      - run: swift package resolve --force-resolved-versions
       - run: swift build -Xswiftc -warnings-as-errors
       - run: swift test
       # Again with review capture on, so the window test of the review tags runs.
