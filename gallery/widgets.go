@@ -28,6 +28,7 @@ const (
 var widgetCategories = []struct{ id, title string }{
 	{"values", "Values"},
 	{"inputs", "Inputs"},
+	{"agenda", "Agenda"},
 	{"board", "Board"},
 	{"table", "Table"},
 	{"calendar", "Calendar"},

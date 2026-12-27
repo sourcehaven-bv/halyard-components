@@ -62,6 +62,7 @@ describe("fixtures", () => {
           if (b.id === m.end) break;
         }
       }
+    const asides = new Set((f.page.markup ?? []).filter((m) => m.kind === "halyard-components.aside@1").map((m) => m.label));
     // The outline text names an unlabelled block by its id (core 13); a client never shows or announces an id (core 3).
     const unlabelled = new Set(f.page.blocks.filter((b) => !b.label).map((b) => b.id));
     const named = [...page.querySelectorAll("[aria-label], [title]")].flatMap((e) => [e.getAttribute("aria-label"), e.getAttribute("title")]);
@@ -72,6 +73,8 @@ describe("fixtures", () => {
         continue;
       }
       if (pageForms.has(t) || t === f.page.title || inLens.has(asInput(t))) continue;
+      // The label of a side column is its accessible name only (vocabulary 11.16).
+      if (asides.has(t) && named.includes(t)) continue;
       expect(text, t).toContain(asInput(t));
     }
     const lens = f.page.lens ? LENS_CLASS[f.page.lens] : undefined;

@@ -246,6 +246,27 @@ describe("inline edit (vocabulary 5.2)", () => {
       expect(document.activeElement).toBe(field(app, "l2"));
     });
 
+    it("shows the date in words until it has focus or changes", async () => {
+      const page = dated();
+      const fields = page.blocks.find((b) => b.id === "l1")!.props!["fields"] as { field: string; value: string }[];
+      fields.find((f) => f.field === "due")!.value = "Morgen 14:00";
+      const server = nl();
+      const { app } = await show(page, server);
+      const due = field(app, "l1");
+      expect(due.value).toBe("Morgen 14:00");
+      due.focus();
+      expect(due.value).toBe("24-12-2026");
+      due.blur();
+      await settle(app);
+      expect(field(app, "l1").value).toBe("Morgen 14:00");
+      expect(server.submits).toHaveLength(0);
+      field(app, "l1").focus();
+      type(field(app, "l1"), "31-12-2026");
+      key(field(app, "l1"), "Enter");
+      await settle(app);
+      expect(server.submits[0]).toMatchObject({ values: { value: "2026-12-31" } });
+    });
+
     it("does not send text that is not a date, and marks and describes the cell", async () => {
       const server = nl();
       const { app } = await show(dated(), server);

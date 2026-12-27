@@ -1,0 +1,26 @@
+{
+  "name": "Contact",
+  "group": "item",
+  "status": "built",
+  "covers": "Components: contact@1 with every kind of channel (vocabulary 11.14).",
+  "check": "ok",
+  "outline": "- ! halyard-components.contact@1: Noor Smit\n",
+  "page": {
+    "halyard": "2.1",
+    "path": "/w/item-contact",
+    "title": "Noor Smit",
+    "position": "p1",
+    "subject": "noor",
+    "lens": "halyard-components.item@1",
+    "blocks": [
+      {"id": "noor", "type": "halyard-components.contact@1", "label": "Noor Smit", "props": {"detail": "Buyer, Lumen Studio", "channels": [
+        {"kind": "mobile", "label": "Mobile", "value": "+31 6 5550 1234"},
+        {"kind": "phone", "label": "Work", "value": "+31 (0)20 555 0123"},
+        {"kind": "email", "label": "Email", "value": "noor@example.org"},
+        {"kind": "web", "label": "Website", "value": "https://example.org/lumen"},
+        {"kind": "address", "label": "Visit", "value": "Keizersgracht 1, Amsterdam"},
+        {"kind": "phone", "label": "Reception", "value": "020 5550123 / 5550124"}
+      ]}}
+    ]
+  }
+}

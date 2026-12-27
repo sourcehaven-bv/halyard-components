@@ -1,0 +1,36 @@
+╭─ Engineering ────────────────────╮╭──────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│  ◂ Engineering ▸                 ││ Today                                                                                                │
+│  (AD) Ann de Vries · (BK) Bas K… ││ ──────────────────────────────────────────────────────────────────────────────────────────────────── │
+│                                  ││   You speak Noor at 14:00, and have two promises to keep.                                            │
+│  WORK                            ││                                                                                                      │
+│   ▣ Inbox                      3 ││   Thursday 24 December                                                                               │
+│   ★ Next action                  ││   ▌   Finish the team plan                                                                           │
+│   # Bugs                     ▲ 5 ││   ▌   : Milan Kovač · Status: todo                                                                   │
+│   ▥ Board                        ││   ▌   2026-12-24T11:00:00+01:00 → 2026-12-24T12:00:00+01:00                                          │
+│   ═ Gantt                        ││       Noor Smit                                                                                      │
+│   ▦ Calendar                     ││       : One-to-one                                                                                   │
+│   ◫ Dashboard                    ││       2026-12-24T14:00:00+01:00 → 2026-12-24T15:00:00+01:00                                          │
+│                                  ││       Read the draft                                                                                 │
+│  OPEN WORK                       ││       Status: done                                                                                   │
+│   ▢ TKT-12 Fix login             ││                                                                                                      │
+│   ▢ DOC-3 Release notes          ││     Add a topic                                                                                      │
+│                                  ││       Topic *: Add a topic                                                                           │
+│  MORE                            ││       [ Add ]                                                                                        │
+│   ⌕ Search                       ││                                                                                                      │
+│   ⚙ Settings                     ││   Conversations                                                                                      │
+│                                  ││     Conversations                                                                                    │
+│                                  ││       About every week. You last spoke on Thursday 17 December.                                      │
+│                                  ││                                                                                                      │
+│                                  ││   People                                                                                             │
+│                                  ││                                                                                                      │
+│                                  ││     Good to speak soon                                                                               │
+│                                  ││         Yara Haddad                                                                                  │
+│                                  ││         : Last spoke on Friday 11 December                                                           │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+╰──────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ r reload · enter Mark as done · a actions · esc menu · tab pane · q quit · ? help

@@ -1,0 +1,15 @@
+{
+  "doc": "Action props key check: the check box of a record (vocabulary 5.6). A click sends the action with values.done, the wanted state. Actions are not negotiated, so no type uses this struct; clients decode it from Action.props.check.",
+  "members": {
+    "field": {
+      "type": "string",
+      "default": "",
+      "doc": "The key of the record field that holds the state. Without it the client draws the plain action."
+    },
+    "on": {
+      "type": "string",
+      "default": "",
+      "doc": "The display value of that field when the box is on. Without it the client draws the plain action."
+    }
+  }
+}

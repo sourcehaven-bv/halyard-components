@@ -1,0 +1,36 @@
+╭─ Keel ───────────────────────────╮╭──────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│   ★ Today                        ││ Calendar                                                                                             │
+│   ☻ People                       ││ / Period  view:week  anchor:2026-12-04                                                               │
+│   ≡ Tasks                      4 ││ ──────────────────────────────────────────────────────────────────────────────────────────────────── │
+│ ▎ ▦ Calendar                     ││   Period                                                                                             │
+│                                  ││     View: Week                                                                                       │
+│  DIRECT REPORTS                  ││     Date: 2026-12-04                                                                                 │
+│   ☺ Noor Smit                    ││     [ Period ]                                                                                       │
+│   ☺ Daan Visser                  ││ ▌   Noor Smit ›                                                                                      │
+│   ☺ Yara Haddad                  ││ ▌   2026-11-27T14:00:00Z → 2026-11-27T14:30:00Z                                                      │
+│                                  ││     Daan Visser ›                                                                                    │
+│  WORK                            ││     2026-11-30T10:00:00Z → 2026-11-30T10:30:00Z                                                      │
+│   ☺ Milan Kovač                  ││     Noor Smit ›                                                                                      │
+│   ☺ Sam Okoro                    ││     2026-12-04T14:00:00Z → 2026-12-04T14:30:00Z                                                      │
+│                                  ││     Milan Kovač ›                                                                                    │
+│  FAMILY                          ││     2026-12-04T16:00:00Z → 2026-12-04T16:30:00Z                                                      │
+│   ☺ Ines Postma                  ││     Ines Postma ›                                                                                    │
+│   ☺ Joost Postma                 ││     2026-12-05T18:30:00Z → 2026-12-05T19:00:00Z                                                      │
+│                                  ││     Daan Visser ›                                                                                    │
+│  FRIENDS                         ││     2026-12-07T10:00:00Z → 2026-12-07T10:30:00Z                                                      │
+│   ☺ Sam Linden                   ││     Femke Aalders ›                                                                                  │
+│   ☺ Femke Aalders                ││     2026-12-09T09:00:00Z → 2026-12-09T09:30:00Z                                                      │
+│                                  ││     Return the running watch ›                                                                       │
+│  APP                             ││     Person: Femke Aalders                                                                            │
+│   ▢ About Keel                   ││     2026-12-02 → 2026-12-02                                                                          │
+│                                  ││     Read the first draft of the talk ›                                                               │
+│                                  ││     Person: Daan Visser                                                                              │
+│                                  ││     2026-12-03 → 2026-12-03                                                                          │
+│                                  ││     Finish the team plan ›                                                                           │
+│                                  ││     Person: Milan Kovač                                                                              │
+│                                  ││     2026-12-04T11:00:00Z → 2026-12-04T11:15:00Z                                                      │
+│                                  ││     Book a table for Ines ›                                                                          │
+│                                  ││     Person: Ines Postma                                                                              │
+│                                  ││     2026-12-04T12:30:00Z → 2026-12-04T12:45:00Z                                                      │
+╰──────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ enter open · n Plan a conversation · a actions · p page · / filter · : search · esc menu · tab pane · q quit · ? help

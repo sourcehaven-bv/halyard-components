@@ -83,6 +83,19 @@ export function isQuickAdd(f: PageForm): boolean {
   return !!f.submit && f.fields.length === 1 && f.fields[0]!.type === "text";
 }
 
+/**
+ * Reports whether a form is drawn on one line (vocabulary 11.16): one
+ * submit action, one text input with a placeholder, and beside it only
+ * choices.
+ */
+export function isLineForm(view: ViewContext, n: TreeNode): boolean {
+  const id = n.markup!.id;
+  const inputs = view.resolver.formInputs(id) ?? [];
+  const texts = inputs.filter((i) => (i.props.input || "text") === "text");
+  return view.resolver.formActions(id).length === 1 && view.resolver.formActions(id)[0]!.kind === "submit"
+    && texts.length === 1 && !!texts[0]!.props.placeholder && inputs.every((i) => i === texts[0] || i.props.input === "choice");
+}
+
 /** The page forms a board draws in its own controls (vocabulary 5.1). */
 export interface LaneForms {
   /** The quick add of each lane, by lane id. */
@@ -155,7 +168,7 @@ export function splitForms(view: ViewContext, root: TreeNode, claimed: (f: PageF
   const item = view.page.lens === T.item;
   return {
     root: body,
-    forms: rest.length ? html`<div class="hyc-page-forms">${rest.map((n) => (item && impliedForm(n) ? html`<div class="hyc-form-implied">${view.tree([n])}</div>` : view.tree([n])))}</div>` : nothing,
+    forms: rest.length ? html`<div class="hyc-page-forms">${rest.map((n) => (view.page.lens === T.agenda && isLineForm(view, n) ? html`<div class="hyc-line-form">${view.tree([n])}</div>` : item && impliedForm(n) ? html`<div class="hyc-form-implied">${view.tree([n])}</div>` : view.tree([n])))}</div>` : nothing,
   };
 }
 

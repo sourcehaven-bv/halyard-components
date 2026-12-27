@@ -134,3 +134,9 @@ func DecorIcon(decor []halyard.Decoration) string {
 	}
 	return ""
 }
+
+// Face returns the face@1 decoration for a name and a server path to a
+// picture. An empty path draws initials.
+func Face(name, path string) halyard.Decoration {
+	return halyard.Decoration{Name: TypeFaceV1, Props: FaceV1{Name: name, Path: path}.Encode()}
+}

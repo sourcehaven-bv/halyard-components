@@ -1,0 +1,25 @@
+{
+  "name": "Contact as fields",
+  "outline": "- Noor Smit\n  Mobile: +31 6 5550 1234\n  Work: noor@example.org\n  > Buyer, Lumen Studio\n",
+  "declared": "- Noor Smit\n  Mobile: +31 6 5550 1234\n  Work: noor@example.org\n  > Buyer, Lumen Studio\n",
+  "page": {
+    "halyard": "2.1",
+    "path": "/contacts/noor",
+    "title": "Noor Smit",
+    "position": "p1",
+    "blocks": [
+      {
+        "id": "noor",
+        "type": "halyard-components.contact@1",
+        "label": "Noor Smit",
+        "props": {
+          "detail": "Buyer, Lumen Studio",
+          "channels": [
+            {"kind": "mobile", "label": "Mobile", "value": "+31 6 5550 1234"},
+            {"kind": "email", "label": "Work", "value": "noor@example.org"}
+          ]
+        }
+      }
+    ]
+  }
+}

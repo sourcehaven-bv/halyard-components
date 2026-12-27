@@ -269,7 +269,9 @@ struct MenuRow: View {
             if !href.isEmpty { item.openExternal(href) } else if let primary { item.perform(primary, subject: block.id) }
         } label: {
             HStack(spacing: 8) {
-                if let s = symbol(decorIcon(block.decor)) {
+                if let face = decorFace(block) {
+                    Face(face, size: 20)
+                } else if let s = symbol(decorIcon(block.decor)) {
                     Image(systemName: s).frame(width: 20).foregroundStyle(current ? accent : .secondary)
                 } else {
                     Color.clear.frame(width: 20, height: 1)

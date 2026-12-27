@@ -1,0 +1,39 @@
+{
+  "doc": "How to reach a person or company: the name is the block's label. The client offers to call, write or find them with the apps of its platform.",
+  "props": {
+    "detail": {
+      "type": "string",
+      "default": "",
+      "doc": "A second line, such as a role and a company."
+    },
+    "channels": {
+      "type": "list<channel>",
+      "default": [],
+      "doc": "The ways to reach them, in order. At most 20."
+    }
+  },
+  "fallback": [
+    {
+      "to": "halyard.entry@1",
+      "props": {
+        "text": {
+          "from": "/props/detail"
+        },
+        "fields": {
+          "each": "/props/channels",
+          "to": {
+            "object": {
+              "label": {
+                "from": "/label"
+              },
+              "value": {
+                "from": "/value"
+              }
+            }
+          }
+        }
+      },
+      "doc": "The detail as text, and one field per channel."
+    }
+  ]
+}

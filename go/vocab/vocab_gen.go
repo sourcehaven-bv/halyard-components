@@ -133,6 +133,48 @@ const manifestJSON = `{
 				}
 			}
 		},
+		"channel": {
+			"doc": "One way to reach a person or company (vocabulary 11.14).",
+			"members": {
+				"kind": {
+					"type": "enum",
+					"default": "address",
+					"values": [
+						"phone",
+						"mobile",
+						"email",
+						"web",
+						"address"
+					],
+					"doc": "What the value is. It sets the icon and what the client can open. An unknown kind reads as address."
+				},
+				"label": {
+					"type": "string",
+					"default": "",
+					"doc": "What to call it, such as Work."
+				},
+				"value": {
+					"type": "string",
+					"default": "",
+					"doc": "The number, address or URL as people write it. The client builds the link; the server sends no URL of its own."
+				}
+			}
+		},
+		"check": {
+			"doc": "Action props key check: the check box of a record (vocabulary 5.6). A click sends the action with values.done, the wanted state. Actions are not negotiated, so no type uses this struct; clients decode it from Action.props.check.",
+			"members": {
+				"field": {
+					"type": "string",
+					"default": "",
+					"doc": "The key of the record field that holds the state. Without it the client draws the plain action."
+				},
+				"on": {
+					"type": "string",
+					"default": "",
+					"doc": "The display value of that field when the box is on. Without it the client draws the plain action."
+				}
+			}
+		},
 		"cols": {
 			"doc": "A column count per size class (vocabulary 16). A class that is not sent takes the value of the largest class sent below it, else the smallest sent. Clients resolve it from the raw props, which may also be a plain integer for every class.",
 			"members": {
@@ -441,6 +483,26 @@ const manifestJSON = `{
 						"danger"
 					],
 					"doc": "A colour or symbol hint."
+				}
+			}
+		},
+		"moment": {
+			"doc": "A moment something happened (rhythm@1).",
+			"members": {
+				"at": {
+					"type": "string",
+					"role": "core",
+					"doc": "When: a day (YYYY-MM-DD) or an instant (RFC 3339)."
+				},
+				"label": {
+					"type": "string",
+					"default": "",
+					"doc": "What happened, in a few words."
+				},
+				"path": {
+					"type": "string",
+					"default": "",
+					"doc": "A page about it, under the path rules of core 10.1. Empty: none."
 				}
 			}
 		},
@@ -867,6 +929,45 @@ const manifestJSON = `{
 						}
 					},
 					"doc": "One field per item."
+				}
+			]
+		},
+		"contact@1": {
+			"doc": "How to reach a person or company: the name is the block's label. The client offers to call, write or find them with the apps of its platform.",
+			"props": {
+				"channels": {
+					"type": "list<channel>",
+					"default": [],
+					"doc": "The ways to reach them, in order. At most 20."
+				},
+				"detail": {
+					"type": "string",
+					"default": "",
+					"doc": "A second line, such as a role and a company."
+				}
+			},
+			"fallback": [
+				{
+					"to": "halyard.entry@1",
+					"props": {
+						"fields": {
+							"each": "/props/channels",
+							"to": {
+								"object": {
+									"label": {
+										"from": "/label"
+									},
+									"value": {
+										"from": "/value"
+									}
+								}
+							}
+						},
+						"text": {
+							"from": "/props/detail"
+						}
+					},
+					"doc": "The detail as text, and one field per channel."
 				}
 			]
 		},
@@ -1377,6 +1478,52 @@ const manifestJSON = `{
 				}
 			]
 		},
+		"rhythm@1": {
+			"doc": "A line of time with the moments something happened and the next one. It has no tone and no count.",
+			"props": {
+				"from": {
+					"type": "string",
+					"role": "core",
+					"doc": "The first day of the line (YYYY-MM-DD)."
+				},
+				"moments": {
+					"type": "list<moment>",
+					"default": [],
+					"doc": "The past moments. At most 60. A client leaves out a moment outside from and to."
+				},
+				"next": {
+					"type": "string",
+					"default": "",
+					"doc": "The next day (YYYY-MM-DD). Empty: none."
+				},
+				"planned": {
+					"type": "boolean",
+					"default": false,
+					"doc": "True: the next day is agreed, drawn filled. False: it is expected, drawn open."
+				},
+				"summary": {
+					"type": "string",
+					"role": "core",
+					"doc": "The same in words, such as: About every week. Last spoke on Tuesday. It is the accessible text."
+				},
+				"to": {
+					"type": "string",
+					"role": "core",
+					"doc": "The last day of the line (YYYY-MM-DD)."
+				}
+			},
+			"fallback": [
+				{
+					"to": "halyard.entry@1",
+					"props": {
+						"text": {
+							"from": "/props/summary"
+						}
+					},
+					"doc": "The summary as text."
+				}
+			]
+		},
 		"steps@1": {
 			"doc": "Steps in order, such as the states of a session or the pages of a wizard, the current one marked. Fallback: entry@1 with a field per step.",
 			"props": {
@@ -1572,6 +1719,19 @@ const manifestJSON = `{
 		}
 	},
 	"lenses": {
+		"agenda@1": {
+			"doc": "A page that reads as a day, in page order: the lead as its opening, then groups of records in one flowing column. A record with a span shows its start time, one with a check its box. A form in a group is drawn in its place.",
+			"blocks": [
+				"halyard-components.record@1",
+				"halyard-components.text@1",
+				"halyard-components.rhythm@1",
+				"halyard-components.contact@1"
+			],
+			"markup": [
+				"halyard-components.group@1",
+				"halyard-components.aside@1"
+			]
+		},
 		"board@1": {
 			"doc": "Columns of cards. Root children are group@1 markup. Either every root group holds blocks only (each is a lane), or every root group holds group@1 markup only (each is a swimlane) whose groups hold blocks only (lanes). A mix fails board_shape.",
 			"props": {
@@ -1759,6 +1919,25 @@ const manifestJSON = `{
 					"doc": "Columns per size class, 1 to 12, at most the grid's columns. Absent: one column."
 				}
 			}
+		},
+		"face@1": {
+			"doc": "A round picture or initials before the label: whose face, or which thing, it is. The colour of the initials follows from the name and carries no meaning.",
+			"props": {
+				"name": {
+					"type": "string",
+					"default": "",
+					"doc": "The name the initials come from. Empty: the block's label."
+				},
+				"path": {
+					"type": "string",
+					"default": "",
+					"doc": "A server path to a picture. A client ignores any other value (vocabulary 8). Empty: initials."
+				}
+			},
+			"appliesTo": [
+				"halyard-components.record@1",
+				"halyard-components.contact@1"
+			]
 		},
 		"grow@1": {
 			"doc": "The share of the main axis a child of a stack@1 takes, relative to its siblings. Applies only to a direct child of stack@1 layout markup; elsewhere a client drops it.",
@@ -1992,6 +2171,7 @@ const (
 	TypeChangesV1   = "halyard-components.changes@1"
 	TypeChartV1     = "halyard-components.chart@1"
 	TypeClustersV1  = "halyard-components.clusters@1"
+	TypeContactV1   = "halyard-components.contact@1"
 	TypeDiagramV1   = "halyard-components.diagram@1"
 	TypeDiffV1      = "halyard-components.diff@1"
 	TypeFlashcardV1 = "halyard-components.flashcard@1"
@@ -2004,6 +2184,7 @@ const (
 	TypePresenceV1  = "halyard-components.presence@1"
 	TypeQrV1        = "halyard-components.qr@1"
 	TypeRecordV1    = "halyard-components.record@1"
+	TypeRhythmV1    = "halyard-components.rhythm@1"
 	TypeStepsV1     = "halyard-components.steps@1"
 	TypeTextV1      = "halyard-components.text@1"
 	TypeAsideV1     = "halyard-components.aside@1"
@@ -2012,6 +2193,7 @@ const (
 	TypeStackV1     = "halyard-components.stack@1"
 	TypeTabV1       = "halyard-components.tab@1"
 	TypeDependsV1   = "halyard-components.depends@1"
+	TypeAgendaV1    = "halyard-components.agenda@1"
 	TypeBoardV1     = "halyard-components.board@1"
 	TypeCalendarV1  = "halyard-components.calendar@1"
 	TypeDashboardV1 = "halyard-components.dashboard@1"
@@ -2022,6 +2204,7 @@ const (
 	TypeTimelineV1  = "halyard-components.timeline@1"
 	TypeColorV1     = "halyard-components.color@1"
 	TypeColspanV1   = "halyard-components.colspan@1"
+	TypeFaceV1      = "halyard-components.face@1"
 	TypeGrowV1      = "halyard-components.grow@1"
 	TypeIconV1      = "halyard-components.icon@1"
 	TypeImpliedV1   = "halyard-components.implied@1"
@@ -2039,11 +2222,11 @@ const (
 )
 
 // Names lists every type name of vocabulary halyard-components, for caps.
-var Names = []string{TypeChangesV1, TypeChartV1, TypeClustersV1, TypeDiagramV1, TypeDiffV1, TypeFlashcardV1, TypeFlowV1, TypeLogV1, TypeMatrixV1, TypeMessageV1, TypeMetricV1, TypePlacesV1, TypePresenceV1, TypeQrV1, TypeRecordV1, TypeStepsV1, TypeTextV1, TypeAsideV1, TypeGridV1, TypeGroupV1, TypeStackV1, TypeTabV1, TypeDependsV1, TypeBoardV1, TypeCalendarV1, TypeDashboardV1, TypeItemV1, TypeNavV1, TypeTableV1, TypeThreadV1, TypeTimelineV1, TypeColorV1, TypeColspanV1, TypeGrowV1, TypeIconV1, TypeImpliedV1, TypeLooksV1, TypeShadeV1, TypeSurfaceV1, TypeThumbV1, TypeToneV1, TypeVerdictV1, TypeCopyV1, TypeDownloadV1, TypeAreaV1, TypeFlyoutV1, TypeInspectorV1}
+var Names = []string{TypeChangesV1, TypeChartV1, TypeClustersV1, TypeContactV1, TypeDiagramV1, TypeDiffV1, TypeFlashcardV1, TypeFlowV1, TypeLogV1, TypeMatrixV1, TypeMessageV1, TypeMetricV1, TypePlacesV1, TypePresenceV1, TypeQrV1, TypeRecordV1, TypeRhythmV1, TypeStepsV1, TypeTextV1, TypeAsideV1, TypeGridV1, TypeGroupV1, TypeStackV1, TypeTabV1, TypeDependsV1, TypeAgendaV1, TypeBoardV1, TypeCalendarV1, TypeDashboardV1, TypeItemV1, TypeNavV1, TypeTableV1, TypeThreadV1, TypeTimelineV1, TypeColorV1, TypeColspanV1, TypeFaceV1, TypeGrowV1, TypeIconV1, TypeImpliedV1, TypeLooksV1, TypeShadeV1, TypeSurfaceV1, TypeThumbV1, TypeToneV1, TypeVerdictV1, TypeCopyV1, TypeDownloadV1, TypeAreaV1, TypeFlyoutV1, TypeInspectorV1}
 
 // Decorations lists the decoration names of vocabulary halyard-components. A
 // client may always ignore a decoration.
-var Decorations = []string{TypeColorV1, TypeColspanV1, TypeGrowV1, TypeIconV1, TypeImpliedV1, TypeLooksV1, TypeShadeV1, TypeSurfaceV1, TypeThumbV1, TypeToneV1, TypeVerdictV1}
+var Decorations = []string{TypeColorV1, TypeColspanV1, TypeFaceV1, TypeGrowV1, TypeIconV1, TypeImpliedV1, TypeLooksV1, TypeShadeV1, TypeSurfaceV1, TypeThumbV1, TypeToneV1, TypeVerdictV1}
 
 // Axes is struct axes. A direction per size class (vocabulary 16). Resolved like cols; the raw props may also be a plain string for every class.
 type Axes struct {
@@ -2178,6 +2361,71 @@ func (v Change) Encode() map[string]any {
 		"key":   v.Key,
 		"label": v.Label,
 		"to":    v.To,
+	}
+	return m
+}
+
+// Channel is struct channel. One way to reach a person or company (vocabulary 11.14).
+type Channel struct {
+	// What the value is. It sets the icon and what the client can open. An unknown kind reads as address.
+	Kind string `json:"kind"`
+	// What to call it, such as Work.
+	Label string `json:"label"`
+	// The number, address or URL as people write it. The client builds the link; the server sends no URL of its own.
+	Value string `json:"value"`
+}
+
+// Enum values of Channel.
+const (
+	ChannelKindPhone   = "phone"
+	ChannelKindMobile  = "mobile"
+	ChannelKindEmail   = "email"
+	ChannelKindWeb     = "web"
+	ChannelKindAddress = "address"
+)
+
+// ChannelFromValue converts a decoded channel.
+func ChannelFromValue(v any) Channel {
+	m := manifest.Object(v)
+	return Channel{
+		Kind:  manifest.String(m["kind"]),
+		Label: manifest.String(m["label"]),
+		Value: manifest.String(m["value"]),
+	}
+}
+
+// Encode returns v as JSON values, writing every member.
+func (v Channel) Encode() map[string]any {
+	m := map[string]any{
+		"kind":  manifest.EnumOr(v.Kind, "address"),
+		"label": v.Label,
+		"value": v.Value,
+	}
+	return m
+}
+
+// Check is struct check. Action props key check: the check box of a record (vocabulary 5.6). A click sends the action with values.done, the wanted state. Actions are not negotiated, so no type uses this struct; clients decode it from Action.props.check.
+type Check struct {
+	// The key of the record field that holds the state. Without it the client draws the plain action.
+	Field string `json:"field"`
+	// The display value of that field when the box is on. Without it the client draws the plain action.
+	On string `json:"on"`
+}
+
+// CheckFromValue converts a decoded check.
+func CheckFromValue(v any) Check {
+	m := manifest.Object(v)
+	return Check{
+		Field: manifest.String(m["field"]),
+		On:    manifest.String(m["on"]),
+	}
+}
+
+// Encode returns v as JSON values, writing every member.
+func (v Check) Encode() map[string]any {
+	m := map[string]any{
+		"field": v.Field,
+		"on":    v.On,
 	}
 	return m
 }
@@ -2640,6 +2888,36 @@ func (v Marker) Encode() map[string]any {
 		"at":    v.At,
 		"label": v.Label,
 		"tone":  manifest.EnumOr(v.Tone, "neutral"),
+	}
+	return m
+}
+
+// Moment is struct moment. A moment something happened (rhythm@1).
+type Moment struct {
+	// When: a day (YYYY-MM-DD) or an instant (RFC 3339).
+	At string `json:"at"`
+	// What happened, in a few words.
+	Label string `json:"label"`
+	// A page about it, under the path rules of core 10.1. Empty: none.
+	Path string `json:"path"`
+}
+
+// MomentFromValue converts a decoded moment.
+func MomentFromValue(v any) Moment {
+	m := manifest.Object(v)
+	return Moment{
+		At:    manifest.String(m["at"]),
+		Label: manifest.String(m["label"]),
+		Path:  manifest.String(m["path"]),
+	}
+}
+
+// Encode returns v as JSON values, writing every member.
+func (v Moment) Encode() map[string]any {
+	m := map[string]any{
+		"at":    v.At,
+		"label": v.Label,
+		"path":  v.Path,
 	}
 	return m
 }
@@ -3175,6 +3453,38 @@ func (v ClustersV1) Encode() map[string]any {
 	return m
 }
 
+// ContactV1 holds the props of block contact@1. How to reach a person or company: the name is the block's label. The client offers to call, write or find them with the apps of its platform.
+type ContactV1 struct {
+	// The ways to reach them, in order. At most 20.
+	Channels []Channel `json:"channels"`
+	// A second line, such as a role and a company.
+	Detail string `json:"detail"`
+}
+
+// DecodeContactV1 decodes the props of block contact@1. ok is false when a
+// core prop is missing or bad.
+func DecodeContactV1(props map[string]any) (v ContactV1, problems []manifest.Problem, ok bool) {
+	r, _ := Manifest.Decode(manifest.KindBlock, TypeContactV1, props)
+	return contactV1FromValue(r.Value), r.Problems, r.OK
+}
+
+func contactV1FromValue(v any) ContactV1 {
+	m := manifest.Object(v)
+	return ContactV1{
+		Channels: manifest.List(m["channels"], ChannelFromValue),
+		Detail:   manifest.String(m["detail"]),
+	}
+}
+
+// Encode returns the props of v, writing every member.
+func (v ContactV1) Encode() map[string]any {
+	m := map[string]any{
+		"channels": manifest.ListValue(v.Channels, Channel.Encode),
+		"detail":   v.Detail,
+	}
+	return m
+}
+
 // DiagramV1 holds the props of block diagram@1. Directed diagram with labelled arrows and region boundaries.
 type DiagramV1 struct {
 	// Directed connections. Up to 300.
@@ -3672,6 +3982,54 @@ func (v RecordV1) Encode() map[string]any {
 	return m
 }
 
+// RhythmV1 holds the props of block rhythm@1. A line of time with the moments something happened and the next one. It has no tone and no count.
+type RhythmV1 struct {
+	// The first day of the line (YYYY-MM-DD).
+	From string `json:"from"`
+	// The past moments. At most 60. A client leaves out a moment outside from and to.
+	Moments []Moment `json:"moments"`
+	// The next day (YYYY-MM-DD). Empty: none.
+	Next string `json:"next"`
+	// True: the next day is agreed, drawn filled. False: it is expected, drawn open.
+	Planned bool `json:"planned"`
+	// The same in words, such as: About every week. Last spoke on Tuesday. It is the accessible text.
+	Summary string `json:"summary"`
+	// The last day of the line (YYYY-MM-DD).
+	To string `json:"to"`
+}
+
+// DecodeRhythmV1 decodes the props of block rhythm@1. ok is false when a
+// core prop is missing or bad.
+func DecodeRhythmV1(props map[string]any) (v RhythmV1, problems []manifest.Problem, ok bool) {
+	r, _ := Manifest.Decode(manifest.KindBlock, TypeRhythmV1, props)
+	return rhythmV1FromValue(r.Value), r.Problems, r.OK
+}
+
+func rhythmV1FromValue(v any) RhythmV1 {
+	m := manifest.Object(v)
+	return RhythmV1{
+		From:    manifest.String(m["from"]),
+		Moments: manifest.List(m["moments"], MomentFromValue),
+		Next:    manifest.String(m["next"]),
+		Planned: manifest.Bool(m["planned"]),
+		Summary: manifest.String(m["summary"]),
+		To:      manifest.String(m["to"]),
+	}
+}
+
+// Encode returns the props of v, writing every member.
+func (v RhythmV1) Encode() map[string]any {
+	m := map[string]any{
+		"from":    v.From,
+		"moments": manifest.ListValue(v.Moments, Moment.Encode),
+		"next":    v.Next,
+		"planned": v.Planned,
+		"summary": v.Summary,
+		"to":      v.To,
+	}
+	return m
+}
+
 // StepsV1 holds the props of block steps@1. Steps in order, such as the states of a session or the pages of a wizard, the current one marked. Fallback: entry@1 with a field per step.
 type StepsV1 struct {
 	// Draw each step's number in its marker, as a wizard does. Presentation only.
@@ -3928,6 +4286,27 @@ func dependsV1FromValue(_ any) DependsV1 {
 
 // Encode returns the props of v, writing every member.
 func (v DependsV1) Encode() map[string]any {
+	m := map[string]any{}
+	return m
+}
+
+// AgendaV1 holds the props of lens agenda@1. A page that reads as a day, in page order: the lead as its opening, then groups of records in one flowing column. A record with a span shows its start time, one with a check its box. A form in a group is drawn in its place.
+type AgendaV1 struct {
+}
+
+// DecodeAgendaV1 decodes the props of lens agenda@1. ok is false when a
+// core prop is missing or bad.
+func DecodeAgendaV1(props map[string]any) (v AgendaV1, problems []manifest.Problem, ok bool) {
+	r, _ := Manifest.Decode(manifest.KindLens, TypeAgendaV1, props)
+	return agendaV1FromValue(r.Value), r.Problems, r.OK
+}
+
+func agendaV1FromValue(_ any) AgendaV1 {
+	return AgendaV1{}
+}
+
+// Encode returns the props of v, writing every member.
+func (v AgendaV1) Encode() map[string]any {
 	m := map[string]any{}
 	return m
 }
@@ -4242,6 +4621,38 @@ func (v ColspanV1) Encode() map[string]any {
 	m := map[string]any{}
 	if v.Cols != nil {
 		m["cols"] = v.Cols.Encode()
+	}
+	return m
+}
+
+// FaceV1 holds the props of decoration face@1. A round picture or initials before the label: whose face, or which thing, it is. The colour of the initials follows from the name and carries no meaning.
+type FaceV1 struct {
+	// The name the initials come from. Empty: the block's label.
+	Name string `json:"name"`
+	// A server path to a picture. A client ignores any other value (vocabulary 8). Empty: initials.
+	Path string `json:"path"`
+}
+
+// DecodeFaceV1 decodes the props of decoration face@1. ok is false when a
+// core prop is missing or bad.
+func DecodeFaceV1(props map[string]any) (v FaceV1, problems []manifest.Problem, ok bool) {
+	r, _ := Manifest.Decode(manifest.KindDecoration, TypeFaceV1, props)
+	return faceV1FromValue(r.Value), r.Problems, r.OK
+}
+
+func faceV1FromValue(v any) FaceV1 {
+	m := manifest.Object(v)
+	return FaceV1{
+		Name: manifest.String(m["name"]),
+		Path: manifest.String(m["path"]),
+	}
+}
+
+// Encode returns the props of v, writing every member.
+func (v FaceV1) Encode() map[string]any {
+	m := map[string]any{
+		"name": v.Name,
+		"path": v.Path,
 	}
 	return m
 }

@@ -67,6 +67,26 @@ var demoStories = []Story{
 	{Name: "app-item", Title: "Ticket", Path: "/item/TKT-0HLG9H"},
 }
 
+// keelStories are pages of Keel, the app for people and promises (go/keel).
+var keelStories = []Story{
+	{Name: "keel-today", Title: "Keel: today", Path: "/"},
+	{Name: "keel-menu", Title: "Keel: menu", Path: "/menu"},
+	{Name: "keel-people", Title: "Keel: people", Path: "/people"},
+	{Name: "keel-person", Title: "Keel: a direct report", Path: "/people/p1"},
+	{Name: "keel-family", Title: "Keel: a family member", Path: "/people/p7"},
+	{Name: "keel-private", Title: "Keel: private topics", Path: "/people/p1/private"},
+	{Name: "keel-talk", Title: "Keel: a conversation", Path: "/talks/k1"},
+	{Name: "keel-talk-close", Title: "Keel: closing a conversation", Path: "/talks/k1/close"},
+	{Name: "keel-talk-past", Title: "Keel: a past conversation", Path: "/talks/k10"},
+	{Name: "keel-tasks", Title: "Keel: tasks", Path: "/tasks"},
+	{Name: "keel-task", Title: "Keel: a promise", Path: "/tasks/t1"},
+	{Name: "keel-task-form", Title: "Keel: promise form", Path: "/tasks/t1/edit"},
+	{Name: "keel-calendar", Title: "Keel: calendar", Path: "/calendar"},
+	{Name: "keel-week", Title: "Keel: calendar week", Path: "/calendar?view=week&anchor=2026-12-04"},
+	{Name: "keel-search", Title: "Keel: search", Path: "/search?q=noor"},
+	{Name: "keel-about", Title: "Keel: about", Path: "/about"},
+}
+
 type fixtureFile struct {
 	Name  string       `json:"name"`
 	Check string       `json:"check"`
@@ -100,6 +120,10 @@ func loadStories(dir string) ([]Story, error) {
 	var out []Story
 	for _, s := range demoStories {
 		s.Group, s.Base, s.Check = groupApp, "/demo", "ok"
+		out = append(out, s)
+	}
+	for _, s := range keelStories {
+		s.Group, s.Base, s.Check = groupApp, "/keel", "ok"
 		out = append(out, s)
 	}
 	for _, f := range files {

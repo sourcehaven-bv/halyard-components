@@ -50,13 +50,19 @@ extension Renderers {
         // At the head of the sidebar the switcher takes the place of the app's name.
         lens(Components.NavV1.self, head: menuHead) { item in checked(item, "halyard-components.nav@1", lead: false) { item in Tabbed(item: item) { MenuLens(item: $0) } } }
         lens(Components.CalendarV1.self, claims: { claimedActions("halyard-components.calendar@1", $0) }) { item in
-            checked(item, "halyard-components.calendar@1") { item in
+            checked(item, "halyard-components.calendar@1", keep: Set(item.pageFormList().filter(isPeriodForm).map(\.id))) { item in
                 ViewText(footer: item.props.footer) { Tabbed(item: item) { CalendarLens(item: $0) } }
             }
         }
         lens(Components.DashboardV1.self) { item in
             checked(item, "halyard-components.dashboard@1") { item in
                 ViewText(footer: item.props.footer) { Tabbed(item: item) { DashboardLens(item: $0) } }
+            }
+        }
+        // The agenda draws its lead itself, in larger type (vocabulary 11.16).
+        lens(Components.AgendaV1.self) { item in
+            checked(item, "halyard-components.agenda@1", keep: Set(item.pageForms().compactMap(\.markup?.id)), lead: false) { item in
+                Tabbed(item: item) { AgendaLens(item: $0.withoutLead(), lead: leadOf($0.root).compactMap(\.block)) }
             }
         }
         lens(Components.ThreadV1.self) { item in checked(item, "halyard-components.thread@1", keep: composerKeep(item), lead: false) { item in Tabbed(item: item) { ThreadLens(item: $0) } } }
@@ -74,6 +80,8 @@ extension Renderers {
         block(Components.MatrixV1.self, ownControls: true) { item in
             WorkshopBoard(item: item, board: WorkshopModel(item.props)).id(item.id)
         }
+        block(Components.RhythmV1.self) { RhythmView(item: $0) }
+        block(Components.ContactV1.self) { ContactView(item: $0) }
         block(Components.QrV1.self) { QRCode(item: $0) }
         block(Components.DiagramV1.self) { WorkshopDiagram(item: $0) }
         block(Components.FlowV1.self) { FlowView(item: $0) }
@@ -114,6 +122,7 @@ extension Renderers {
         // kinds and the dashboard.
         decoration(Components.ToneV1.self) { content, _ in content }
         decoration(Components.ColorV1.self) { content, _ in content }
+        decoration(Components.FaceV1.self) { content, _ in content }
         decoration(Components.ThumbV1.self) { content, _ in content }
         // On a page, thumb@1 draws its image before the title (vocabulary 8).
         pageDecoration(Components.ThumbV1.self) { title, p in TitleThumb(path: p.path, title: title) }

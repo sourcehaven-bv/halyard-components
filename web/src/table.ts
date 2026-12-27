@@ -5,6 +5,7 @@ import type { Renderers } from "@sourcehaven/halyard/lit";
 import { html, nothing, type TemplateResult } from "lit";
 import { live } from "lit/directives/live.js";
 import { repeat } from "lit/directives/repeat.js";
+import { checkBox, checkOf } from "./check";
 import { claimedActions, sortInput } from "./claims";
 import { isQuickAdd, submitForm, applyQuery, type PageForm } from "./forms";
 import { decorClasses, decorations } from "./decor";
@@ -13,6 +14,7 @@ import { defineOnce, StateElement, splitLead } from "./draw";
 import { initialValue, ordered, startDrag, upperHalf } from "./lensparts";
 import { toolbarForms } from "./filters";
 import { tabbedBody } from "./tabs-view";
+import { face } from "./face";
 import { actionBar, chooseBox, fieldControls, fieldOpenLink, icon, lensFrame, markupHead, thumbnail, toneMark } from "./ui";
 import type { HycCellEdit } from "./celledit";
 import "./celledit";
@@ -347,7 +349,7 @@ function table(view: ViewContext, root: TreeNode, forms: readonly PageForm[], el
     }
     const look = lookOf(p, c.field);
     return html`<hyc-cell-edit data-row=${row} data-col=${col} .view=${view} .action=${actions[0]} .edit=${edit} .subject=${b.id} .field=${c.field}
-        .start=${editStart(edit, f)} .label=${`${itemName(b)} ${c.label || c.field}`}></hyc-cell-edit>${fieldOpenLink(look, textOf(f))}${actionBar(view, actions.slice(1), { subject: b.id, field: c.field }, true, c.label)}${problems}`;
+        .start=${editStart(edit, f)} .words=${textOf(f)} .label=${`${itemName(b)} ${c.label || c.field}`}></hyc-cell-edit>${fieldOpenLink(look, textOf(f))}${actionBar(view, actions.slice(1), { subject: b.id, field: c.field }, true, c.label)}${problems}`;
   };
 
   // A row with an inline edit shows a problem at /values/value at the cell that sent it.
@@ -361,6 +363,8 @@ function table(view: ViewContext, root: TreeNode, forms: readonly PageForm[], el
     const chosen = view.chosen.includes(b.id);
     const url = href(b);
     const navAction = url ? nav(b) : undefined;
+    const actions = resolver.blockActions(b.id);
+    const check = checkOf(b, actions);
     const titleAction = titleCol && resolver.fieldActions(b.id, titleField)[0];
     const editTitle = titleCol && titleAction && actionEdit(titleAction);
     const cls = [
@@ -397,7 +401,8 @@ function table(view: ViewContext, root: TreeNode, forms: readonly PageForm[], el
               @click=${(e: Event) => { e.stopPropagation(); el.moving = b.id; el.requestUpdate(); }}
               @dragstart=${(e: DragEvent) => dragStart(e, b)}>${icon("grip-vertical", 14)}</button>`
           : nothing}
-        ${thumbnail(view, p.thumb)}
+        ${checkBox(view, b, check)}
+        ${face(view, p.face)}${thumbnail(view, p.thumb)}
         ${toneMark(p.tone)}
         ${p.key ? html`<span class="hy-key">${p.key}</span>` : nothing}
         ${editTitle ? html`<div class="hy-editable-title">
@@ -408,7 +413,7 @@ function table(view: ViewContext, root: TreeNode, forms: readonly PageForm[], el
         ${problemsAbout(view.problems, b.id).filter((x) => !(x.path === "/values/value" && editable(b))).map((x) => html`<span class="hy-block-problem" role="alert">${x.detail || x.code}</span>`)}
       </th>
       ${cols.map((c, i) => html`<td class="hy-align--${c.align}" data-field=${c.field} ?hidden=${el.hiddenFields.has(c.field)}>${cell(b, p, c, row, i)}</td>`)}
-      <td class="hy-row-actions">${actionBar(view, resolver.blockActions(b.id).filter((a) => a !== navAction), { subject: b.id }, true)}</td>
+      <td class="hy-row-actions">${actionBar(view, actions.filter((a) => a !== navAction && a !== check?.action), { subject: b.id }, true)}</td>
     </tr>`;
   };
 

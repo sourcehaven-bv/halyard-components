@@ -1,0 +1,20 @@
+{
+  "doc": "A moment something happened (rhythm@1).",
+  "members": {
+    "at": {
+      "type": "string",
+      "doc": "When: a day (YYYY-MM-DD) or an instant (RFC 3339).",
+      "role": "core"
+    },
+    "label": {
+      "type": "string",
+      "doc": "What happened, in a few words.",
+      "default": ""
+    },
+    "path": {
+      "type": "string",
+      "doc": "A page about it, under the path rules of core 10.1. Empty: none.",
+      "default": ""
+    }
+  }
+}

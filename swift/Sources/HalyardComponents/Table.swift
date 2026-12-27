@@ -80,7 +80,9 @@ struct WideTable: View {
         Table(of: TableRowModel.self, selection: selection) {
             TableColumn(strings(.name)) { (row: TableRowModel) in
                 HStack(spacing: 6) {
-                    ToneDot(tone: row.decor.tone)
+                    if !item.isSelecting { item.checkBox(row.block) }
+                    // The box already says the state that a neutral dot would.
+                    if row.decor.tone != "neutral" || recordCheck(row.block, item.blockActions(row.block.id)) == nil { ToneDot(tone: row.decor.tone) }
                     KeyText(key: row.props?.key ?? "")
                     Thumb(path: row.decor.thumb)
                     NameText(row.block.name).lineLimit(1)
@@ -108,8 +110,8 @@ struct WideTable: View {
             }
         }
         .contextMenu(forSelectionType: ID.self) { ids in
-            if ids.count == 1, let id = ids.first {
-                ActionItems(actions: item.blockActions(id)) { item.perform($0, subject: id) }
+            if ids.count == 1, let id = ids.first, let block = item.page.blocks.first(where: { $0.id == id }) {
+                ActionItems(actions: item.menuActions(block)) { item.perform($0, subject: id) }
             }
         } primaryAction: { ids in
             if ids.count == 1, let id = ids.first, let a = item.primaryAction(id) { item.perform(a, subject: id) }
@@ -165,9 +167,10 @@ struct GroupHeading<P>: View {
     var body: some View {
         let p = Components.GroupV1.decode(markup.props)
         HStack(spacing: 6) {
-            ToneDot(tone: decorTone(markup.decor))
+            let tone = decorTone(markup.decor)
+            if tone != "neutral" { ToneDot(tone: tone) }
             Text(verbatim: markup.name ?? "")
-            if let c = p?.count, c >= 0 { Text(verbatim: "\(c)").foregroundStyle(.secondary) }
+            if let c = p?.count, c >= 0 { Text(verbatim: "\(c)").foregroundStyle(.secondary).monospacedDigit().contentTransition(.numericText()) }
             if let s = p?.summary, !s.isEmpty { Text(verbatim: s).font(.caption).foregroundStyle(.secondary) }
             if let c = p?.count, c > shown { Text(verbatim: strings.more(c - shown)).font(.caption).foregroundStyle(.secondary) }
             Spacer()
@@ -223,32 +226,35 @@ struct CondensedRow: View {
     let columns: [Components.Column]
 
     var body: some View {
-        let actions = item.blockActions(row.id)
+        let actions = item.menuActions(row.block)
         let primary = item.primaryAction(row.id)
-        VStack(alignment: .leading, spacing: 4) {
-            HStack(spacing: 6) {
-                ToneDot(tone: row.decor.tone)
-                KeyText(key: row.props?.key ?? "")
-                Thumb(path: row.decor.thumb)
-                NameText(row.block.name).lineLimit(2)
-                Spacer(minLength: 4)
-                if primary != nil, !item.isSelecting {
-                    Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+        HStack(alignment: .center, spacing: 10) {
+            if !item.isSelecting { item.checkBox(row.block) }
+            Face(row.decor.face)
+            Thumb(path: row.decor.thumb)
+            VStack(alignment: .leading, spacing: 3) {
+                HStack(spacing: 6) {
+                    if row.decor.tone != "neutral" { ToneDot(tone: row.decor.tone) }
+                    KeyText(key: row.props?.key ?? "")
+                    NameText(row.block.name).lineLimit(2)
                 }
-            }
-            let cells = columns.compactMap { c in row.cell(c.field).map { (c, $0) } }
-            if !cells.isEmpty {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 10) {
+                let cells = columns.compactMap { c in row.cell(c.field).map { (c, $0) } }.filter { !$1.value.isEmpty }
+                if !cells.isEmpty {
+                    // The pairs wrap under the label: no value runs off the screen.
+                    Wrap {
                         ForEach(Array(cells.enumerated()), id: \.offset) { _, pair in
                             HStack(spacing: 3) {
-                                Text(verbatim: pair.0.label.isEmpty ? pair.0.field : pair.0.label)
-                                    .font(.caption).foregroundStyle(.secondary)
-                                Cell(item: item, row: row, column: pair.0).font(.caption)
+                                Text(verbatim: pair.0.label.isEmpty ? pair.0.field : pair.0.label).foregroundStyle(.secondary)
+                                Cell(item: item, row: row, column: pair.0)
                             }
+                            .font(.footnote)
                         }
                     }
                 }
+            }
+            Spacer(minLength: 0)
+            if primary != nil, !item.isSelecting {
+                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
             }
         }
         .contentShape(Rectangle())

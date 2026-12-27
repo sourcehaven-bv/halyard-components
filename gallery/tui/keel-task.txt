@@ -1,0 +1,36 @@
+╭─ Keel ───────────────────────────╮╭──────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│   ★ Today                        ││ Ask Milan for the booking project                                                           p·e Edit │
+│   ☻ People                       ││ ──────────────────────────────────────────────────────────────────────────────────────────────────── │
+│ ▎ ≡ Tasks                      4 ││ ▌   Ask Milan for the booking project                                                                │
+│   ▦ Calendar                     ││ ▌   Status: To do · Whose: I promised · Due: Today                                                   │
+│                                  ││                                                                                                      │
+│  DIRECT REPORTS                  ││   Notes                                                                                              │
+│   ☺ Noor Smit                    ││     ☑ Write down what Noor would lead                                                                │
+│   ☺ Daan Visser                  ││     ☐ Ask who covers the design system                                                               │
+│   ☺ Yara Haddad                  ││     ☐ Tell Noor what Milan said                                                                      │
+│                                  ││                                                                                                      │
+│  WORK                            ││   With                                                                                               │
+│   ☺ Milan Kovač                  ││       Noor Smit                                                                                      │
+│   ☺ Sam Okoro                    ││       : Product designer                                                                             │
+│                                  ││                                                                                                      │
+│  FAMILY                          ││   Agreed in                                                                                          │
+│   ☺ Ines Postma                  ││       One-to-one, Fri 27 Nov                                                                         │
+│   ☺ Joost Postma                 ││                                                                                                      │
+│                                  ││                                                                                                      │
+│  FRIENDS                         ││                                                                                                      │
+│   ☺ Sam Linden                   ││                                                                                                      │
+│   ☺ Femke Aalders                ││                                                                                                      │
+│                                  ││                                                                                                      │
+│  APP                             ││                                                                                                      │
+│   ▢ About Keel                   ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+╰──────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ enter open · e edit · a actions · p page · : search · esc menu · tab pane · q quit · ? help

@@ -8,6 +8,7 @@ import {
   decodeTabV1,
   decodeTableV1,
   decodeTextV1,
+  decodeFaceV1,
   decodeThumbV1,
   decodeIconV1,
   decodeToneV1,
@@ -48,6 +49,7 @@ export const T = {
   nav: "halyard-components.nav@1",
   calendar: "halyard-components.calendar@1",
   dashboard: "halyard-components.dashboard@1",
+  agenda: "halyard-components.agenda@1",
   thread: "halyard-components.thread@1",
   record: "halyard-components.record@1",
   text: "halyard-components.text@1",
@@ -64,6 +66,8 @@ export const T = {
   clusters: "halyard-components.clusters@1",
   matrix: "halyard-components.matrix@1",
   qr: "halyard-components.qr@1",
+  contact: "halyard-components.contact@1",
+  rhythm: "halyard-components.rhythm@1",
   changes: "halyard-components.changes@1",
   diagram: "halyard-components.diagram@1",
   flashcard: "halyard-components.flashcard@1",
@@ -79,6 +83,7 @@ export const T = {
   tone: "halyard-components.tone@1",
   color: "halyard-components.color@1",
   thumb: "halyard-components.thumb@1",
+  face: "halyard-components.face@1",
   looks: "halyard-components.looks@1",
   verdict: "halyard-components.verdict@1",
   implied: "halyard-components.implied@1",
@@ -107,6 +112,7 @@ export type ShapeCode =
   | "nav_shape"
   | "calendar_shape"
   | "dashboard_shape"
+  | "agenda_shape"
   | "thread_shape";
 
 /** What a client draws of a block of this vocabulary or the baseline. */
@@ -131,6 +137,8 @@ export interface BlockProps {
   tags: Record<string, FieldTag[]>;
   /** thumb@1 of a record when it is an allowed server path, else "" (vocabulary 2). */
   thumb: string;
+  /** face@1 of a record: the name for the initials and an allowed picture path or "". Null without the decoration. */
+  face: Face | null;
 }
 
 /** An allowed field link: an http(s) URL with a host, or a mailto URL. */
@@ -375,6 +383,7 @@ export function blockProps(b: Block): BlockProps {
     links: {},
     tags: {},
     thumb: "",
+    face: null,
   };
   switch (out.type) {
     case T.entry: {
@@ -399,6 +408,7 @@ export function blockProps(b: Block): BlockProps {
         links: linkMap(v.fieldLinks),
         tags: tagMap(v.fieldTags),
         thumb: thumb === undefined ? "" : thumbPath(decodeThumbV1(thumb).value.path),
+        face: faceOf(b),
       };
     }
     case T.text: {
@@ -483,6 +493,20 @@ export function period(s: Span | null | undefined): Period | null {
 /** Returns the period of a bar, or null. */
 export function blockPeriod(b: Block): Period | null {
   return period(blockProps(b).span);
+}
+
+/** Whose face stands before a label (vocabulary 8). */
+export interface Face {
+  name: string;
+  path: string;
+}
+
+/** The face@1 of a block, or null. Without a name it is the block's label. */
+export function faceOf(b: Block): Face | null {
+  const d = decorProps(b.decor, T.face);
+  if (d === undefined) return null;
+  const v = decodeFaceV1(d).value;
+  return { name: v.name || b.label || "", path: thumbPath(v.path) };
 }
 
 /** The number of markers a client draws per bar (vocabulary 13). */
@@ -626,7 +650,7 @@ export function knownLens(name: string | undefined): boolean {
   return !!name && CATALOG.kind(name) === "lens";
 }
 
-const isKind = (n: TreeNode, kind: string): boolean => !!n.markup && n.markup.kind === kind;
+export const isKind = (n: TreeNode, kind: string): boolean => !!n.markup && n.markup.kind === kind;
 const laneOK = (n: TreeNode): boolean => n.children.every((c) => !c.markup);
 
 /** Whether a board's root groups are swimlanes: some root group@1 holds a group@1 (vocabulary 1). */
@@ -696,6 +720,15 @@ function checkCalendar(page: Page): ShapeCode | null {
 function checkDashboard(root: TreeNode): ShapeCode | null {
   const ok = root.children.every((c) => isKind(c, T.group) && holds(c, T.metric, T.chart, T.record, T.entry));
   return ok ? null : "dashboard_shape";
+}
+
+/** Blocks, groups and sections of blocks and forms, and asides that hold either. */
+function checkAgenda(root: TreeNode): ShapeCode | null {
+  const types: readonly string[] = [T.record, T.text, T.rhythm, T.contact, T.entry];
+  const is = (n: TreeNode): boolean => !!n.block && types.includes(n.block.type);
+  const part = (n: TreeNode): boolean => is(n) || ((isKind(n, T.group) || isKind(n, T.section)) && n.children.every((c) => is(c) || isPageForm(c)));
+  const ok = root.children.every((c) => part(c) || (isKind(c, T.aside) && c.children.every(part)));
+  return ok ? null : "agenda_shape";
 }
 
 function checkThread(root: TreeNode): ShapeCode | null {
@@ -817,6 +850,7 @@ function checkShape(page: Page, root: TreeNode): string {
     [T.calendar]: () => checkCalendar(page),
     [T.dashboard]: () => checkDashboard(root),
     [T.thread]: () => checkThread(root),
+    [T.agenda]: () => checkAgenda(root),
   };
   return problems[page.lens ?? ""]?.() ?? CHECK_OK;
 }

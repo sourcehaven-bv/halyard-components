@@ -1,0 +1,36 @@
+╭─ Keel ───────────────────────────╮╭──────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ▎ ★ Today                        ││ One-to-one with Noor                                                      p·c Close the conversation │
+│   ☻ People                       ││ ──────────────────────────────────────────────────────────────────────────────────────────────────── │
+│   ≡ Tasks                      4 ││   Today at 14:00. Three topics to discuss, and you still have one promise open.                      │
+│   ▦ Calendar                     ││                                                                                                      │
+│                                  ││   To discuss                                                                                         │
+│  DIRECT REPORTS                  ││   ▌   Get designs to the engineers a week earlier                                                    │
+│   ☺ Noor Smit                    ││   ▌   State: To discuss                                                                              │
+│   ☺ Daan Visser                  ││       A day a week without meetings                                                                  │
+│   ☺ Yara Haddad                  ││       : From Noor · State: To discuss                                                                │
+│                                  ││       Who joins the booking project                                                                  │
+│  WORK                            ││       : From Noor · State: To discuss                                                                │
+│   ☺ Milan Kovač                  ││       One private topic ›                                                                            │
+│   ☺ Sam Okoro                    ││                                                                                                      │
+│                                  ││     Add a topic                                                                                      │
+│  FAMILY                          ││       * Add a topic                                                                                  │
+│   ☺ Ines Postma                  ││       [ Add ]                                                                                        │
+│   ☺ Joost Postma                 ││                                                                                                      │
+│                                  ││   Open promises                                                                                      │
+│  FRIENDS                         ││       Ask Milan for the booking project ›                                                            │
+│   ☺ Sam Linden                   ││       : You · : Today · Status: To do                                                                │
+│   ☺ Femke Aalders                ││       Send the notes of the research sessions ›                                                      │
+│                                  ││       : Noor · : Today · Status: To do                                                               │
+│  APP                             ││                                                                                                      │
+│   ▢ About Keel                   ││   Agreed                                                                                             │
+│                                  ││                                                                                                      │
+│                                  ││     Add a promise                                                                                    │
+│                                  ││       * Add “Send the plan friday”                                                                   │
+│                                  ││       Whose *: Me                                                                                    │
+│                                  ││       [ Add ]                                                                                        │
+│                                  ││                                                                                                      │
+│                                  ││   Notes                                                                                              │
+│                                  ││                                                                                                      │
+│                                  ││     Notes                                                                                            │
+╰──────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ enter actions · e edit · a actions · p page · : search · esc menu · tab pane · q quit · ? help

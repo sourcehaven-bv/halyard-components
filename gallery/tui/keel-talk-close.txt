@@ -1,0 +1,36 @@
+╭─ Keel ───────────────────────────╮╭──────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ▎ ★ Today                        ││ Close the conversation                                                                               │
+│   ☻ People                       ││ ──────────────────────────────────────────────────────────────────────────────────────────────────── │
+│   ≡ Tasks                      4 ││   Three topics and two promises carry over to the next time.                                         │
+│   ▦ Calendar                     ││ ▌ Next conversation: 2026-12-11                                                                      │
+│                                  ││ ▌   Leave this empty to plan it later.                                                               │
+│  DIRECT REPORTS                  ││   Time: 14:00                                                                                        │
+│   ☺ Noor Smit                    ││   [ Close ]                                                                                          │
+│   ☺ Daan Visser                  ││                                                                                                      │
+│   ☺ Yara Haddad                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│  WORK                            ││                                                                                                      │
+│   ☺ Milan Kovač                  ││                                                                                                      │
+│   ☺ Sam Okoro                    ││                                                                                                      │
+│                                  ││                                                                                                      │
+│  FAMILY                          ││                                                                                                      │
+│   ☺ Ines Postma                  ││                                                                                                      │
+│   ☺ Joost Postma                 ││                                                                                                      │
+│                                  ││                                                                                                      │
+│  FRIENDS                         ││                                                                                                      │
+│   ☺ Sam Linden                   ││                                                                                                      │
+│   ☺ Femke Aalders                ││                                                                                                      │
+│                                  ││                                                                                                      │
+│  APP                             ││                                                                                                      │
+│   ▢ About Keel                   ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+╰──────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ enter edit · : search · esc menu · tab pane · q quit · ? help

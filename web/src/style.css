@@ -66,6 +66,9 @@
 /* ---- Sidebar menu (menu@1) ---- */
 .hy-menu-lens { display: flex; flex-direction: column; padding: 0 var(--hy-theme-space-3) var(--hy-theme-space-3); }
 .hy-menu-head { display: flex; align-items: center; gap: var(--hy-theme-space-2); padding: var(--hy-theme-space-3) 36px var(--hy-theme-space-2) 0; min-height: 52px; }
+/* Without a switcher the "+" menu stands beside the app's name, before the hide button. */
+.hy-sidebar .hyc-menu-plus { position: absolute; z-index: 1; inset-block-start: 6px; inset-inline-end: 44px; min-height: 40px; padding: 0; }
+.hy-sidebar :is(.hy-menu-view, .hy-menu-lens, .hy-region-page):has(.hyc-menu-plus) { position: static; }
 .hy-menu-title { font-weight: var(--hy-theme-font-weight-semibold); padding: 0 var(--hy-theme-space-2); }
 .hy-menu-actions { margin-left: auto; }
 .hy-menu-lead { padding: 0 var(--hy-theme-space-2) var(--hy-theme-space-2); }
@@ -613,6 +616,11 @@ tr.hy-row:focus-visible { outline: 2px solid var(--hy-theme-color-focus); outlin
 .hyc-popover .hyc-date-text[aria-invalid="true"] { border-color: var(--hy-problem-fg); }
 .hy-cell-edit--date hyc-date-field { display: block; flex: 1 1 auto; min-width: 8em; }
 .hy-cell-edit--date .hyc-date-button { width: 28px; }
+/* With a mouse, a table shows the calendar button only in the row in use, so a column of dates stays calm. */
+@media (hover: hover) and (pointer: fine) {
+  .hy-cell-edit--date .hyc-date-button { opacity: 0; transition: opacity 120ms; }
+  :is(tr:hover, tr:focus-within, .hy-cell-edit--date:hover, .hy-cell-edit--date:focus-within) .hyc-date-button { opacity: 1; }
+}
 .hyc-date-button { position: absolute; inset-block: 0; inset-inline-end: 0; width: 36px; display: grid; place-items: center; border: 0; background: none; color: var(--hy-theme-color-text-muted); cursor: pointer; border-radius: var(--hy-theme-radius-md); }
 .hyc-date-button:hover { color: var(--hy-theme-color-text); }
 .hyc-date-button:focus-visible, .hyc-calendar :focus-visible, .hyc-multi-trigger:focus-visible { outline: 2px solid var(--hy-theme-color-focus); outline-offset: -1px; }
@@ -891,6 +899,8 @@ button.hyc-order-item:hover { background: var(--hy-theme-color-bg-hover); }
 
 /* Calendar month: events as small cards, as the SPA. */
 .hy-cal-month .hy-cal-event { flex-direction: column; align-items: stretch; gap: 2px; padding: 4px 8px; }
+.hy-cal-month .hy-cal-event--timed { position: relative; padding-left: 14px; }
+.hy-cal-month .hy-cal-event--timed::before { position: absolute; left: 2px; top: 10px; }
 .hy-cal-event-line { display: flex; gap: 4px; align-items: baseline; min-width: 0; }
 .hy-cal-month .hy-cal-event-label { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .hy-cal-event-tags { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -1033,9 +1043,12 @@ hyc-lane-add[column] { display: block; flex: none; align-self: flex-start; }
 
 /* Inline edits (vocabulary 5.2): a bare input in the cell until hover or focus, as the SPA's grid and rows editor. */
 .hy-cell-edit { display: inline-flex; align-items: center; gap: 4px; width: 100%; }
-.hy-cell-input, .hy-cell-edit--date .hyc-date-text { box-sizing: border-box; flex: 1 1 auto; min-width: 4em; width: 100%; height: var(--hy-theme-control-height-sm, 28px); margin: -4px 0; padding: 0 var(--hy-theme-space-2); border: 1px solid transparent; border-radius: var(--hy-theme-radius-sm); background: transparent; font: inherit; color: inherit; text-align: inherit; }
+.hy-cell-input, .hy-cell-edit--date .hyc-date-text { box-sizing: border-box; flex: 1 1 auto; min-width: 4em; width: 100%; height: var(--hy-theme-control-height-sm, 28px); margin-block: -4px; padding: 0 var(--hy-theme-space-2); border: 1px solid transparent; border-radius: var(--hy-theme-radius-sm); background: transparent; font: inherit; color: inherit; text-align: inherit; }
 .hy-cell-edit--date .hyc-date-text { padding-inline-end: 28px; }
-.hy-cell-edit--boolean .hy-cell-input { flex: 0 0 auto; width: auto; min-width: 0; height: auto; margin: 0; }
+.hy-cell-edit--choice .hy-cell-input, .hy-cell-edit--number .hy-cell-input { field-sizing: content; max-width: 16em; }
+/* The text of an input at rest lines up with its column heading, so its border and padding reach into the cell's own padding. */
+.hy-cell-edit > .hy-cell-input, .hy-cell-edit--date hyc-date-field { margin-inline: calc(-1px - var(--hy-theme-space-2)); }
+.hy-cell-edit--boolean > .hy-cell-input { flex: 0 0 auto; width: auto; min-width: 0; height: auto; margin: 0; }
 .hy-cell-input:hover, .hy-cell-input:focus, .hy-cell-edit--date .hyc-date-text:hover, .hy-cell-edit--date .hyc-date-text:focus { border-color: var(--hy-theme-color-border-strong); background: var(--hy-theme-color-bg); }
 .hy-cell-input:focus-visible, .hy-cell-edit--date .hyc-date-text:focus-visible { outline: 2px solid var(--hy-theme-color-focus); outline-offset: -1px; }
 .hy-cell-input[aria-invalid="true"], .hy-cell-edit--date .hyc-date-text[aria-invalid="true"] { border-color: var(--hy-problem-fg); }
@@ -1459,3 +1472,140 @@ halyard-app .hy-menu-list {
     margin-inline-end: auto;
   }
 }
+
+/* The check box of a record (vocabulary 5.6). */
+.hyc-check { appearance: none; position: relative; box-sizing: border-box; flex: none; width: 18px; height: 18px; margin: 0; border: 1.5px solid var(--hy-theme-color-text-muted); border-radius: 50%; background: transparent; cursor: pointer; vertical-align: -4px; transition: background-color 150ms ease-out, border-color 150ms ease-out; }
+.hyc-check:hover { border-color: var(--hy-accent); }
+.hyc-check:checked { border-color: var(--hy-accent); background: var(--hy-accent); }
+/* The tick is drawn from its short end when the box turns on. */
+.hyc-check::after { content: ""; position: absolute; inset: 1.5px; background: var(--hy-accent-fg, var(--hy-theme-color-bg)); clip-path: polygon(20% 48%, 20% 48%, 20% 48%, 32% 38%, 32% 38%, 32% 38%); }
+.hyc-check:checked::after { clip-path: polygon(14% 52%, 42% 80%, 88% 28%, 78% 18%, 41% 60%, 24% 42%); transition: clip-path 220ms cubic-bezier(.2, .8, .2, 1); }
+@media (forced-colors: active) { .hyc-check { appearance: auto; } .hyc-check::after { display: none; } }
+hyc-check { display: inline-flex; flex: none; margin-inline-end: var(--hy-theme-space-2); }
+th > hyc-check { vertical-align: -2px; }
+.hy-block-head hyc-check { margin-inline-end: 0; }
+@media (pointer: coarse) { .hyc-check { width: 24px; height: 24px; } }
+@media (prefers-reduced-motion: reduce) { .hyc-check, .hyc-check:checked::after { transition: none; } }
+
+/* contact@1 (vocabulary 11.14). */
+/* On a phone the card already names the page; the heading stays for screen readers. */
+.hy-screen:has(.hyc-contact--titled) > .hy-header-narrow .hy-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hyc-contact { display: grid; gap: var(--hy-theme-space-4); min-width: 0; }
+.hyc-contact header { display: flex; align-items: center; gap: var(--hy-theme-space-4); }
+.hyc-contact header .hy-avatar { width: 48px; height: 48px; font-size: 18px; margin: 0; }
+.hyc-contact h2 { margin: 0; font-size: var(--hy-theme-font-size-xl); line-height: var(--hy-theme-line-height-tight); }
+.hyc-contact p { margin: 2px 0 0; color: var(--hy-muted); }
+.hyc-contact dl { margin: 0; display: grid; gap: var(--hy-theme-space-2); }
+.hyc-channel { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: var(--hy-theme-space-2); align-items: center; }
+.hyc-channel dt { display: flex; align-items: center; gap: var(--hy-theme-space-2); color: var(--hy-muted); }
+.hyc-channel dd { margin: 0; display: flex; align-items: center; gap: var(--hy-theme-space-2); overflow-wrap: anywhere; }
+.hyc-channel-text { display: inline-flex; padding: 4px; color: var(--hy-accent); }
+
+/* face@1 (vocabulary 8): a round picture over the initials. */
+.hyc-face { position: relative; overflow: hidden; border: 0; width: 28px; height: 28px; }
+.hyc-face > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hyc-contact header .hyc-face { width: 64px; height: 64px; font-size: 22px; }
+
+/* agenda@1 (vocabulary 11.16): one flowing column, kept apart by space. */
+hyc-agenda { display: block; }
+.hy-lens--agenda { container-type: inline-size; }
+.hy-lens--agenda > .hy-lens-lead, .hyc-agenda-column, .hy-lens--agenda .hyc-forms { max-width: 44rem; }
+.hy-lens--agenda .hy-lens-lead { margin-block: 8px 24px; font-family: ui-serif, "New York", Georgia, serif; font-size: 1.625rem; line-height: 1.35; letter-spacing: -0.01em; text-wrap: pretty; color: var(--hy-theme-color-text); }
+.hy-lens--agenda .hy-lens-lead :is(p, .hy-text) { font: inherit; color: inherit; }
+.hyc-agenda { display: grid; gap: 40px; }
+.hyc-agenda-part + .hyc-agenda-part { margin-top: 36px; }
+.hyc-agenda-part > header { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+.hyc-agenda-part > header h2 { margin: 0; font-size: 1.0625rem; font-weight: var(--hy-theme-font-weight-semibold); text-wrap: balance; }
+.hyc-agenda-part > header p { margin: 0; color: var(--hy-theme-color-text-muted); font-size: 0.875rem; }
+.hyc-agenda-count { color: var(--hy-theme-color-text-muted); font-variant-numeric: tabular-nums; }
+.hyc-agenda-part > header > :last-child:not(h2, p, .hyc-agenda-count) { margin-inline-start: auto; }
+.hyc-agenda-row { position: relative; display: flex; align-items: flex-start; gap: 12px; padding: 10px 8px; margin-inline: -8px; border-radius: 8px; }
+.hyc-agenda-row:hover { background: var(--hy-theme-color-bg-hover); }
+.hyc-agenda-row:focus-visible { outline: 2px solid var(--hy-theme-color-focus, var(--hy-theme-color-accent)); outline-offset: -2px; }
+.hyc-agenda-time { flex: none; width: 4.25rem; color: var(--hy-theme-color-text-muted); font-size: 0.875rem; line-height: 1.5rem; font-variant-numeric: tabular-nums; }
+.hyc-agenda-main { flex: 1; min-width: 0; }
+.hyc-agenda-label { display: flex; align-items: center; gap: 6px; line-height: 1.5rem; }
+.hyc-agenda-label > .hy-title { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--hy-theme-font-weight-medium, 500); text-align: start; text-decoration: none; overflow-wrap: anywhere; }
+/* The whole row opens the page; its other controls lie above. */
+.hyc-agenda-label > :is(a, button)::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.hyc-agenda-lead > hyc-check, .hyc-agenda-row > .hy-menu, .hyc-agenda-fields :is(a, button, input, select) { position: relative; z-index: 1; }
+.hyc-agenda-text { margin: 0; color: var(--hy-theme-color-text-muted); font-size: 0.875rem; }
+.hyc-agenda-fields { display: flex; flex-wrap: wrap; gap: 0 14px; margin: 0; color: var(--hy-theme-color-text-muted); font-size: 0.875rem; }
+.hyc-agenda-fields > div { display: flex; gap: 5px; min-width: 0; }
+.hyc-agenda-fields dt:empty { display: none; }
+.hyc-agenda-fields dd { margin: 0; overflow-wrap: anywhere; }
+.hyc-agenda-row > .hy-menu { opacity: 0; transition: opacity 150ms; }
+.hyc-agenda-row:is(:hover, :focus-within) > .hy-menu, .hyc-agenda-row > .hy-menu[open] { opacity: 1; }
+@media (hover: none) { .hyc-agenda-row > .hy-menu { opacity: 1; } }
+@container (min-width: 900px) {
+  .hyc-agenda[data-aside] { grid-template-columns: minmax(0, 44rem) minmax(240px, 320px); gap: 64px; }
+}
+@container (max-width: 480px) { .hy-lens--agenda .hy-lens-lead { font-size: 1.375rem; } }
+
+/* rhythm@1 (vocabulary 11.15): moments on a line of time. */
+.hyc-rhythm > p { margin: 0 0 10px; }
+.hyc-rhythm-line { position: relative; height: 24px; margin-inline: 8px; }
+.hyc-rhythm-line::before { content: ""; position: absolute; inset: 50% 0 auto; border-top: 1px solid var(--hy-theme-color-border-strong, var(--hy-theme-color-border)); }
+.hyc-rhythm-moment, .hyc-rhythm-next { position: absolute; top: 0; width: 24px; height: 24px; margin-inline-start: -12px; border-radius: 50%; }
+.hyc-rhythm-moment::after, .hyc-rhythm-next::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--hy-theme-color-text-muted); }
+.hyc-rhythm-next::after { inset: 5px; box-sizing: border-box; border: 2px solid var(--hy-theme-color-accent); background: var(--hy-theme-color-bg); transition: background-color 300ms ease-out; }
+.hyc-rhythm-next[data-planned]::after { background: var(--hy-theme-color-accent); }
+a.hyc-rhythm-moment:hover::after { background: var(--hy-theme-color-text); }
+@media (forced-colors: active) { .hyc-rhythm-moment::after { background: CanvasText; } .hyc-rhythm-next[data-planned]::after { background: Highlight; } }
+@media (prefers-reduced-motion: reduce) { .hyc-rhythm-next::after, .hyc-agenda-row > .hy-menu { transition: none; } }
+
+.hyc-agenda-lead { flex: none; display: grid; place-items: center; width: 28px; min-height: 24px; }
+.hyc-agenda-lead > hyc-check { margin: 0; }
+.hyc-agenda-column > * + .hyc-agenda-part, .hyc-page-forms + hyc-agenda { margin-top: 36px; }
+.hyc-agenda-fields dt { flex: none; }
+/* In a line of text a tone is coloured text, not a chip. */
+.hyc-agenda .hyc-agenda-fields .hy-tag { padding: 0; border: 0; background: none; font-weight: inherit; }
+.hyc-agenda .hyc-agenda-fields .hy-tag.hyc-t-danger, .hyc-agenda-fields .hy-tag.hyc-t-danger > .hy-tone-icon { color: var(--hy-theme-color-danger); }
+.hyc-agenda-label .hy-title { background: linear-gradient(currentColor, currentColor) 0 55% / 0 1px no-repeat; transition: background-size 220ms ease-out, color 220ms; }
+.hyc-agenda-row:has(.hyc-check:checked) .hy-title { background-size: 100% 1px; color: var(--hy-theme-color-text-muted); }
+.hyc-agenda-part[data-hy-markup] .hyc-contact { margin-bottom: 8px; }
+.hy-nav-item .hyc-face { width: 20px; height: 20px; margin-inline: -2px; font-size: 8px; }
+
+.hy-quick-add { border-bottom: 1px solid var(--hy-theme-color-border); }
+.hy-quick-add form { margin: 0; }
+.hy-quick-add-button { display: flex; align-items: center; gap: var(--hy-theme-space-2); width: 100%; min-height: 44px; padding: 0 var(--hy-theme-space-4); border: 0; background: none; color: var(--hy-muted); font: inherit; text-align: start; white-space: nowrap; cursor: pointer; }
+.hy-quick-add-button:hover { background: var(--hy-theme-color-bg-hover); color: var(--hy-theme-color-text); }
+.hy-quick-add-button > svg { flex: none; color: var(--hy-accent); }
+.hy-quick-add input { box-sizing: border-box; width: 100%; height: 44px; padding: 0 var(--hy-theme-space-4); border: 0; background: none; color: inherit; font: inherit; }
+.hy-quick-add input:focus { outline: 2px solid var(--hy-theme-color-focus); outline-offset: -2px; }
+
+/* A form on one line (vocabulary 11.16): a plus that sends, then the text. */
+.hyc-line-form { max-width: 44rem; }
+.hyc-line-form .hy-markup { margin: 0; padding: 0; border: 0; background: none; }
+.hyc-line-form .hy-form { display: flex; flex-direction: row; align-items: center; gap: 12px; min-height: 44px; }
+.hyc-line-form .hy-markup-header, .hyc-line-form label, .hyc-named .hy-markup-header { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hyc-line-form .hy-blocks { flex: 1; flex-direction: row; list-style: none; display: flex; align-items: center; gap: 8px; min-width: 0; margin: 0; padding: 0; }
+.hyc-line-form .hy-row { flex: none; margin: 0; padding: 0; border: 0; background: none; }
+.hyc-line-form .hy-row:has(input) { flex: 1; min-width: 0; }
+.hyc-line-form .hy-input { margin: 0; }
+.hyc-line-form .hy-input.hy-input :is(input, select):not([type="checkbox"]):not([type="file"]) { width: 100%; padding: 6px 0; border: 0; border-bottom: 1px solid transparent; border-radius: 0; background-color: transparent; box-shadow: none; font: inherit; }
+.hyc-line-form .hy-input.hy-input input:not([type="checkbox"]):not([type="file"]) { outline: none; transition: border-color 150ms; }
+.hyc-line-form .hy-input.hy-input input:not([type="checkbox"]):not([type="file"])::placeholder { color: var(--hy-theme-color-text-muted); opacity: 1; }
+.hyc-line-form .hy-input.hy-input input:not([type="checkbox"]):not([type="file"]):hover { border-color: var(--hy-theme-color-border); }
+.hyc-line-form .hy-input.hy-input input:not([type="checkbox"]):not([type="file"]):focus { border-color: var(--hy-accent); }
+/* The choices of a line show once there is a text to choose for. */
+.hyc-line-form .hy-row:has(select) { transition: opacity 150ms; }
+.hyc-line-form:not(:focus-within):has(input:placeholder-shown) .hy-row:has(select) { opacity: 0; }
+.hyc-line-form .hy-form > .hy-buttons { order: -1; margin: 0; }
+.hyc-line-form .hy-form > .hy-buttons button.hy-main { position: relative; width: 28px; height: 28px; min-height: 0; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--hy-accent); }
+.hyc-line-form .hy-form > .hy-buttons button.hy-main:hover { background: var(--hy-theme-color-bg-hover); }
+.hyc-line-form .hy-form > .hy-buttons button.hy-main::before { content: ""; position: absolute; inset: 7px; background: linear-gradient(currentColor, currentColor) center / 100% 1.75px no-repeat, linear-gradient(currentColor, currentColor) center / 1.75px 100% no-repeat; }
+.hyc-line-form .hy-form > .hy-buttons bdi { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (pointer: coarse) { .hyc-line-form .hy-form > .hy-buttons button.hy-main::after { content: ""; position: absolute; inset: -8px; } }
+@media (forced-colors: active) { .hyc-line-form .hy-form > .hy-buttons button.hy-main::before { background: ButtonText; clip-path: polygon(44% 0, 56% 0, 56% 44%, 100% 44%, 100% 56%, 56% 56%, 56% 100%, 44% 100%, 44% 56%, 0 56%, 0 44%, 44% 44%); } }
+@media (prefers-reduced-motion: reduce) { .hyc-agenda-label .hy-title, .hyc-line-form * { transition: none; } }
+
+/* A long text in an agenda is a page to write on. */
+.hyc-agenda-form .hy-input.hy-input:not(.hy-x) textarea { width: 100%; min-height: 7rem; padding: 4px 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; field-sizing: content; resize: none; outline: none; font-family: ui-serif, "New York", Georgia, serif; font-size: 1.0625rem; line-height: 1.6; }
+.hyc-agenda-form:has(textarea) { border-inline-start: 2px solid var(--hy-theme-color-border); padding-inline-start: 16px; transition: border-color 150ms; }
+.hyc-agenda-form:has(textarea:focus) { border-color: var(--hy-accent); }
+.hyc-agenda-form .hy-markup { margin: 0; padding: 0; border: 0; background: none; }
+
+/* The change from one page to another: the document fades, and an item both pages show moves. */
+.hy-turning::view-transition-old(root), .hy-turning::view-transition-new(root) { animation-duration: var(--hy-turn, 200ms); }
+.hy-turning::view-transition-group(*) { animation-duration: var(--hy-turn-move, 300ms); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }

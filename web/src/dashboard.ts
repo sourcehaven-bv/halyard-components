@@ -4,6 +4,7 @@ import { itemName, labelOf } from "./names";
 import { plainClick, type Host, type Renderers } from "@sourcehaven/halyard/lit";
 import { html, nothing, type TemplateResult } from "lit";
 import { styleMap } from "lit/directives/style-map.js";
+import { checkBox, checkOf } from "./check";
 import { claimedActions } from "./claims";
 import { splitForms } from "./forms";
 import { decorations } from "./decor";
@@ -118,7 +119,7 @@ function tileBody(view: ViewContext, blocks: Block[]): TemplateResult {
           view.run(action, { subject: b.id });
         };
         return html`<tr data-hy-block=${b.id} tabindex="0" @focus=${() => view.select(b.id)}>
-          <th scope="row">${url
+          <th scope="row">${checkBox(view, b, checkOf(b, view.resolver.blockActions(b.id)))}${url
             ? html`<a class="hy-tile-link" href=${url} @click=${follow}>${itemName(b)}</a>`
             : action
               ? html`<button type="button" class="hy-tile-link" @click=${follow}>${itemName(b)}</button>`

@@ -1,0 +1,14 @@
+{
+  "doc": "A page that reads as a day, in page order: the lead as its opening, then groups of records in one flowing column. A record with a span shows its start time, one with a check its box. A form in a group is drawn in its place.",
+  "blocks": [
+    "halyard-components.record@1",
+    "halyard-components.text@1",
+    "halyard-components.rhythm@1",
+    "halyard-components.contact@1"
+  ],
+  "markup": [
+    "halyard-components.group@1",
+    "halyard-components.aside@1"
+  ],
+  "props": {}
+}

@@ -128,6 +128,48 @@ export const manifest: Manifest = {
         }
       }
     },
+    "channel": {
+      "doc": "One way to reach a person or company (vocabulary 11.14).",
+      "members": {
+        "kind": {
+          "type": "enum",
+          "default": "address",
+          "values": [
+            "phone",
+            "mobile",
+            "email",
+            "web",
+            "address"
+          ],
+          "doc": "What the value is. It sets the icon and what the client can open. An unknown kind reads as address."
+        },
+        "label": {
+          "type": "string",
+          "default": "",
+          "doc": "What to call it, such as Work."
+        },
+        "value": {
+          "type": "string",
+          "default": "",
+          "doc": "The number, address or URL as people write it. The client builds the link; the server sends no URL of its own."
+        }
+      }
+    },
+    "check": {
+      "doc": "Action props key check: the check box of a record (vocabulary 5.6). A click sends the action with values.done, the wanted state. Actions are not negotiated, so no type uses this struct; clients decode it from Action.props.check.",
+      "members": {
+        "field": {
+          "type": "string",
+          "default": "",
+          "doc": "The key of the record field that holds the state. Without it the client draws the plain action."
+        },
+        "on": {
+          "type": "string",
+          "default": "",
+          "doc": "The display value of that field when the box is on. Without it the client draws the plain action."
+        }
+      }
+    },
     "cols": {
       "doc": "A column count per size class (vocabulary 16). A class that is not sent takes the value of the largest class sent below it, else the smallest sent. Clients resolve it from the raw props, which may also be a plain integer for every class.",
       "members": {
@@ -436,6 +478,26 @@ export const manifest: Manifest = {
             "danger"
           ],
           "doc": "A colour or symbol hint."
+        }
+      }
+    },
+    "moment": {
+      "doc": "A moment something happened (rhythm@1).",
+      "members": {
+        "at": {
+          "type": "string",
+          "role": "core",
+          "doc": "When: a day (YYYY-MM-DD) or an instant (RFC 3339)."
+        },
+        "label": {
+          "type": "string",
+          "default": "",
+          "doc": "What happened, in a few words."
+        },
+        "path": {
+          "type": "string",
+          "default": "",
+          "doc": "A page about it, under the path rules of core 10.1. Empty: none."
         }
       }
     },
@@ -862,6 +924,45 @@ export const manifest: Manifest = {
             }
           },
           "doc": "One field per item."
+        }
+      ]
+    },
+    "contact@1": {
+      "doc": "How to reach a person or company: the name is the block's label. The client offers to call, write or find them with the apps of its platform.",
+      "props": {
+        "channels": {
+          "type": "list<channel>",
+          "default": [],
+          "doc": "The ways to reach them, in order. At most 20."
+        },
+        "detail": {
+          "type": "string",
+          "default": "",
+          "doc": "A second line, such as a role and a company."
+        }
+      },
+      "fallback": [
+        {
+          "to": "halyard.entry@1",
+          "props": {
+            "fields": {
+              "each": "/props/channels",
+              "to": {
+                "object": {
+                  "label": {
+                    "from": "/label"
+                  },
+                  "value": {
+                    "from": "/value"
+                  }
+                }
+              }
+            },
+            "text": {
+              "from": "/props/detail"
+            }
+          },
+          "doc": "The detail as text, and one field per channel."
         }
       ]
     },
@@ -1372,6 +1473,52 @@ export const manifest: Manifest = {
         }
       ]
     },
+    "rhythm@1": {
+      "doc": "A line of time with the moments something happened and the next one. It has no tone and no count.",
+      "props": {
+        "from": {
+          "type": "string",
+          "role": "core",
+          "doc": "The first day of the line (YYYY-MM-DD)."
+        },
+        "moments": {
+          "type": "list<moment>",
+          "default": [],
+          "doc": "The past moments. At most 60. A client leaves out a moment outside from and to."
+        },
+        "next": {
+          "type": "string",
+          "default": "",
+          "doc": "The next day (YYYY-MM-DD). Empty: none."
+        },
+        "planned": {
+          "type": "boolean",
+          "default": false,
+          "doc": "True: the next day is agreed, drawn filled. False: it is expected, drawn open."
+        },
+        "summary": {
+          "type": "string",
+          "role": "core",
+          "doc": "The same in words, such as: About every week. Last spoke on Tuesday. It is the accessible text."
+        },
+        "to": {
+          "type": "string",
+          "role": "core",
+          "doc": "The last day of the line (YYYY-MM-DD)."
+        }
+      },
+      "fallback": [
+        {
+          "to": "halyard.entry@1",
+          "props": {
+            "text": {
+              "from": "/props/summary"
+            }
+          },
+          "doc": "The summary as text."
+        }
+      ]
+    },
     "steps@1": {
       "doc": "Steps in order, such as the states of a session or the pages of a wizard, the current one marked. Fallback: entry@1 with a field per step.",
       "props": {
@@ -1567,6 +1714,19 @@ export const manifest: Manifest = {
     }
   },
   "lenses": {
+    "agenda@1": {
+      "doc": "A page that reads as a day, in page order: the lead as its opening, then groups of records in one flowing column. A record with a span shows its start time, one with a check its box. A form in a group is drawn in its place.",
+      "blocks": [
+        "halyard-components.record@1",
+        "halyard-components.text@1",
+        "halyard-components.rhythm@1",
+        "halyard-components.contact@1"
+      ],
+      "markup": [
+        "halyard-components.group@1",
+        "halyard-components.aside@1"
+      ]
+    },
     "board@1": {
       "doc": "Columns of cards. Root children are group@1 markup. Either every root group holds blocks only (each is a lane), or every root group holds group@1 markup only (each is a swimlane) whose groups hold blocks only (lanes). A mix fails board_shape.",
       "props": {
@@ -1754,6 +1914,25 @@ export const manifest: Manifest = {
           "doc": "Columns per size class, 1 to 12, at most the grid's columns. Absent: one column."
         }
       }
+    },
+    "face@1": {
+      "doc": "A round picture or initials before the label: whose face, or which thing, it is. The colour of the initials follows from the name and carries no meaning.",
+      "props": {
+        "name": {
+          "type": "string",
+          "default": "",
+          "doc": "The name the initials come from. Empty: the block's label."
+        },
+        "path": {
+          "type": "string",
+          "default": "",
+          "doc": "A server path to a picture. A client ignores any other value (vocabulary 8). Empty: initials."
+        }
+      },
+      "appliesTo": [
+        "halyard-components.record@1",
+        "halyard-components.contact@1"
+      ]
     },
     "grow@1": {
       "doc": "The share of the main axis a child of a stack@1 takes, relative to its siblings. Applies only to a direct child of stack@1 layout markup; elsewhere a client drops it.",
@@ -1980,10 +2159,10 @@ export const manifest: Manifest = {
 };
 
 /** Every type name of vocabulary halyard-components, for caps. */
-export const names = ["halyard-components.changes@1", "halyard-components.chart@1", "halyard-components.clusters@1", "halyard-components.diagram@1", "halyard-components.diff@1", "halyard-components.flashcard@1", "halyard-components.flow@1", "halyard-components.log@1", "halyard-components.matrix@1", "halyard-components.message@1", "halyard-components.metric@1", "halyard-components.places@1", "halyard-components.presence@1", "halyard-components.qr@1", "halyard-components.record@1", "halyard-components.steps@1", "halyard-components.text@1", "halyard-components.aside@1", "halyard-components.grid@1", "halyard-components.group@1", "halyard-components.stack@1", "halyard-components.tab@1", "halyard-components.depends@1", "halyard-components.board@1", "halyard-components.calendar@1", "halyard-components.dashboard@1", "halyard-components.item@1", "halyard-components.nav@1", "halyard-components.table@1", "halyard-components.thread@1", "halyard-components.timeline@1", "halyard-components.color@1", "halyard-components.colspan@1", "halyard-components.grow@1", "halyard-components.icon@1", "halyard-components.implied@1", "halyard-components.looks@1", "halyard-components.shade@1", "halyard-components.surface@1", "halyard-components.thumb@1", "halyard-components.tone@1", "halyard-components.verdict@1", "halyard-components.copy@1", "halyard-components.download@1", "halyard-components.area@1", "halyard-components.flyout@1", "halyard-components.inspector@1"] as const;
+export const names = ["halyard-components.changes@1", "halyard-components.chart@1", "halyard-components.clusters@1", "halyard-components.contact@1", "halyard-components.diagram@1", "halyard-components.diff@1", "halyard-components.flashcard@1", "halyard-components.flow@1", "halyard-components.log@1", "halyard-components.matrix@1", "halyard-components.message@1", "halyard-components.metric@1", "halyard-components.places@1", "halyard-components.presence@1", "halyard-components.qr@1", "halyard-components.record@1", "halyard-components.rhythm@1", "halyard-components.steps@1", "halyard-components.text@1", "halyard-components.aside@1", "halyard-components.grid@1", "halyard-components.group@1", "halyard-components.stack@1", "halyard-components.tab@1", "halyard-components.depends@1", "halyard-components.agenda@1", "halyard-components.board@1", "halyard-components.calendar@1", "halyard-components.dashboard@1", "halyard-components.item@1", "halyard-components.nav@1", "halyard-components.table@1", "halyard-components.thread@1", "halyard-components.timeline@1", "halyard-components.color@1", "halyard-components.colspan@1", "halyard-components.face@1", "halyard-components.grow@1", "halyard-components.icon@1", "halyard-components.implied@1", "halyard-components.looks@1", "halyard-components.shade@1", "halyard-components.surface@1", "halyard-components.thumb@1", "halyard-components.tone@1", "halyard-components.verdict@1", "halyard-components.copy@1", "halyard-components.download@1", "halyard-components.area@1", "halyard-components.flyout@1", "halyard-components.inspector@1"] as const;
 
 /** The decoration names of vocabulary halyard-components. A client may always ignore a decoration. */
-export const decorations = ["halyard-components.color@1", "halyard-components.colspan@1", "halyard-components.grow@1", "halyard-components.icon@1", "halyard-components.implied@1", "halyard-components.looks@1", "halyard-components.shade@1", "halyard-components.surface@1", "halyard-components.thumb@1", "halyard-components.tone@1", "halyard-components.verdict@1"] as const;
+export const decorations = ["halyard-components.color@1", "halyard-components.colspan@1", "halyard-components.face@1", "halyard-components.grow@1", "halyard-components.icon@1", "halyard-components.implied@1", "halyard-components.looks@1", "halyard-components.shade@1", "halyard-components.surface@1", "halyard-components.thumb@1", "halyard-components.tone@1", "halyard-components.verdict@1"] as const;
 
 /** Struct axes. A direction per size class (vocabulary 16). Resolved like cols; the raw props may also be a plain string for every class. */
 export interface Axes {
@@ -2027,6 +2206,24 @@ export interface Change {
   label: string;
   /** The value it would get, plain text, at most 2000 characters. Empty: the field would have no value. */
   to: string;
+}
+
+/** Struct channel. One way to reach a person or company (vocabulary 11.14). */
+export interface Channel {
+  /** What the value is. It sets the icon and what the client can open. An unknown kind reads as address. */
+  kind: "phone" | "mobile" | "email" | "web" | "address";
+  /** What to call it, such as Work. */
+  label: string;
+  /** The number, address or URL as people write it. The client builds the link; the server sends no URL of its own. */
+  value: string;
+}
+
+/** Struct check. Action props key check: the check box of a record (vocabulary 5.6). A click sends the action with values.done, the wanted state. Actions are not negotiated, so no type uses this struct; clients decode it from Action.props.check. */
+export interface Check {
+  /** The key of the record field that holds the state. Without it the client draws the plain action. */
+  field: string;
+  /** The display value of that field when the box is on. Without it the client draws the plain action. */
+  on: string;
 }
 
 /** Struct cols. A column count per size class (vocabulary 16). A class that is not sent takes the value of the largest class sent below it, else the smallest sent. Clients resolve it from the raw props, which may also be a plain integer for every class. */
@@ -2161,6 +2358,16 @@ export interface Marker {
   label: string;
   /** A colour or symbol hint. */
   tone: "neutral" | "info" | "active" | "waiting" | "success" | "warning" | "danger";
+}
+
+/** Struct moment. A moment something happened (rhythm@1). */
+export interface Moment {
+  /** When: a day (YYYY-MM-DD) or an instant (RFC 3339). */
+  at: string;
+  /** What happened, in a few words. */
+  label: string;
+  /** A page about it, under the path rules of core 10.1. Empty: none. */
+  path: string;
 }
 
 /** Struct node. A node of a flow@1. Colour it with looks@1 on the flow, keyed by the node id. */
@@ -2343,6 +2550,24 @@ export function decodeClustersV1(props: unknown): DecodeResult<ClustersV1> {
 /** Returns the props of v, writing every member. */
 export function encodeClustersV1(v: ClustersV1): Record<string, unknown> {
   return encodeProps(manifest, "block", "clusters@1", v);
+}
+
+/** The props of block contact@1. How to reach a person or company: the name is the block's label. The client offers to call, write or find them with the apps of its platform. */
+export interface ContactV1 {
+  /** The ways to reach them, in order. At most 20. */
+  channels: Channel[];
+  /** A second line, such as a role and a company. */
+  detail: string;
+}
+
+/** Decodes the props of block contact@1. */
+export function decodeContactV1(props: unknown): DecodeResult<ContactV1> {
+  return decodeProps<ContactV1>(manifest, "block", "contact@1", props)!;
+}
+
+/** Returns the props of v, writing every member. */
+export function encodeContactV1(v: ContactV1): Record<string, unknown> {
+  return encodeProps(manifest, "block", "contact@1", v);
 }
 
 /** The props of block diagram@1. Directed diagram with labelled arrows and region boundaries. */
@@ -2609,6 +2834,32 @@ export function encodeRecordV1(v: RecordV1): Record<string, unknown> {
   return encodeProps(manifest, "block", "record@1", v);
 }
 
+/** The props of block rhythm@1. A line of time with the moments something happened and the next one. It has no tone and no count. */
+export interface RhythmV1 {
+  /** The first day of the line (YYYY-MM-DD). */
+  from: string;
+  /** The past moments. At most 60. A client leaves out a moment outside from and to. */
+  moments: Moment[];
+  /** The next day (YYYY-MM-DD). Empty: none. */
+  next: string;
+  /** True: the next day is agreed, drawn filled. False: it is expected, drawn open. */
+  planned: boolean;
+  /** The same in words, such as: About every week. Last spoke on Tuesday. It is the accessible text. */
+  summary: string;
+  /** The last day of the line (YYYY-MM-DD). */
+  to: string;
+}
+
+/** Decodes the props of block rhythm@1. */
+export function decodeRhythmV1(props: unknown): DecodeResult<RhythmV1> {
+  return decodeProps<RhythmV1>(manifest, "block", "rhythm@1", props)!;
+}
+
+/** Returns the props of v, writing every member. */
+export function encodeRhythmV1(v: RhythmV1): Record<string, unknown> {
+  return encodeProps(manifest, "block", "rhythm@1", v);
+}
+
 /** The props of block steps@1. Steps in order, such as the states of a session or the pages of a wizard, the current one marked. Fallback: entry@1 with a field per step. */
 export interface StepsV1 {
   /** Draw each step's number in its marker, as a wizard does. Presentation only. */
@@ -2753,6 +3004,20 @@ export function decodeDependsV1(props: unknown): DecodeResult<DependsV1> {
 /** Returns the props of v, writing every member. */
 export function encodeDependsV1(v: DependsV1): Record<string, unknown> {
   return encodeProps(manifest, "link", "depends@1", v);
+}
+
+/** The props of lens agenda@1. A page that reads as a day, in page order: the lead as its opening, then groups of records in one flowing column. A record with a span shows its start time, one with a check its box. A form in a group is drawn in its place. */
+export interface AgendaV1 {
+}
+
+/** Decodes the props of lens agenda@1. */
+export function decodeAgendaV1(props: unknown): DecodeResult<AgendaV1> {
+  return decodeProps<AgendaV1>(manifest, "lens", "agenda@1", props)!;
+}
+
+/** Returns the props of v, writing every member. */
+export function encodeAgendaV1(v: AgendaV1): Record<string, unknown> {
+  return encodeProps(manifest, "lens", "agenda@1", v);
 }
 
 /** The props of lens board@1. Columns of cards. Root children are group@1 markup. Either every root group holds blocks only (each is a lane), or every root group holds group@1 markup only (each is a swimlane) whose groups hold blocks only (lanes). A mix fails board_shape. */
@@ -2921,6 +3186,24 @@ export function decodeColspanV1(props: unknown): DecodeResult<ColspanV1> {
 /** Returns the props of v, writing every member. */
 export function encodeColspanV1(v: ColspanV1): Record<string, unknown> {
   return encodeProps(manifest, "decoration", "colspan@1", v);
+}
+
+/** The props of decoration face@1. A round picture or initials before the label: whose face, or which thing, it is. The colour of the initials follows from the name and carries no meaning. */
+export interface FaceV1 {
+  /** The name the initials come from. Empty: the block's label. */
+  name: string;
+  /** A server path to a picture. A client ignores any other value (vocabulary 8). Empty: initials. */
+  path: string;
+}
+
+/** Decodes the props of decoration face@1. */
+export function decodeFaceV1(props: unknown): DecodeResult<FaceV1> {
+  return decodeProps<FaceV1>(manifest, "decoration", "face@1", props)!;
+}
+
+/** Returns the props of v, writing every member. */
+export function encodeFaceV1(v: FaceV1): Record<string, unknown> {
+  return encodeProps(manifest, "decoration", "face@1", v);
 }
 
 /** The props of decoration grow@1. The share of the main axis a child of a stack@1 takes, relative to its siblings. Applies only to a direct child of stack@1 layout markup; elsewhere a client drops it. */

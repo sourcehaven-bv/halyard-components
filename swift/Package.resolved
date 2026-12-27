@@ -14,7 +14,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/sourcehaven-bv/halyard",
       "state" : {
-        "revision" : "651dc23eebbee21c93952e9694a62733495ec4e6"
+        "revision" : "399538dbe71d4a4a1c5508dedc7c1079a608c190"
       }
     },
     {

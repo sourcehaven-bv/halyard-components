@@ -1,0 +1,36 @@
+╭─ Keel ───────────────────────────╮╭──────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ▎ ★ Today                        ││ Search                                                                                               │
+│   ☻ People                       ││ / Show  q:noor                                                                                       │
+│   ≡ Tasks                      4 ││ ──────────────────────────────────────────────────────────────────────────────────────────────────── │
+│   ▦ Calendar                     ││   Find                                                                                               │
+│                                  ││     Search people, promises and conversations: noor                                                  │
+│  DIRECT REPORTS                  ││     [ Show ]                                                                                         │
+│   ☺ Noor Smit                    ││                                                                                                      │
+│   ☺ Daan Visser                  ││   People (1)                                                                                         │
+│   ☺ Yara Haddad                  ││   ▌   Noor Smit ›                                                                                    │
+│                                  ││   ▌   Details: Product designer                                                                      │
+│  WORK                            ││                                                                                                      │
+│   ☺ Milan Kovač                  ││   Promises and tasks (2)                                                                             │
+│   ☺ Sam Okoro                    ││       Ask Milan for the booking project ›                                                            │
+│                                  ││       Details: Noor Smit and Today                                                                   │
+│  FAMILY                          ││       Send the notes of the research sessions ›                                                      │
+│   ☺ Ines Postma                  ││       Details: Noor Smit and Today                                                                   │
+│   ☺ Joost Postma                 ││                                                                                                      │
+│                                  ││   Conversations (5)                                                                                  │
+│  FRIENDS                         ││       One-to-one with Noor ›                                                                         │
+│   ☺ Sam Linden                   ││       Details: Today                                                                                 │
+│   ☺ Femke Aalders                ││       One-to-one with Noor ›                                                                         │
+│                                  ││       Details: Fri 27 Nov                                                                            │
+│  APP                             ││       One-to-one with Noor ›                                                                         │
+│   ▢ About Keel                   ││       Details: Fri 20 Nov                                                                            │
+│                                  ││       One-to-one with Noor ›                                                                         │
+│                                  ││       Details: Sat 14 Nov                                                                            │
+│                                  ││       Review with Noor ›                                                                             │
+│                                  ││       Details: Sat 31 Oct                                                                            │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+╰──────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ enter open · a actions · / filter · : search · esc menu · tab pane · q quit · ? help

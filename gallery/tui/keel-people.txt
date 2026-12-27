@@ -1,0 +1,36 @@
+╭─ Keel ───────────────────────────╮╭──────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│   ★ Today                        ││ People                                                                                               │
+│ ▎ ☻ People                       ││ ──────────────────────────────────────────────────────────────────────────────────────────────────── │
+│   ≡ Tasks                      4 ││   Direct reports                                                                                     │
+│   ▦ Calendar                     ││   ▌   Noor Smit ›                                                                                    │
+│                                  ││   ▌   : Product designer · : You speak today at 14:00                                                │
+│  DIRECT REPORTS                  ││       Daan Visser ›                                                                                  │
+│   ☺ Noor Smit                    ││       : Engineer · : You speak on Monday at 10:00                                                    │
+│   ☺ Daan Visser                  ││       Yara Haddad ›                                                                                  │
+│   ☺ Yara Haddad                  ││       : Engineer · : Last spoke on Saturday 21 November                                              │
+│                                  ││                                                                                                      │
+│  WORK                            ││   Work                                                                                               │
+│   ☺ Milan Kovač                  ││       Milan Kovač ›                                                                                  │
+│   ☺ Sam Okoro                    ││       : My manager · : You speak today at 16:00                                                      │
+│                                  ││       Sam Okoro ›                                                                                    │
+│  FAMILY                          ││       : Finance · : Last spoke on Friday 13 November                                                 │
+│   ☺ Ines Postma                  ││                                                                                                      │
+│   ☺ Joost Postma                 ││   Family                                                                                             │
+│                                  ││       Ines Postma ›                                                                                  │
+│  FRIENDS                         ││       : Sister · : You speak tomorrow at 18:30                                                       │
+│   ☺ Sam Linden                   ││       Joost Postma ›                                                                                 │
+│   ☺ Femke Aalders                ││       : Father · : Last spoke on Wednesday 25 November                                               │
+│                                  ││                                                                                                      │
+│  APP                             ││   Friends                                                                                            │
+│   ▢ About Keel                   ││       Sam Linden ›                                                                                   │
+│                                  ││       : Friend from university · : Last spoke on Sunday 1 November                                   │
+│                                  ││       Femke Aalders ›                                                                                │
+│                                  ││       : Running partner · : You speak on Wednesday at 09:00                                          │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+╰──────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ enter open · n Add a person · a actions · : search · esc menu · tab pane · q quit · ? help

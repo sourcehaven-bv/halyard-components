@@ -51,7 +51,10 @@ struct PageForms<P>: View {
         if !forms.isEmpty {
             VStack(alignment: .leading, spacing: 12) {
                 ForEach(Array(forms.enumerated()), id: \.offset) { _, n in
-                    if let m = n.markup {
+                    if let m = n.markup, item.page.lens == Components.TableV1.typeName, lineAction(item, n) != nil {
+                        // The quick add of a table is one line on a phone.
+                        AgendaForm(item: item, markup: m, node: n, above: "")
+                    } else if let m = n.markup {
                         VStack(alignment: .leading, spacing: 8) {
                             if item.page.lens == Components.ItemV1.typeName, impliedForm(n) {
                                 ImpliedLabel(label: m.name ?? "").noRoom(spacing: 8)

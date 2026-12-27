@@ -1,0 +1,221 @@
+{
+  "name": "Agenda",
+  "group": "agenda",
+  "status": "built",
+  "covers": "Lens: agenda@1 with a lead, times, check boxes, faces, a one-line form, rhythm@1 and an aside (vocabulary 11.16).",
+  "check": "ok",
+  "outline": "- ! halyard-components.text@1: lead\n# ! halyard-components.group@1: Thursday 24 December\n  - ! halyard-components.record@1: Finish the team plan\n  - ! halyard-components.record@1: Noor Smit\n  - ! halyard-components.record@1: Read the draft\n  # Add a topic\n    - Topic\n# ! halyard-components.group@1: Conversations\n  - ! halyard-components.rhythm@1: Conversations\n# ! halyard-components.aside@1: People\n  # ! halyard-components.group@1: Good to speak soon\n    - ! halyard-components.record@1: Yara Haddad\n",
+  "page": {
+    "halyard": "2.1",
+    "path": "/w/agenda-day",
+    "title": "Today",
+    "position": "p1",
+    "lens": "halyard-components.agenda@1",
+    "blocks": [
+      {
+        "id": "lead",
+        "type": "halyard-components.text@1",
+        "props": {
+          "text": "You speak Noor at 14:00, and have two promises to keep."
+        },
+        "class": "plain"
+      },
+      {
+        "id": "t1",
+        "type": "halyard-components.record@1",
+        "label": "Finish the team plan",
+        "class": "task",
+        "props": {
+          "fields": [
+            {
+              "label": "",
+              "value": "Milan Kovač"
+            },
+            {
+              "field": "status",
+              "label": "Status",
+              "value": "todo"
+            }
+          ],
+          "span": {
+            "start": "2026-12-24T11:00:00+01:00",
+            "end": "2026-12-24T12:00:00+01:00"
+          }
+        }
+      },
+      {
+        "id": "k1",
+        "type": "halyard-components.record@1",
+        "label": "Noor Smit",
+        "props": {
+          "fields": [
+            {
+              "label": "",
+              "value": "One-to-one"
+            }
+          ],
+          "span": {
+            "start": "2026-12-24T14:00:00+01:00",
+            "end": "2026-12-24T15:00:00+01:00"
+          }
+        },
+        "decor": [
+          {
+            "props": {
+              "name": "Noor Smit"
+            },
+            "name": "halyard-components.face@1"
+          }
+        ],
+        "class": "plain"
+      },
+      {
+        "id": "t2",
+        "type": "halyard-components.record@1",
+        "label": "Read the draft",
+        "class": "task",
+        "props": {
+          "fields": [
+            {
+              "field": "status",
+              "label": "Status",
+              "value": "done"
+            }
+          ]
+        }
+      },
+      {
+        "id": "text",
+        "type": "halyard.input@1",
+        "label": "Topic",
+        "props": {
+          "name": "text",
+          "input": "text",
+          "required": true,
+          "placeholder": "Add a topic"
+        },
+        "class": "plain"
+      },
+      {
+        "id": "rhythm",
+        "type": "halyard-components.rhythm@1",
+        "label": "Conversations",
+        "props": {
+          "summary": "About every week. You last spoke on Thursday 17 December.",
+          "from": "2026-11-20",
+          "to": "2027-01-05",
+          "moments": [
+            {
+              "at": "2026-12-10",
+              "label": "One-to-one"
+            },
+            {
+              "at": "2026-12-17",
+              "label": "One-to-one"
+            }
+          ],
+          "next": "2026-12-24",
+          "planned": true
+        },
+        "class": "plain"
+      },
+      {
+        "id": "p1",
+        "type": "halyard-components.record@1",
+        "label": "Yara Haddad",
+        "props": {
+          "fields": [
+            {
+              "label": "",
+              "value": "Last spoke on Friday 11 December"
+            }
+          ]
+        },
+        "decor": [
+          {
+            "props": {
+              "name": "Yara Haddad"
+            },
+            "name": "halyard-components.face@1"
+          }
+        ],
+        "class": "plain"
+      }
+    ],
+    "markup": [
+      {
+        "id": "g:day",
+        "kind": "halyard-components.group@1",
+        "label": "Thursday 24 December",
+        "start": "t1",
+        "end": "text"
+      },
+      {
+        "id": "form:topic",
+        "kind": "halyard.form@1",
+        "label": "Add a topic",
+        "start": "text",
+        "end": "text",
+        "parent": "g:day"
+      },
+      {
+        "id": "g:rhythm",
+        "kind": "halyard-components.group@1",
+        "label": "Conversations",
+        "start": "rhythm",
+        "end": "rhythm"
+      },
+      {
+        "id": "aside",
+        "kind": "halyard-components.aside@1",
+        "label": "People",
+        "start": "p1",
+        "end": "p1"
+      },
+      {
+        "id": "g:soon",
+        "kind": "halyard-components.group@1",
+        "label": "Good to speak soon",
+        "start": "p1",
+        "end": "p1",
+        "parent": "aside"
+      }
+    ],
+    "actions": [
+      {
+        "id": "tick",
+        "kind": "submit",
+        "label": "Mark as done",
+        "scope": {
+          "level": "block"
+        },
+        "props": {
+          "check": {
+            "field": "status",
+            "on": "done"
+          }
+        }
+      },
+      {
+        "id": "add",
+        "kind": "submit",
+        "label": "Add",
+        "scope": {
+          "level": "markup",
+          "target": "form:topic"
+        },
+        "form": "form:topic"
+      }
+    ],
+    "classes": {
+      "task": {
+        "actions": [
+          "tick"
+        ]
+      },
+      "plain": {
+        "actions": []
+      }
+    }
+  }
+}

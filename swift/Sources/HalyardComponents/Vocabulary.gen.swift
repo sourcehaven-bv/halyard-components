@@ -130,6 +130,48 @@ public enum Components: Vocabulary {
                 }
               }
             },
+            "channel": {
+              "doc": "One way to reach a person or company (vocabulary 11.14).",
+              "members": {
+                "kind": {
+                  "type": "enum",
+                  "default": "address",
+                  "values": [
+                    "phone",
+                    "mobile",
+                    "email",
+                    "web",
+                    "address"
+                  ],
+                  "doc": "What the value is. It sets the icon and what the client can open. An unknown kind reads as address."
+                },
+                "label": {
+                  "type": "string",
+                  "default": "",
+                  "doc": "What to call it, such as Work."
+                },
+                "value": {
+                  "type": "string",
+                  "default": "",
+                  "doc": "The number, address or URL as people write it. The client builds the link; the server sends no URL of its own."
+                }
+              }
+            },
+            "check": {
+              "doc": "Action props key check: the check box of a record (vocabulary 5.6). A click sends the action with values.done, the wanted state. Actions are not negotiated, so no type uses this struct; clients decode it from Action.props.check.",
+              "members": {
+                "field": {
+                  "type": "string",
+                  "default": "",
+                  "doc": "The key of the record field that holds the state. Without it the client draws the plain action."
+                },
+                "on": {
+                  "type": "string",
+                  "default": "",
+                  "doc": "The display value of that field when the box is on. Without it the client draws the plain action."
+                }
+              }
+            },
             "cols": {
               "doc": "A column count per size class (vocabulary 16). A class that is not sent takes the value of the largest class sent below it, else the smallest sent. Clients resolve it from the raw props, which may also be a plain integer for every class.",
               "members": {
@@ -438,6 +480,26 @@ public enum Components: Vocabulary {
                     "danger"
                   ],
                   "doc": "A colour or symbol hint."
+                }
+              }
+            },
+            "moment": {
+              "doc": "A moment something happened (rhythm@1).",
+              "members": {
+                "at": {
+                  "type": "string",
+                  "role": "core",
+                  "doc": "When: a day (YYYY-MM-DD) or an instant (RFC 3339)."
+                },
+                "label": {
+                  "type": "string",
+                  "default": "",
+                  "doc": "What happened, in a few words."
+                },
+                "path": {
+                  "type": "string",
+                  "default": "",
+                  "doc": "A page about it, under the path rules of core 10.1. Empty: none."
                 }
               }
             },
@@ -864,6 +926,45 @@ public enum Components: Vocabulary {
                     }
                   },
                   "doc": "One field per item."
+                }
+              ]
+            },
+            "contact@1": {
+              "doc": "How to reach a person or company: the name is the block's label. The client offers to call, write or find them with the apps of its platform.",
+              "props": {
+                "channels": {
+                  "type": "list<channel>",
+                  "default": [],
+                  "doc": "The ways to reach them, in order. At most 20."
+                },
+                "detail": {
+                  "type": "string",
+                  "default": "",
+                  "doc": "A second line, such as a role and a company."
+                }
+              },
+              "fallback": [
+                {
+                  "to": "halyard.entry@1",
+                  "props": {
+                    "fields": {
+                      "each": "/props/channels",
+                      "to": {
+                        "object": {
+                          "label": {
+                            "from": "/label"
+                          },
+                          "value": {
+                            "from": "/value"
+                          }
+                        }
+                      }
+                    },
+                    "text": {
+                      "from": "/props/detail"
+                    }
+                  },
+                  "doc": "The detail as text, and one field per channel."
                 }
               ]
             },
@@ -1374,6 +1475,52 @@ public enum Components: Vocabulary {
                 }
               ]
             },
+            "rhythm@1": {
+              "doc": "A line of time with the moments something happened and the next one. It has no tone and no count.",
+              "props": {
+                "from": {
+                  "type": "string",
+                  "role": "core",
+                  "doc": "The first day of the line (YYYY-MM-DD)."
+                },
+                "moments": {
+                  "type": "list<moment>",
+                  "default": [],
+                  "doc": "The past moments. At most 60. A client leaves out a moment outside from and to."
+                },
+                "next": {
+                  "type": "string",
+                  "default": "",
+                  "doc": "The next day (YYYY-MM-DD). Empty: none."
+                },
+                "planned": {
+                  "type": "boolean",
+                  "default": false,
+                  "doc": "True: the next day is agreed, drawn filled. False: it is expected, drawn open."
+                },
+                "summary": {
+                  "type": "string",
+                  "role": "core",
+                  "doc": "The same in words, such as: About every week. Last spoke on Tuesday. It is the accessible text."
+                },
+                "to": {
+                  "type": "string",
+                  "role": "core",
+                  "doc": "The last day of the line (YYYY-MM-DD)."
+                }
+              },
+              "fallback": [
+                {
+                  "to": "halyard.entry@1",
+                  "props": {
+                    "text": {
+                      "from": "/props/summary"
+                    }
+                  },
+                  "doc": "The summary as text."
+                }
+              ]
+            },
             "steps@1": {
               "doc": "Steps in order, such as the states of a session or the pages of a wizard, the current one marked. Fallback: entry@1 with a field per step.",
               "props": {
@@ -1569,6 +1716,19 @@ public enum Components: Vocabulary {
             }
           },
           "lenses": {
+            "agenda@1": {
+              "doc": "A page that reads as a day, in page order: the lead as its opening, then groups of records in one flowing column. A record with a span shows its start time, one with a check its box. A form in a group is drawn in its place.",
+              "blocks": [
+                "halyard-components.record@1",
+                "halyard-components.text@1",
+                "halyard-components.rhythm@1",
+                "halyard-components.contact@1"
+              ],
+              "markup": [
+                "halyard-components.group@1",
+                "halyard-components.aside@1"
+              ]
+            },
             "board@1": {
               "doc": "Columns of cards. Root children are group@1 markup. Either every root group holds blocks only (each is a lane), or every root group holds group@1 markup only (each is a swimlane) whose groups hold blocks only (lanes). A mix fails board_shape.",
               "props": {
@@ -1756,6 +1916,25 @@ public enum Components: Vocabulary {
                   "doc": "Columns per size class, 1 to 12, at most the grid's columns. Absent: one column."
                 }
               }
+            },
+            "face@1": {
+              "doc": "A round picture or initials before the label: whose face, or which thing, it is. The colour of the initials follows from the name and carries no meaning.",
+              "props": {
+                "name": {
+                  "type": "string",
+                  "default": "",
+                  "doc": "The name the initials come from. Empty: the block's label."
+                },
+                "path": {
+                  "type": "string",
+                  "default": "",
+                  "doc": "A server path to a picture. A client ignores any other value (vocabulary 8). Empty: initials."
+                }
+              },
+              "appliesTo": [
+                "halyard-components.record@1",
+                "halyard-components.contact@1"
+              ]
             },
             "grow@1": {
               "doc": "The share of the main axis a child of a stack@1 takes, relative to its siblings. Applies only to a direct child of stack@1 layout markup; elsewhere a client drops it.",
@@ -2079,6 +2258,44 @@ public enum Components: Vocabulary {
         }
     }
 
+    /// Struct channel. One way to reach a person or company (vocabulary 11.14).
+    public struct Channel: Equatable, Sendable {
+        public enum KindValue: String, Sendable, CaseIterable {
+            case phone
+            case mobile
+            case email
+            case web
+            case address
+        }
+        /// What the value is. It sets the icon and what the client can open. An unknown kind reads as address.
+        public var kind: KindValue
+        /// What to call it, such as Work.
+        public var label: String
+        /// The number, address or URL as people write it. The client builds the link; the server sends no URL of its own.
+        public var value: String
+
+        /// Takes decoded values, as `decodeProps` returns them.
+        public init(_ values: Props) {
+            self.kind = KindValue(rawValue: values["kind"].string) ?? .address
+            self.label = values["label"].string
+            self.value = values["value"].string
+        }
+    }
+
+    /// Struct check. Action props key check: the check box of a record (vocabulary 5.6). A click sends the action with values.done, the wanted state. Actions are not negotiated, so no type uses this struct; clients decode it from Action.props.check.
+    public struct Check: Equatable, Sendable {
+        /// The key of the record field that holds the state. Without it the client draws the plain action.
+        public var field: String
+        /// The display value of that field when the box is on. Without it the client draws the plain action.
+        public var on: String
+
+        /// Takes decoded values, as `decodeProps` returns them.
+        public init(_ values: Props) {
+            self.field = values["field"].string
+            self.on = values["on"].string
+        }
+    }
+
     /// Struct cols. A column count per size class (vocabulary 16). A class that is not sent takes the value of the largest class sent below it, else the smallest sent. Clients resolve it from the raw props, which may also be a plain integer for every class.
     public struct Cols: Equatable, Sendable {
         /// Columns when the area is compact, 1 to 12. 0: not sent.
@@ -2347,6 +2564,23 @@ public enum Components: Vocabulary {
             self.at = values["at"].string
             self.label = values["label"].string
             self.tone = ToneValue(rawValue: values["tone"].string) ?? .neutral
+        }
+    }
+
+    /// Struct moment. A moment something happened (rhythm@1).
+    public struct Moment: Equatable, Sendable {
+        /// When: a day (YYYY-MM-DD) or an instant (RFC 3339).
+        public var at: String
+        /// What happened, in a few words.
+        public var label: String
+        /// A page about it, under the path rules of core 10.1. Empty: none.
+        public var path: String
+
+        /// Takes decoded values, as `decodeProps` returns them.
+        public init(_ values: Props) {
+            self.at = values["at"].string
+            self.label = values["label"].string
+            self.path = values["path"].string
         }
     }
 
@@ -2677,6 +2911,22 @@ public enum Components: Vocabulary {
         }
     }
 
+    /// The props of block contact@1. How to reach a person or company: the name is the block's label. The client offers to call, write or find them with the apps of its platform.
+    public struct ContactV1: BlockProps, Equatable {
+        public static let typeName = "halyard-components.contact@1"
+        public static var vocabulary: Manifest { Components.manifest }
+        /// The ways to reach them, in order. At most 20.
+        public var channels: [Components.Channel]
+        /// A second line, such as a role and a company.
+        public var detail: String
+
+        /// Takes decoded values, as `decodeProps` returns them.
+        public init(_ values: Props) {
+            self.channels = values["channels"].list.map { Components.Channel(Optional($0).object) }
+            self.detail = values["detail"].string
+        }
+    }
+
     /// The props of block diagram@1. Directed diagram with labelled arrows and region boundaries.
     public struct DiagramV1: BlockProps, Equatable {
         public static let typeName = "halyard-components.diagram@1"
@@ -2950,6 +3200,34 @@ public enum Components: Vocabulary {
         }
     }
 
+    /// The props of block rhythm@1. A line of time with the moments something happened and the next one. It has no tone and no count.
+    public struct RhythmV1: BlockProps, Equatable {
+        public static let typeName = "halyard-components.rhythm@1"
+        public static var vocabulary: Manifest { Components.manifest }
+        /// The first day of the line (YYYY-MM-DD).
+        public var from: String
+        /// The past moments. At most 60. A client leaves out a moment outside from and to.
+        public var moments: [Components.Moment]
+        /// The next day (YYYY-MM-DD). Empty: none.
+        public var next: String
+        /// True: the next day is agreed, drawn filled. False: it is expected, drawn open.
+        public var planned: Bool
+        /// The same in words, such as: About every week. Last spoke on Tuesday. It is the accessible text.
+        public var summary: String
+        /// The last day of the line (YYYY-MM-DD).
+        public var to: String
+
+        /// Takes decoded values, as `decodeProps` returns them.
+        public init(_ values: Props) {
+            self.from = values["from"].string
+            self.moments = values["moments"].list.map { Components.Moment(Optional($0).object) }
+            self.next = values["next"].string
+            self.planned = values["planned"].bool
+            self.summary = values["summary"].string
+            self.to = values["to"].string
+        }
+    }
+
     /// The props of block steps@1. Steps in order, such as the states of a session or the pages of a wizard, the current one marked. Fallback: entry@1 with a field per step.
     public struct StepsV1: BlockProps, Equatable {
         public static let typeName = "halyard-components.steps@1"
@@ -3074,6 +3352,16 @@ public enum Components: Vocabulary {
     /// The props of link depends@1. The target starts after the source ends. A timeline draws an arrow. Fallback: related@1 with label depends.
     public struct DependsV1: LinkProps, Equatable {
         public static let typeName = "halyard-components.depends@1"
+        public static var vocabulary: Manifest { Components.manifest }
+
+        /// Takes decoded values, as `decodeProps` returns them.
+        public init(_ values: Props) {
+        }
+    }
+
+    /// The props of lens agenda@1. A page that reads as a day, in page order: the lead as its opening, then groups of records in one flowing column. A record with a span shows its start time, one with a check its box. A form in a group is drawn in its place.
+    public struct AgendaV1: LensProps, Equatable {
+        public static let typeName = "halyard-components.agenda@1"
         public static var vocabulary: Manifest { Components.manifest }
 
         /// Takes decoded values, as `decodeProps` returns them.
@@ -3233,6 +3521,22 @@ public enum Components: Vocabulary {
         /// Takes decoded values, as `decodeProps` returns them.
         public init(_ values: Props) {
             self.cols = values["cols"].map { Components.Cols(Optional($0).object) }
+        }
+    }
+
+    /// The props of decoration face@1. A round picture or initials before the label: whose face, or which thing, it is. The colour of the initials follows from the name and carries no meaning.
+    public struct FaceV1: DecorationProps, Equatable {
+        public static let typeName = "halyard-components.face@1"
+        public static var vocabulary: Manifest { Components.manifest }
+        /// The name the initials come from. Empty: the block's label.
+        public var name: String
+        /// A server path to a picture. A client ignores any other value (vocabulary 8). Empty: initials.
+        public var path: String
+
+        /// Takes decoded values, as `decodeProps` returns them.
+        public init(_ values: Props) {
+            self.name = values["name"].string
+            self.path = values["path"].string
         }
     }
 

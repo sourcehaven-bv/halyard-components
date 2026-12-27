@@ -1,0 +1,46 @@
+{
+  "doc": "A line of time with the moments something happened and the next one. It has no tone and no count.",
+  "props": {
+    "summary": {
+      "type": "string",
+      "role": "core",
+      "doc": "The same in words, such as: About every week. Last spoke on Tuesday. It is the accessible text."
+    },
+    "from": {
+      "type": "string",
+      "role": "core",
+      "doc": "The first day of the line (YYYY-MM-DD)."
+    },
+    "to": {
+      "type": "string",
+      "role": "core",
+      "doc": "The last day of the line (YYYY-MM-DD)."
+    },
+    "moments": {
+      "type": "list<moment>",
+      "default": [],
+      "doc": "The past moments. At most 60. A client leaves out a moment outside from and to."
+    },
+    "next": {
+      "type": "string",
+      "default": "",
+      "doc": "The next day (YYYY-MM-DD). Empty: none."
+    },
+    "planned": {
+      "type": "boolean",
+      "default": false,
+      "doc": "True: the next day is agreed, drawn filled. False: it is expected, drawn open."
+    }
+  },
+  "fallback": [
+    {
+      "to": "halyard.entry@1",
+      "props": {
+        "text": {
+          "from": "/props/summary"
+        }
+      },
+      "doc": "The summary as text."
+    }
+  ]
+}
