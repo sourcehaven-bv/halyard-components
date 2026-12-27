@@ -1,5 +1,6 @@
+import { LocalizedElement } from "./localized";
 import type { InputControl, InputRenderer } from "@sourcehaven/halyard/lit";
-import { html, LitElement, nothing, type PropertyValues, type TemplateResult } from "lit";
+import { html, nothing, type PropertyValues, type TemplateResult } from "lit";
 import { live } from "lit/directives/live.js";
 import { datePattern, daysInMonth, firstDayOfWeek, formatDay, type IsoDay, parseDay, partsOf, patternHint, plusDays, plusMonths, todayIn, weekday } from "./dates";
 import { intlLocale, intlTimeZone, t } from "./i18n";
@@ -64,7 +65,7 @@ export interface DateControl {
  * is not a date is set as typed, so the server refuses it rather than a
  * stored date being cleared.
  */
-export class DateFieldElement extends LitElement {
+export class DateFieldElement extends LocalizedElement {
   static override properties = { control: { attribute: false }, open: { state: true }, view: { state: true }, text: { state: true }, checked: { state: true } };
 
   control?: DateControl;
@@ -102,7 +103,7 @@ export class DateFieldElement extends LitElement {
     if (changed.has("control") && (v !== this.current || this.control === undefined || !this.hasUpdated)) {
       this.current = v;
       this.checked = true;
-      this.text = partsOf(v) ? formatDay(v, datePattern(intlLocale())) : v;
+      this.text = partsOf(v) ? formatDay(v, datePattern(this.runLocalized(intlLocale))) : v;
     }
   }
 
@@ -133,7 +134,7 @@ export class DateFieldElement extends LitElement {
 
   /** Sets what the field holds now: the date, empty, or the text that is not a date, so it is checked and never lost. */
   private commit(): void {
-    const d = parseDay(this.text, datePattern(intlLocale()));
+    const d = parseDay(this.text, datePattern(this.runLocalized(intlLocale)));
     const v = d ?? this.text;
     if (v !== this.current) this.set(v);
   }
@@ -145,7 +146,7 @@ export class DateFieldElement extends LitElement {
     // Runs before the form's focusout keeps the input.
     this.commit();
     this.checked = true;
-    if (partsOf(this.current)) this.text = formatDay(this.current, datePattern(intlLocale()));
+    if (partsOf(this.current)) this.text = formatDay(this.current, datePattern(this.runLocalized(intlLocale)));
   };
 
   private onFieldKey = (e: KeyboardEvent): void => {
@@ -169,7 +170,7 @@ export class DateFieldElement extends LitElement {
 
   /** The text the field shows for its current value. */
   private shownText(): string {
-    return partsOf(this.current) ? formatDay(this.current, datePattern(intlLocale())) : this.current;
+    return partsOf(this.current) ? formatDay(this.current, datePattern(this.runLocalized(intlLocale))) : this.current;
   }
 
   private onOutside = (e: Event): void => {
@@ -242,7 +243,7 @@ export class DateFieldElement extends LitElement {
     if (this.open) return;
     // Typed text is set first, so closing the calendar by a press outside keeps it, and the grid opens at it.
     this.commit();
-    const tz = intlTimeZone();
+    const tz = this.runLocalized(intlTimeZone);
     this.view = partsOf(this.current) ? this.current : todayIn(tz);
     this.open = true;
     this.focusDay = true;
@@ -258,7 +259,7 @@ export class DateFieldElement extends LitElement {
   }
 
   private pick(day: IsoDay): void {
-    this.text = formatDay(day, datePattern(intlLocale()));
+    this.text = formatDay(day, datePattern(this.runLocalized(intlLocale)));
     this.checked = true;
     this.set(day);
     // Focus moves before the dialog goes, so leaving the dialog is a move inside the input.
@@ -279,7 +280,7 @@ export class DateFieldElement extends LitElement {
 
   private onGridKey = (e: KeyboardEvent): void => {
     if (e.ctrlKey || e.altKey || e.metaKey) return;
-    const first = firstDayOfWeek(intlLocale());
+    const first = firstDayOfWeek(this.runLocalized(intlLocale));
     const d = this.view;
     const back = (weekday(d) - first + 7) % 7;
     // In a right-to-left page, the next day is on the left.
@@ -332,7 +333,7 @@ export class DateFieldElement extends LitElement {
   };
 
   private calendar(id: string): TemplateResult {
-    const first = firstDayOfWeek(intlLocale());
+    const first = firstDayOfWeek(this.runLocalized(intlLocale));
     const start = `${this.view.slice(0, 8)}01`;
     const lead = (weekday(start) - first + 7) % 7;
     const p = partsOf(this.view)!;
@@ -343,7 +344,7 @@ export class DateFieldElement extends LitElement {
     // 2026-12-06 is a Sunday.
     const names = Array.from({ length: 7 }, (_, i) => plusDays("2026-12-06", (first + i) % 7));
     const month = fmt(this.view, { month: "long", year: "numeric" });
-    const today = todayIn(intlTimeZone());
+    const today = todayIn(this.runLocalized(intlTimeZone));
     const label = (d: IsoDay): string => fmt(d, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     return html`<div class="hyc-calendar" id=${id} popover="manual" tabindex="-1" role="dialog" aria-modal="true" aria-label=${t("chooseDate")} @keydown=${this.onDialogKey}>
       <div class="hyc-calendar-head">
@@ -376,7 +377,7 @@ export class DateFieldElement extends LitElement {
   protected override render(): TemplateResult {
     const c = this.control;
     if (!c) return html``;
-    const locale = intlLocale();
+    const locale = this.runLocalized(intlLocale);
     const hint = patternHint(locale);
     const own = this.checked && this.current !== "" && !partsOf(this.current);
     const invalid = own || !!c.invalid;

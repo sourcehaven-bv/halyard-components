@@ -1,5 +1,6 @@
+import { LocalizedElement } from "./localized";
 import type { Action } from "@sourcehaven/halyard";
-import { html, LitElement, type TemplateResult } from "lit";
+import { html, type TemplateResult } from "lit";
 import { defineOnce } from "./draw";
 import { markdown, type MarkdownMarks, type Ticks } from "./markdown";
 import type { ViewContext } from "./view";
@@ -80,7 +81,7 @@ export function tickOf(actions: readonly Action[]): Action | null {
  * keeps it until the outcome; on `stored` until the source changes, on any
  * other outcome it shows the source's state again.
  */
-export class HycTickText extends LitElement {
+export class HycTickText extends LocalizedElement {
   static override properties = {
     view: { attribute: false },
     action: { attribute: false },

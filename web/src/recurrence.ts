@@ -1,6 +1,7 @@
+import { LocalizedElement } from "./localized";
 import { defineOnce } from "./draw";
 import type { InputRenderer } from "@sourcehaven/halyard/lit";
-import { html, nothing, LitElement } from "lit";
+import { html, nothing } from "lit";
 
 const frequencies = ["DAILY", "WEEKLY", "MONTHLY", "YEARLY"];
 const days = ["MO", "TU", "WE", "TH", "FR", "SA", "SU"];
@@ -71,7 +72,7 @@ export const recurrence: InputRenderer = (c) =>
 
 // Halyard records a draft without necessarily redrawing the page.
 // Update the dependent controls immediately, keeping them in the form's DOM.
-class Recurrence extends LitElement {
+class Recurrence extends LocalizedElement {
   static override properties = { control: { attribute: false } };
   declare control: Parameters<InputRenderer>[0];
   override createRenderRoot() {

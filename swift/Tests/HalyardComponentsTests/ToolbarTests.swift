@@ -247,3 +247,22 @@ private func addLaneForm(_ p: inout Page, _ id: ID, lane: JSONValue) {
     }
     #expect(menuHead(plain) == nil)
 }
+
+@MainActor @Test func explicitPeriodBindingsPreserveOtherFormsAndFilters() async throws {
+    let (item, navs) = try await lens("timeline.json", Components.TimelineV1.self) { p in
+        p.path = "/timeline?scale=week&date=2026-12-01"
+        addForm(&p, "legacy", [input("view", "choice"), input("anchor", "date")], open: "/timeline")
+        addForm(&p, "custom", [input("scale", "choice", choices: ["week"]), input("date", "date")], open: "/timeline")
+        let i = p.actions!.count - 1
+        p.actions![i].props = ["role": .string("period"), "bindings": .object(["view": .string("scale"), "anchor": .string("date")])]
+        p.actions!.append(Action(id: "other", kind: "open", label: "Other", scope: Scope(level: "page"),
+                                 to: "/timeline?scale=week&date=2026-12-08&team=B"))
+    }
+    let forms = item.pageFormList()
+    #expect(claimedForms(forms, period: true) == ["custom"])
+    #expect(claimedActions("halyard-components.timeline@1", item.page).isEmpty)
+    let period = try #require(PeriodControls(page: item.page, forms: forms, pageActions: item.pageActions))
+    let now = try #require(ISO8601DateFormatter().date(from: "2026-12-05T23:30:00Z"))
+    item.run(period.today(now, calendar: zoneCalendar(TimeZone(identifier: "Asia/Tokyo")!)))
+    #expect(navs().map(\.to) == ["/timeline?scale=week&date=2026-12-06"])
+}

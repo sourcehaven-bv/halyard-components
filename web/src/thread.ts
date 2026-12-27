@@ -1,7 +1,8 @@
+import { LocalizedElement } from "./localized";
 import { tabbedBody } from "./tabs-view";
 import type { Block, TreeNode } from "@sourcehaven/halyard";
 import type { Renderers } from "@sourcehaven/halyard/lit";
-import { html, LitElement, nothing, type TemplateResult } from "lit";
+import { html, nothing, type TemplateResult } from "lit";
 import { repeat } from "lit/directives/repeat.js";
 import { claimedActions } from "./claims";
 import { isComposer, pageForms, splitForms, submitForm, type PageForm } from "./forms";
@@ -129,7 +130,7 @@ function message(view: ViewContext, block: Block, p: MessageV1): TemplateResult 
  * redraws, sends with the button or cmd/ctrl-Enter, and clears only when
  * the outcome is stored; then the thread follows its end again.
  */
-export class HycComposer extends LitElement {
+export class HycComposer extends LocalizedElement {
   static override properties = {
     view: { attribute: false },
     form: { attribute: false },

@@ -158,3 +158,41 @@ describe("halyard-components.calendar@1", () => {
     expect(ev.querySelector(".hy-cal-event-field")!.textContent!.replace(/\s+/g, " ").trim()).toBe("Feature: REST API");
   });
 });
+
+it("keeps unrelated filters and extra period links in the header", async () => {
+  const page = fixturePage("calendar.json");
+  for (const [id, query] of [["All teams", "anchor=2026-12-01"], ["Other team", "view=month&anchor=2027-02-01&team=B"], ["Later", "view=month&anchor=2027-03-01"]] as const) {
+    page.actions!.push({ id, label: id, kind: "open", scope: { level: "page" }, to: "/s/eng/calendar?" + query });
+  }
+  const { app } = await mount(page, undefined, setup);
+  const labels = [...app.querySelectorAll("button, a")].filter(el => !el.closest(".hy-calendar")).map(el => el.textContent?.trim());
+  expect(labels).toEqual(expect.arrayContaining(["All teams", "Other team", "Later"]));
+});
+
+it("uses explicit source polarity and leaves additional source forms accessible", async () => {
+  const page = fixturePage("calendar.json");
+  for (const name of ["hide", "teams"]) {
+    addForm(page, name, name, { id: name, kind: "open", label: name, to: "/s/eng/calendar",
+      props: name === "hide" ? { role: "sources", selection: "include" } : {} }, [
+      { name, label: name, input: "multichoice", values: ["x"], choices: [{ value: "x", label: name + " option" }] },
+    ]);
+  }
+  const { app } = await mount(page, undefined, setup);
+  expect(app.querySelector(".hy-cal-source")?.getAttribute("aria-pressed")).toBe("true");
+  expect(app.querySelector(".hy-cal-source")?.textContent).toContain("hide option");
+  expect(app.querySelector(".hyc-page-forms")?.textContent).toContain("teams");
+});
+
+it("uses explicit period bindings before legacy forms and preserves both", async () => {
+  const page = fixturePage("calendar.json");
+  addForm(page, "custom", "Custom", { id: "custom", kind: "open", label: "Custom", to: "/s/eng/calendar",
+    props: { role: "period", bindings: { view: "scale", anchor: "date" } } }, [
+    { name: "scale", label: "Scale", input: "choice", choices: [{ value: "week", label: "Weekly" }] },
+    { name: "date", label: "Date", input: "date" },
+  ], true);
+  const { app, server } = await mount(page, undefined, setup);
+  expect(app.querySelector(".hyc-page-forms")?.textContent).toContain("Period");
+  clickText(app, ".hy-segmented button", "Weekly");
+  await settle(app);
+  expect(server.fetched).toContain("/s/eng/calendar?scale=week&date=2026-12-01");
+});

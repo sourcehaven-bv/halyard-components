@@ -89,3 +89,17 @@ func TestToolbarFormKeepsLens(t *testing.T) {
 		t.Fatal("a file input in a toolbar form")
 	}
 }
+
+func TestPeriodBindingsStayOutOfFilterToolbar(t *testing.T) {
+	p := fixtureNamed(t, "calendar.json")
+	p.Blocks[0].Props["name"] = "scale"
+	p.Blocks[1].Props["name"] = "date"
+	p.Actions[0].Props = map[string]any{"role": "period", "bindings": map[string]any{"view": "scale", "anchor": "date"}}
+	if toolbarForm(&p) != "" {
+		t.Fatal("period form claimed as filter")
+	}
+	p.Actions[0].Props = nil
+	if toolbarForm(&p) != "form:period" {
+		t.Fatal("unbound query should be available as a filter")
+	}
+}

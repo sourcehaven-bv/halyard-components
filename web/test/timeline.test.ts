@@ -1,5 +1,5 @@
 import type { Outcome } from "@sourcehaven/halyard";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { claimedActions } from "../src/claims";
 import { registerTimeline } from "../src/timeline";
 import { T } from "../src/vocab";
@@ -7,6 +7,7 @@ import { addForm, fixturePage } from "./fixtures";
 import { FakeServer, mount, settle, type MountOptions } from "./harness";
 
 afterEach(() => {
+  vi.useRealTimers();
   document.body.innerHTML = "";
 });
 
@@ -165,7 +166,7 @@ describe("halyard-components.timeline@1", () => {
     expect(outside).not.toContain("Next");
   });
 
-  it("claims a link that changes only view or anchor when the page has a period form", () => {
+  it("leaves view-only links in the header even with a period form", () => {
     const page = fixturePage("timeline.json");
     page.path = "/timeline?root=P-1&view=month";
     const step = { id: "wk", kind: "open", label: "Week", scope: { level: "page" }, to: "/timeline?root=P-1&view=week" } as const;
@@ -177,7 +178,7 @@ describe("halyard-components.timeline@1", () => {
       { name: "anchor", label: "Anchor", input: "date" },
     ]);
     const claimed = claimedActions(T.timeline, page);
-    expect(claimed.has("wk")).toBe(true);
+    expect(claimed.has("wk")).toBe(false);
     expect(claimed.has("up")).toBe(false);
   });
 
@@ -189,4 +190,24 @@ describe("halyard-components.timeline@1", () => {
     const { app } = await mount(page, undefined, setup);
     expect(app.querySelector(".hy-tl-today")).not.toBeNull();
   });
+});
+
+it("uses the shell day and bound names for Today and navigation", async () => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-12-05T23:30:00Z"));
+  const page = fixturePage("timeline.json");
+  page.path = "/timeline?scale=week&date=2026-12-01";
+  addForm(page, "custom", "Custom", { id: "custom", kind: "open", label: "Custom", to: "/timeline",
+    props: { role: "period", bindings: { view: "scale", anchor: "date" } } }, [
+    { name: "scale", label: "Scale", input: "choice", choices: [{ value: "week", label: "Weekly" }] },
+    { name: "date", label: "Date", input: "date" },
+  ]);
+  page.actions!.push({ id: "next", kind: "open", label: "Next", scope: { level: "page" }, to: "/timeline?scale=week&date=2026-12-08" });
+  expect(claimedActions(T.timeline, page)).toEqual(new Set(["next"]));
+  const server = new FakeServer();
+  server.shell.timeZone = "Asia/Tokyo";
+  const { app } = await mount(page, server, setup);
+  app.querySelector<HTMLButtonElement>(".hy-tl-period .hy-act")!.click();
+  await settle(app);
+  expect(server.fetched).toContain("/timeline?scale=week&date=2026-12-06");
 });

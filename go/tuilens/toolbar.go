@@ -25,9 +25,15 @@ func toolbarForm(p *halyard.Page) string {
 	for i := range p.Markup {
 		id := p.Markup[i].ID
 		query := false
+		view, anchor := "view", "anchor"
 		for _, a := range res.FormActions(id) {
 			if action.IsQueryForm(a) {
 				query = true
+				if a.Props["role"] == "period" {
+					bindings, _ := a.Props["bindings"].(map[string]any)
+					view, _ = bindings["view"].(string)
+					anchor, _ = bindings["anchor"].(string)
+				}
 				break
 			}
 		}
@@ -42,7 +48,7 @@ func toolbarForm(p *halyard.Page) string {
 			}
 			names[in.Name] = true
 		}
-		if names["view"] && names["anchor"] {
+		if view != anchor && names[view] && names[anchor] {
 			return ""
 		}
 		return id

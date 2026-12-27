@@ -91,7 +91,7 @@ struct CalendarLens: View {
 
     private func header(_ anchor: Date, _ cal: Calendar) -> some View {
         // The same links the lens claims, so the toolbar does not draw them too.
-        let nav = calendarSteps(item.pageActions, item.page)
+        let nav = calendarSteps(item.pageActions, item.page, item.pageFormList())
         return HStack {
             Text(anchor, format: inZone(item.props.view == .month ? .dateTime.month(.wide).year() : .dateTime.day().month(.wide).year(), cal))
                 .font(.title3.weight(.semibold))

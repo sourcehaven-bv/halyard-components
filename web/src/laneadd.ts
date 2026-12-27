@@ -1,6 +1,7 @@
+import { LocalizedElement } from "./localized";
 import type { Problem } from "@sourcehaven/halyard";
 import { msg } from "@sourcehaven/halyard/lit";
-import { html, LitElement, nothing, type TemplateResult } from "lit";
+import { html, nothing, type TemplateResult } from "lit";
 import { live } from "lit/directives/live.js";
 import { defineOnce } from "./draw";
 import { submitForm, type PageForm } from "./forms";
@@ -15,7 +16,7 @@ import type { ViewContext } from "./view";
  * focus; a refusal keeps the text and shows the problems under it. While
  * the submit waits the input is read-only, not disabled, so it keeps focus.
  */
-export class HycLaneAdd extends LitElement {
+export class HycLaneAdd extends LocalizedElement {
   static override properties = {
     view: { attribute: false },
     form: { attribute: false },
