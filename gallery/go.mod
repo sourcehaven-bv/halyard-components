@@ -18,8 +18,8 @@ require (
 	github.com/charmbracelet/x/vt v0.1.2
 	github.com/sourcehaven-bv/halyard-components/go v0.0.0
 	github.com/sourcehaven-bv/halyard-components/go/tuilens v0.0.0
-	github.com/sourcehaven-bv/halyard/go v0.0.0-20261224090254-078882668846
-	github.com/sourcehaven-bv/halyard/go/client/tui v0.0.0-20261224090254-078882668846
+	github.com/sourcehaven-bv/halyard/go v0.0.0-20261227101928-d0bd6ef07a1a
+	github.com/sourcehaven-bv/halyard/go/client/tui v0.0.0-20261227101928-d0bd6ef07a1a
 )
 
 require (

@@ -9,7 +9,7 @@ packages:
     path: ..
   Halyard:
     url: https://github.com/sourcehaven-bv/halyard
-    revision: 0788826688467533ef7aa54e88fa6cc847088d84
+    revision: d0bd6ef07a1ac31f63ee40f23df8bc19b8c1eacb
 settings:
   base:
     SWIFT_VERSION: "6.0"
