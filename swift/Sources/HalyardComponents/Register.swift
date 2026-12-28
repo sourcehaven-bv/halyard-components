@@ -50,7 +50,7 @@ extension Renderers {
         // At the head of the sidebar the switcher takes the place of the app's name.
         lens(Components.NavV1.self, head: menuHead) { item in checked(item, "halyard-components.nav@1", lead: false) { item in Tabbed(item: item) { MenuLens(item: $0) } } }
         lens(Components.CalendarV1.self, claims: { claimedActions("halyard-components.calendar@1", $0) }) { item in
-            checked(item, "halyard-components.calendar@1", keep: Set(item.pageFormList().filter(isPeriodForm).map(\.id))) { item in
+            checked(item, "halyard-components.calendar@1", keep: calendarKeep(item.pageFormList())) { item in
                 ViewText(footer: item.props.footer) { Tabbed(item: item) { CalendarLens(item: $0) } }
             }
         }

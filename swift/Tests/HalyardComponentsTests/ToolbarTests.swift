@@ -260,6 +260,7 @@ private func addLaneForm(_ p: inout Page, _ id: ID, lane: JSONValue) {
     }
     let forms = item.pageFormList()
     #expect(claimedForms(forms, period: true) == ["custom"])
+    #expect(calendarKeep(forms) == ["custom"])
     #expect(claimedActions("halyard-components.timeline@1", item.page).isEmpty)
     let period = try #require(PeriodControls(page: item.page, forms: forms, pageActions: item.pageActions))
     let now = try #require(ISO8601DateFormatter().date(from: "2026-12-05T23:30:00Z"))
