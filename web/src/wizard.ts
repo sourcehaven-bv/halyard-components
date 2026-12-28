@@ -1,10 +1,11 @@
-import { html, LitElement, nothing } from "lit";
+import { LocalizedElement } from "./localized";
+import { html, nothing } from "lit";
 import { t } from "./i18n";
 import type { StepsV1 } from "./vocab";
 
 /** The sections remain in the one native form. Only their presentation
  * changes. The host still owns the inputs, validation and submission. */
-class SectionWizard extends LitElement {
+class SectionWizard extends LocalizedElement {
   static override properties = { config: { attribute: false }, label: { type: String } };
   declare config: StepsV1;
   declare label: string;

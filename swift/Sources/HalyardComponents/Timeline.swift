@@ -62,7 +62,7 @@ func barMarkers(_ p: Components.RecordV1, calendar cal: Calendar = .current) -> 
 }
 
 /// The rows of a timeline page: groups with their summary span, then their bars.
-func timelineRows(_ root: TreeNode) -> [TimelineRow] {
+func timelineRows(_ root: TreeNode, calendar cal: Calendar = .current) -> [TimelineRow] {
     var out: [TimelineRow] = []
     func walk(_ node: TreeNode, _ depth: Int) {
         for c in node.children {
@@ -70,12 +70,12 @@ func timelineRows(_ root: TreeNode) -> [TimelineRow] {
                 let p = b.type == recordType ? Components.RecordV1.decode(b.props) : nil
                 let d = p == nil ? RecordDecor() : RecordDecor(b)
                 out.append(TimelineRow(id: b.id, label: b.name ?? "", key: p?.key ?? "", tone: d.tone,
-                    span: p?.span.flatMap { SpanRange($0) }, progress: p?.span?.progress ?? -1, depth: depth, block: b,
-                    plan: p.flatMap { barPlan($0) }, markers: p.map { barMarkers($0) } ?? [], color: d.color))
+                    span: p?.span.flatMap { SpanRange($0, calendar: cal) }, progress: p?.span?.progress ?? -1, depth: depth, block: b,
+                    plan: p.flatMap { barPlan($0, calendar: cal) }, markers: p.map { barMarkers($0, calendar: cal) } ?? [], color: d.color))
             } else if let m = c.markup {
                 let g = Components.GroupV1.decode(m.props)
                 out.append(TimelineRow(id: m.id, label: m.name ?? "", key: "", tone: decorTone(m.decor),
-                    span: g?.span.flatMap(SpanRange.init), progress: g?.span?.progress ?? -1, depth: depth, block: nil))
+                    span: g?.span.flatMap { SpanRange($0, calendar: cal) }, progress: g?.span?.progress ?? -1, depth: depth, block: nil))
                 walk(c, depth + 1)
             }
         }
@@ -86,8 +86,7 @@ func timelineRows(_ root: TreeNode) -> [TimelineRow] {
 
 /// The days a timeline shows: from two days before the first span, plan
 /// or marker to two days after the last.
-func timelineBounds(_ rows: [TimelineRow], today: Date = ComponentsClock.now()) -> (start: Date, days: Int) {
-    let cal = Calendar.current
+func timelineBounds(_ rows: [TimelineRow], today: Date = ComponentsClock.now(), calendar cal: Calendar = .current) -> (start: Date, days: Int) {
     let spans = rows.compactMap(\.span) + rows.compactMap(\.plan)
     let marks = rows.flatMap { $0.markers.map(\.at) }
     let first = cal.startOfDay(for: (spans.map(\.start) + marks).min() ?? today)
@@ -101,6 +100,7 @@ func timelineBounds(_ rows: [TimelineRow], today: Date = ComponentsClock.now()) 
 /// group summary bars, depends arrows and a today line. Bars with a drag
 /// action move by dragging the body, and resize by their ends.
 struct TimelineLens: View {
+    @Environment(\.timeZone) private var timeZone
     @Environment(\.halyardStrings) private var strings
     let item: LensItem<Components.TimelineV1>
     @State private var dayWidth: CGFloat = 28
@@ -108,8 +108,9 @@ struct TimelineLens: View {
     private let labelWidth: CGFloat = 230
 
     var body: some View {
-        let rows = timelineRows(item.root)
-        let bounds = timelineBounds(rows)
+        let cal = zoneCalendar(timeZone)
+        let rows = timelineRows(item.root, calendar: cal)
+        let bounds = timelineBounds(rows, calendar: cal)
         VStack(spacing: 0) {
             HStack {
                 Spacer()
@@ -128,7 +129,7 @@ struct TimelineLens: View {
                         // The axis is drawn in chunks: one canvas over years of days is too large to draw.
                         HStack(spacing: 0) {
                             ForEach(Array(stride(from: 0, to: bounds.days, by: 14)), id: \.self) { first in
-                                Axis(start: Calendar.current.date(byAdding: .day, value: first, to: bounds.start) ?? bounds.start,
+                                Axis(start: cal.date(byAdding: .day, value: first, to: bounds.start) ?? bounds.start,
                                     days: min(14, bounds.days - first), dayWidth: dayWidth,
                                     height: 30 + CGFloat(rows.count) * rowHeight)
                                     .id("axis\(first)")
@@ -156,7 +157,6 @@ struct TimelineLens: View {
                 }
                 .onAppear {
                     // Start near today, or at the first bar when today is outside the range.
-                    let cal = Calendar.current
                     let today = cal.dateComponents([.day], from: bounds.start, to: ComponentsClock.now()).day ?? 0
                     let first = rows.compactMap(\.span).map(\.start).min().map {
                         cal.dateComponents([.day], from: bounds.start, to: $0).day ?? 0
@@ -194,6 +194,7 @@ struct TimelineLens: View {
 
 /// Day ticks, month labels and the today line.
 struct Axis: View {
+    @Environment(\.timeZone) private var timeZone
     let start: Date
     let days: Int
     let dayWidth: CGFloat
@@ -201,7 +202,7 @@ struct Axis: View {
 
     var body: some View {
         Canvas { ctx, size in
-            let cal = Calendar.current
+            let cal = zoneCalendar(timeZone)
             let step = dayWidth < 12 ? 7 : 1
             for i in stride(from: 0, to: days, by: step) {
                 guard let d = cal.date(byAdding: .day, value: i, to: start) else { continue }
@@ -217,7 +218,7 @@ struct Axis: View {
                     ctx.draw(Text(verbatim: "\(dayNumber)").font(.caption2).foregroundStyle(.secondary), at: CGPoint(x: x + dayWidth / 2, y: 22))
                 }
                 if dayNumber == 1 || i == 0 {
-                    ctx.draw(Text(d, format: .dateTime.month(.abbreviated).year()).font(.caption.weight(.semibold)),
+                    ctx.draw(Text(d, format: inZone(.dateTime.month(.abbreviated).year(), cal)).font(.caption.weight(.semibold)),
                         at: CGPoint(x: x + 2, y: 8), anchor: .leading)
                 }
             }
@@ -240,6 +241,7 @@ func xPosition(_ d: Date, origin: Date, dayWidth: CGFloat) -> CGFloat {
 
 /// One bar on its row, draggable when the bar has drag actions.
 struct BarTrack: View {
+    @Environment(\.timeZone) private var timeZone
     @Environment(\.halyardAccent) private var accent
     let item: LensItem<Components.TimelineV1>
     let row: TimelineRow
@@ -355,7 +357,7 @@ struct BarTrack: View {
                 offset = 0
                 mode = "move"
                 guard days != 0, let span = row.span, let a = drags[m], let b = row.block else { return }
-                let moved = span.moved(by: Double(days) * 86400, mode: m)
+                let moved = span.moved(by: Double(days) * 86400, mode: m, calendar: zoneCalendar(timeZone))
                 item.perform(a, subject: b.id, values: ["start": .string(moved.start), "end": .string(moved.end)])
             }
     }

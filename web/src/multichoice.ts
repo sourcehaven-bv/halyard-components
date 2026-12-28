@@ -1,5 +1,6 @@
+import { LocalizedElement } from "./localized";
 import type { InputControl, InputRenderer } from "@sourcehaven/halyard/lit";
-import { html, LitElement, nothing, type PropertyValues, type TemplateResult } from "lit";
+import { html, nothing, type PropertyValues, type TemplateResult } from "lit";
 import { live } from "lit/directives/live.js";
 import { t } from "./i18n";
 
@@ -36,7 +37,7 @@ const CHEVRON = html`<svg viewBox="0 0 24 24" width="14" height="14" fill="none"
  * It sets the chosen values in choice order, as core does, and keeps each
  * toggle at once (spec 6.5.4).
  */
-export class MultiChoiceElement extends LitElement {
+export class MultiChoiceElement extends LocalizedElement {
   static override properties = { control: { attribute: false }, dropdownFrom: { attribute: false }, open: { state: true }, chosen: { state: true } };
 
   control?: InputControl;

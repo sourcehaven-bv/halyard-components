@@ -442,7 +442,7 @@ action.
 | `table@1` | In a toolbar form, the first `choice` input whose choice values name columns (`field` ascending, `-field` descending): the sort input. | The toolbar's sort menu, and sortable column headers. |
 | `board@1`, `timeline@1` | In a toolbar form, the first `choice` input whose non-empty choice values all come in pairs `field` and `-field`: the sort input. | The toolbar's sort menu. |
 | `table@1` | A submit form with one `text` input. | The "+ Add" row under the table, labelled with the form action. |
-| `calendar@1`, `timeline@1` | A query form with inputs named `view` and `anchor`: the period controls. | The calendar or timeline header (section 11.2). |
+| `calendar@1`, `timeline@1` | A period query form (bindings below). | The calendar or timeline header (section 11.2). |
 | `calendar@1` | A query form with one `multichoice` input. | Source toggles as chips. |
 | `thread@1` | A submit form with one `longtext` input and a `main` form action. | A composer under the messages. |
 | `board@1` | A **lane form**: a submit form with one `text` input whose first `submit` form action has `props.lane` set to the id of a lane on the page (a `group@1` that holds no group). | The lane's quick add: an input at the foot of that lane, also in a swimlane cell. |
@@ -452,6 +452,34 @@ Each change of a query form control opens the form's query at once (text
 after the user stops typing), as core 6.5.1 allows. A submit form sends
 the values of its own inputs. A lens draws a form action's outcome as the
 core client does, including `needs_input` (core 7.2).
+
+**Period controls and source toggles.** The first `open` action of a
+query form can describe its controls in `props` (core 6.1). For example,
+a calendar or timeline can use application-specific input names.
+
+```json
+{"role": "period", "bindings": {"view": "scale", "anchor": "date"}}
+```
+
+Both bindings must name distinct inputs of this form. A client reads
+and submits the actual names, here `scale` and `date`. Without the period
+role, inputs named `view` and `anchor` still identify a period form.
+A malformed explicit binding does not identify a period form.
+
+A calendar can mark a single-multichoice query form with
+`"role": "sources"`. Its action's `selection` prop is `include` when the
+values name visible sources and `exclude` when they name hidden ones.
+With neither value, the legacy input name `hide` means `exclude` and
+other names mean `include`. A chip is pressed when its source is visible.
+The submitted list always represents the actual input value.
+
+For each control, prefer the first matching form with the explicit role,
+then the first matching legacy form. Draw any remaining forms normally.
+A period step is a page `open` action to the same path that changes only
+the bound anchor to a single valid date. Preserve other query values,
+including the order of repeated values. Keep every action outside the
+period controls in the regular page toolbar. A client with two arrows
+uses the first earlier and first later date in action order.
 
 **Lane forms.** `props.lane` is a string on a core `submit` action. Core
 6.1 leaves the props of core kinds free-form, so this section defines it
@@ -1186,8 +1214,7 @@ that period and sets the page props to the values it used, so the props
 echo the query. An empty `anchor` means today. The server sends the bars
 that overlap the period. The client draws only that period and cuts bars
 at its edges. The client does not build calendar paths: the server sends
-the period controls: a page form with `view` and `anchor` inputs and an
-`open` form action (section 5.1), and page actions that open the previous
+the period controls: a period query form (section 5.1), and page actions that open the previous
 and next period. The client draws them in the calendar header.
 
 ### 11.3 Dashboard

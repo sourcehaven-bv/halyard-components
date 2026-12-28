@@ -39,8 +39,9 @@ export function registerDownload(r: Renderers): void {
       const p = it.props;
       if (!downloadable(p) || running.has(p.path)) return;
       running.add(p.path);
+      const failure = t("downloadFailed");
       it.download(p.path, fileName(p.name) || undefined)
-        .catch(() => it.notice(t("downloadFailed")))
+        .catch(() => it.notice(failure))
         .finally(() => running.delete(p.path));
     },
     { offers: downloadable },

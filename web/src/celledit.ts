@@ -1,6 +1,7 @@
+import { LocalizedElement } from "./localized";
 import { baseline, type Action } from "@sourcehaven/halyard";
 import { checkInputs, msg } from "@sourcehaven/halyard/lit";
-import { html, LitElement, nothing, type TemplateResult } from "lit";
+import { html, nothing, type TemplateResult } from "lit";
 import { live } from "lit/directives/live.js";
 import { defineOnce } from "./draw";
 import { icon } from "./ui";
@@ -26,7 +27,7 @@ export type CellMove = "up" | "down" | "left" | "right";
  * The cell shows a change that takes long or failed, and the problems of a
  * refusal. Arrow keys move to the next inline edit of the table.
  */
-export class HycCellEdit extends LitElement {
+export class HycCellEdit extends LocalizedElement {
   static override properties = {
     view: { attribute: false },
     action: { attribute: false },
@@ -130,7 +131,7 @@ export class HycCellEdit extends LitElement {
     }
     if (e.input === "number" || e.input === "date") {
       const props = baseline.decodeInputV1({ name: "value", input: e.input, min: e.min, max: e.max, step: e.step }).value;
-      const errors = checkInputs([{ block: { id: "value", type: "halyard.input@1" }, props }], () => v);
+      const errors = this.runLocalized(() => checkInputs([{ block: { id: "value", type: "halyard.input@1" }, props }], () => v));
       const err = errors["value"];
       if (err) {
         this.problems = [err];

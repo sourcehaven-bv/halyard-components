@@ -1,4 +1,5 @@
-import { html, LitElement, type PropertyValues, type TemplateResult } from "lit";
+import { LocalizedElement } from "./localized";
+import { html, type PropertyValues, type TemplateResult } from "lit";
 import { defineOnce } from "./draw";
 
 /**
@@ -8,7 +9,7 @@ import { defineOnce } from "./draw";
  * list of a thread. Light DOM, so the stylesheet applies; the element
  * itself has no box.
  */
-export class HycFollow extends LitElement {
+export class HycFollow extends LocalizedElement {
   static override properties = { kind: {}, content: { attribute: false } };
   declare kind: "log" | "thread";
   declare content: unknown;

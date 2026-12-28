@@ -1,12 +1,13 @@
+import { LocalizedElement } from "./localized";
 import { type Action, type Block, type Markup, type TreeNode } from "@sourcehaven/halyard";
 import { itemName } from "./names";
 import type { Renderers } from "@sourcehaven/halyard/lit";
-import { html, LitElement, nothing, svg, type TemplateResult } from "lit";
+import { html, nothing, svg, type TemplateResult } from "lit";
 import { repeat } from "lit/directives/repeat.js";
 import { styleMap } from "lit/directives/style-map.js";
-import { anchorOf, dayOf } from "./calendar";
-import { claimedActions, isPeriodStep } from "./claims";
-import { applyQuery, formCaption, isPeriodForm, pageForms } from "./forms";
+import { dayAt } from "./calendar";
+import { claimedActions, periodControls } from "./claims";
+import { applyQuery, formCaption, periodForm, pageForms } from "./forms";
 import { toolbarForms } from "./filters";
 import { tabbedBody } from "./tabs-view";
 import { drawBlock, splitLead } from "./draw";
@@ -90,7 +91,7 @@ function markerText(m: PlacedMarker): string {
  * DOM, so the stylesheet applies; the lens hands it the view on every
  * draw and it keeps its state while the screen redraws.
  */
-export class HycTimeline extends LitElement {
+export class HycTimeline extends LocalizedElement {
   static override properties = { view: { attribute: false }, root: { attribute: false } };
   declare view: ViewContext;
   declare root: TreeNode;
@@ -159,13 +160,14 @@ export class HycTimeline extends LitElement {
     /* The axis covers the spans, the plans and the markers (vocabulary 2). */
     const spans = rows.flatMap((r) => (r.kind === "entry" || !r.span ? [] : r.kind === "bar" && r.plan ? [r.span, r.plan] : [r.span]));
     const marks = rows.flatMap((r) => (r.kind === "bar" ? r.markers.map((m) => m.ms) : []));
+    const today = dayAt(Date.now());
     const range = spans.length
       ? (() => {
           const lo = floorDay(Math.min(...spans.map((s) => ms(s.start)), ...marks)) - DAY;
           const hi = floorDay(Math.max(...spans.map(endMs), ...marks)) + 2 * DAY;
           return { lo, days: Math.max(1, Math.round((hi - lo) / DAY)) };
         })()
-      : { lo: floorDay(Date.now()), days: 14 };
+      : { lo: ms(today), days: 14 };
     const x = (t: number): number => ((t - range.lo) / DAY) * dayW;
     const width = range.days * dayW;
     const height = rows.length * ROW;
@@ -194,32 +196,27 @@ export class HycTimeline extends LitElement {
     });
     const selected = view.selected;
     const selectedBar = rows.find((r): r is Exclude<Row, { kind: "group" }> => r.kind !== "group" && r.block.id === selected);
-    const todayX = x(floorDay(Date.now()));
+    const todayX = x(ms(today));
     const showToday = todayX >= 0 && todayX <= width;
     /* Period controls are the server's page actions, as on the calendar: same-page links step the period, the period form jumps to today. */
     const actions = view.resolver.pageActions();
     const forms = pageForms(view.resolver, view.resolver.root);
-    const period = forms.find(isPeriodForm);
-    const navs = actions.filter((a) => isPeriodStep(a, view.page, forms));
-    const here = anchorOf(view.page.path);
-    const prev = navs.find((a) => anchorOf(a.to!) && anchorOf(a.to!) < here) ?? (here ? null : (navs[0] ?? null));
-    const next = navs.find((a) => a !== prev && anchorOf(a.to!) > here) ?? (here ? null : (navs.find((a) => a !== prev) ?? null));
-    const modeIn = period?.fields.find((i) => i.name === "view");
-    const mode = new URLSearchParams(view.page.path.split("?")[1] ?? "").get("view") ?? String(modeIn?.value ?? "");
+    const { period, fields, prev, next, here, mode } = periodControls(view.page, forms, actions);
+    const modeIn = fields?.view;
     const go = (viewName: string, a: string): void => {
-      if (period) applyQuery(view, period, { view: viewName, anchor: a });
+      if (period && fields) applyQuery(view, period, { [fields.view.name]: viewName, [fields.anchor.name]: a });
     };
     const periodTools =
       prev || next || period
         ? html`<div class="hy-tl-period" role="group" aria-label=${t("period")}>
             ${period ? html`<span class="hy-visually-hidden">${formCaption(period)}</span>` : nothing}
             <button type="button" class="hy-icon-button" aria-label=${t("previous")} ?disabled=${!prev} @click=${() => prev && view.run(prev)}>${icon("chevron-left")}</button>
-            ${period ? html`<button type="button" class="hy-act hy-act--small" @click=${() => go(mode, dayOf(new Date()))}>${t("today")}</button>` : nothing}
+            ${period ? html`<button type="button" class="hy-act hy-act--small" @click=${() => go(mode, today)}>${t("today")}</button>` : nothing}
             <button type="button" class="hy-icon-button" aria-label=${msg("next")} ?disabled=${!next} @click=${() => next && view.run(next)}>${icon("chevron-right")}</button>
             ${modeIn?.choices.length
               ? html`<div class="hy-segmented" role="group" aria-label=${t("scale")}>
                   ${modeIn.choices.map(
-                    (c) => html`<button type="button" aria-pressed=${c.value === mode ? "true" : "false"} @click=${() => c.value !== mode && go(c.value, here || dayOf(new Date()))}>${c.label}</button>`,
+                    (c) => html`<button type="button" aria-pressed=${c.value === mode ? "true" : "false"} @click=${() => c.value !== mode && go(c.value, here || today)}>${c.label}</button>`,
                   )}
                 </div>`
               : nothing}
@@ -379,7 +376,8 @@ export function registerTimeline(r: Renderers): void {
     (it) => {
       const view = viewOf(it.host);
       const { root: body, lead } = splitLead(view, it.root);
-      const { root, head } = toolbarForms(view, body, isPeriodForm);
+      const period = periodForm(pageForms(view.resolver, view.resolver.root));
+      const { root, head } = toolbarForms(view, body, f => f.id === period?.id);
       return lensFrame(view, T.timeline, html`${tabbedBody(view, root, (node) => html`${lead}${head}<hyc-timeline .view=${view} .root=${node}></hyc-timeline>`)}`);
     },
     { check: (page) => checkLens(page) === CHECK_OK, claims: (page) => claimedActions(T.timeline, page) },

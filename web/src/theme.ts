@@ -1,4 +1,5 @@
-import { html, LitElement, type TemplateResult } from "lit";
+import { LocalizedElement } from "./localized";
+import { html, type TemplateResult } from "lit";
 import { t as text, type TextId } from "./i18n";
 
 /** The theme choices of the theme switch. */
@@ -41,7 +42,7 @@ const LABELS: Record<Theme, TextId> = { system: "themeSystem", light: "themeLigh
  * choice when it connects. Put it in the sidebar with `<halyard-app>`'s
  * `footer`: `app.footer = () => html\`<hyc-theme-switch></hyc-theme-switch>\``.
  */
-export class ThemeSwitchElement extends LitElement {
+export class ThemeSwitchElement extends LocalizedElement {
   private theme: Theme = storedTheme();
 
   protected override createRenderRoot(): HTMLElement {

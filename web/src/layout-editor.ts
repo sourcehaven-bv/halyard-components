@@ -1,5 +1,6 @@
+import { LocalizedElement } from "./localized";
 import type { InputControl, InputRenderer } from "@sourcehaven/halyard/lit";
-import { html, LitElement, nothing, type PropertyValues } from "lit";
+import { html, nothing, type PropertyValues } from "lit";
 import { repeat } from "lit/directives/repeat.js";
 import { styleMap } from "lit/directives/style-map.js";
 import { CLASSES, isCount, resolveClass, type SizeClass } from "./layout";
@@ -32,7 +33,7 @@ export function parseLayout(text: string, ids: Set<string>): Cell[] | null {
 }
 
 /** One group per control. It previews the same inheritance as grid and area. */
-class LayoutEditor extends LitElement {
+class LayoutEditor extends LocalizedElement {
   static override properties = { control: { attribute: false }, size: { state: true }, cells: { state: true } };
   declare control: InputControl;
   private size: SizeClass = "wide";

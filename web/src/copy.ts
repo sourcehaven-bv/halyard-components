@@ -94,7 +94,10 @@ export function registerCopy(r: Renderers): void {
     v.decodeCopyV1,
     (it) => {
       const s = copied(it.props, it);
-      if (s !== null) void write(s).then((ok) => it.notice(ok ? copiedNotice(s) : notCopied(s)));
+      if (s === null) return;
+      const success = copiedNotice(s);
+      const failure = notCopied(s);
+      void write(s).then((ok) => it.notice(ok ? success : failure));
     },
     { offers: (p, client) => copied(p, client) !== null },
   );

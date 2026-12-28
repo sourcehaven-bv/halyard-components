@@ -1,7 +1,8 @@
+import { LocalizedElement } from "./localized";
 import { validPath, type Block, type Markup, type TreeNode } from "@sourcehaven/halyard";
 import { itemName, labelOf } from "./names";
 import type { Renderers } from "@sourcehaven/halyard/lit";
-import { html, LitElement, nothing, type TemplateResult } from "lit";
+import { html, nothing, type TemplateResult } from "lit";
 import { repeat } from "lit/directives/repeat.js";
 import { claimedActions } from "./claims";
 import { tabbedBody } from "./tabs-view";
@@ -363,7 +364,7 @@ function switchBlock(view: ViewContext, block: Block, p: PlacesV1): TemplateResu
  * again. It measures after Lit updates, before the browser paints, so the
  * switch does not flicker. Light DOM.
  */
-export class HycMenubar extends LitElement {
+export class HycMenubar extends LocalizedElement {
   static override properties = {
     sig: { attribute: false },
     bar: { attribute: false },
@@ -448,7 +449,7 @@ export class HycMenubar extends LitElement {
 defineOnce("hyc-menubar", HycMenubar);
 
 /** `<hyc-switch>`: the switch picker, which keeps its open state across redraws. Light DOM. */
-export class HycSwitch extends LitElement {
+export class HycSwitch extends LocalizedElement {
   static override properties = {
     blockId: { attribute: false },
     label: { attribute: false },

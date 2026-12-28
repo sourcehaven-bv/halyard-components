@@ -1,10 +1,11 @@
 import type { Action, Block, Page } from "@sourcehaven/halyard";
-import { html, LitElement, nothing, type TemplateResult } from "lit";
+import { html, nothing, type TemplateResult } from "lit";
 import { live } from "lit/directives/live.js";
 import { defineOnce } from "./draw";
 import { itemName } from "./names";
 import type { ViewContext } from "./view";
 import { blockProps, T } from "./vocab";
+import { LocalizedElement } from "./localized";
 
 /** A record's check box: the action it sends and its state (vocabulary 5.6). */
 export interface RecordCheck {
@@ -46,7 +47,7 @@ export function checkBox(view: ViewContext, block: Block, check: RecordCheck | n
  * until the next page. When the record leaves the list, focus moves to the
  * next box, else to the one before.
  */
-export class HycCheck extends LitElement {
+export class HycCheck extends LocalizedElement {
   static override properties = {
     view: { attribute: false },
     action: { attribute: false },

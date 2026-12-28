@@ -91,8 +91,8 @@ struct CalendarLens: View {
 
     private func header(_ anchor: Date, _ cal: Calendar) -> some View {
         // The same links the lens claims, so the toolbar does not draw them too.
-        let nav = calendarSteps(item.pageActions, item.page)
         let forms = item.pageFormList()
+        let nav = calendarSteps(item.pageActions, item.page, forms)
         let period = forms.contains(where: isPeriodForm) ? PeriodControls(page: item.page, forms: forms, pageActions: item.pageActions) : nil
         let title = Text(anchor, format: inZone(item.props.view == .month ? .dateTime.month(.wide).year() : .dateTime.day().month(.wide).year(), cal))
             .font(.title3.weight(.semibold))

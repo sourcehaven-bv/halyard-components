@@ -1,6 +1,6 @@
 import type { Block, TreeNode } from "@sourcehaven/halyard";
 import { plainClick, type Host, type Renderers } from "@sourcehaven/halyard/lit";
-import { html, LitElement, nothing, type PropertyValues, type TemplateResult } from "lit";
+import { html, nothing, type PropertyValues, type TemplateResult } from "lit";
 import { repeat } from "lit/directives/repeat.js";
 import { actionCheck, checkBox, checkOf } from "./check";
 import { claimedActions } from "./claims";
@@ -16,6 +16,7 @@ import { tabbedBody } from "./tabs-view";
 import { actionBar, closeOnClick, decorBox, icon, fieldControls, lensFrame, thumbnail, toneMark } from "./ui";
 import { firstNavigation, viewOf, type ViewContext } from "./view";
 import { blockPeriod, blockProps, CHECK_OK, checkLens, decodeAgendaV1, decorIcon, isKind, isPageForm, lookOf, markupProps, T } from "./vocab";
+import { LocalizedElement } from "./localized";
 
 /** The start time of a record, or "" when it has no span or only days. */
 function startTime(b: Block): string {
@@ -116,7 +117,7 @@ function part(view: ViewContext, n: TreeNode, slots: Slots, above = ""): Templat
 }
 
 /** The column of an agenda. An element of its own, so its rows can move to their new places. */
-export class HycAgenda extends LitElement {
+export class HycAgenda extends LocalizedElement {
   static override properties = { view: { attribute: false }, root: { attribute: false } };
   declare view: ViewContext;
   declare root: TreeNode;
