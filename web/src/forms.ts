@@ -57,10 +57,31 @@ export function pageForms(r: Resolver, root: TreeNode): PageForm[] {
 /** The input types the toolbar draws. A query form with any other input is drawn by the core client. */
 const TOOLBAR_INPUTS: ReadonlySet<string> = new Set(["text", "choice", "multichoice", "date", "number", "boolean"]);
 
-/** Reports whether f is the period control of a calendar or timeline: a query form with `view` and `anchor` inputs. */
+/** Resolve vocabulary 5.1 bindings once for both reading and submitting. */
+export function periodBindings(f: PageForm) {
+  if (!f.query) return null;
+  const props = f.query.props;
+  const explicit = props?.["role"] === "period";
+  const bindings = props?.["bindings"];
+  if (explicit && (!bindings || typeof bindings !== "object" || Array.isArray(bindings))) return null;
+  const names = explicit ? bindings as Record<string, unknown> : { view: "view", anchor: "anchor" };
+  const view = f.fields.find(i => i.name === names["view"]);
+  const anchor = f.fields.find(i => i.name === names["anchor"]);
+  return view && anchor && view !== anchor ? { view, anchor } : null;
+}
+
 export function isPeriodForm(f: PageForm): boolean {
-  const names = new Set(f.fields.map((i) => i.name));
-  return !!f.query && names.has("view") && names.has("anchor");
+  return periodBindings(f) !== null;
+}
+
+export function periodForm(forms: readonly PageForm[]) {
+  const candidates = forms.filter(isPeriodForm);
+  return candidates.find(f => f.query?.props?.["role"] === "period") ?? candidates[0];
+}
+
+export function calendarForms(forms: readonly PageForm[]) {
+  const sources = forms.filter(isSourceForm);
+  return { period: periodForm(forms), sources: sources.find(f => f.query?.props?.["role"] === "sources") ?? sources[0] };
 }
 
 /** Reports whether f is a query form the toolbar draws (table, board, timeline): not a period form, and only inputs it knows. */

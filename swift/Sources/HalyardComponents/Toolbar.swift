@@ -36,10 +36,30 @@ func pageForms(_ page: Page, _ root: TreeNode) -> [PageForm] {
 /// The input types a toolbar draws.
 private let toolbarInputs: Set<String> = ["text", "choice", "multichoice", "date", "number", "boolean"]
 
-/// Whether f is the period controls of a calendar or timeline: a query form with `view` and `anchor` inputs.
-func isPeriodForm(_ f: PageForm) -> Bool {
-    let names = Set(f.inputs.map(\.name))
-    return f.query != nil && names.contains("view") && names.contains("anchor")
+/// The names used to read and submit a period form (vocabulary 5.1).
+private struct PeriodNames {
+    var view = "view"
+    var anchor = "anchor"
+}
+
+private func periodNames(_ f: PageForm) -> PeriodNames? {
+    guard let query = f.query else { return nil }
+    var names = PeriodNames()
+    if query.props?["role"] == .string("period") {
+        guard let bindings = query.props?["bindings"]?.objectValue,
+              let view = bindings["view"]?.stringValue, let anchor = bindings["anchor"]?.stringValue,
+              view != anchor else { return nil }
+        names = PeriodNames(view: view, anchor: anchor)
+    }
+    let inputs = Set(f.inputs.map(\.name))
+    return inputs.contains(names.view) && inputs.contains(names.anchor) ? names : nil
+}
+
+func isPeriodForm(_ f: PageForm) -> Bool { periodNames(f) != nil }
+
+private func periodForm(_ forms: [PageForm]) -> PageForm? {
+    let candidates = forms.filter(isPeriodForm)
+    return candidates.first { $0.query?.props?["role"] == .string("period") } ?? candidates.first
 }
 
 /// Whether f is a toolbar form: a query form, not the period controls, with only inputs a toolbar draws.
@@ -51,7 +71,8 @@ func isToolbarForm(_ f: PageForm) -> Bool {
 /// period the period controls (timeline). Other page forms, such as a
 /// table's quick add, are drawn above the lens.
 func claimedForms(_ forms: [PageForm], period: Bool) -> Set<ID> {
-    Set(forms.filter { isToolbarForm($0) || (period && isPeriodForm($0)) }.map(\.id))
+    let selected = period ? periodForm(forms)?.id : nil
+    return Set(forms.filter { isToolbarForm($0) || $0.id == selected }.map(\.id))
 }
 
 /// One input of a toolbar form with the form's query action.
@@ -147,28 +168,19 @@ func pathOnly(_ path: String) -> String {
 
 /// The values of query param name in path, in order.
 private func queryParam(_ path: String, _ name: String) -> [String] {
-    parseQuery(String(path.prefix { $0 != "#" })).filter { $0.name == name }.map(\.value)
+    parseQuery(path).filter { $0.name == name }.map(\.value)
 }
 
-/// The `anchor` query param of path, or "".
-func anchorOf(_ path: String) -> String { queryParam(path, "anchor").first ?? "" }
-
-/// Whether a only reopens the page's own path with another query, such as previous and next period.
-func isSamePageNav(_ a: Action, _ page: Page) -> Bool {
-    guard a.kind != "submit", let to = a.to, !to.isEmpty, !to.contains("{") else { return false }
-    return pathOnly(to) == pathOnly(page.path) && to != page.path
-}
-
-/// Whether a is a period step of a timeline: a same-page link whose target
-/// carries an `anchor` query param, or, when the page has a period form, one
-/// that changes only `anchor` and `view`.
+/// A step changes the bound date and preserves every other query value.
 func isPeriodStep(_ a: Action, _ page: Page, _ forms: [PageForm]) -> Bool {
-    guard isSamePageNav(a, page), let to = a.to else { return false }
-    if !queryParam(to, "anchor").isEmpty { return true }
-    guard forms.contains(where: isPeriodForm) else { return false }
+    guard a.kind == "open", a.form == nil, a.region == nil, let to = a.to,
+          !to.contains("{"), pathOnly(to) == pathOnly(page.path) else { return false }
+    let key = periodForm(forms).flatMap(periodNames)?.anchor ?? "anchor"
+    let dates = queryParam(to, key)
+    guard dates.count == 1, dates[0].count == 10, strictInstant(dates[0]) != nil,
+          dates != queryParam(page.path, key) else { return false }
     let names = Set(parseQuery(to).map(\.name) + parseQuery(page.path).map(\.name))
-    let changed = names.filter { queryParam(to, $0) != queryParam(page.path, $0) }
-    return !changed.isEmpty && changed.allSatisfy { $0 == "anchor" || $0 == "view" }
+    return names.allSatisfy { $0 == key || queryParam(to, $0) == queryParam(page.path, $0) }
 }
 
 /// The period controls of a timeline: the previous and next period page
@@ -182,32 +194,34 @@ struct PeriodControls {
     let modes: [Baseline.Choice]
     /// The page query's anchor, "" for today.
     let here: String
+    private let names: PeriodNames
 
     init?(page: Page, forms: [PageForm], pageActions: [Action]) {
-        form = forms.first(where: isPeriodForm)
+        let selected = periodForm(forms)
+        form = selected
+        let keys = selected.flatMap(periodNames) ?? PeriodNames()
+        names = keys
         let steps = pageActions.filter { $0.scope.level == "page" && isPeriodStep($0, page, forms) }
-        let here = anchorOf(page.path)
+        let here = queryParam(page.path, keys.anchor).first ?? selected?.inputs.first { $0.name == keys.anchor }?.initial.stringValue ?? ""
         self.here = here
-        let prev = steps.first { a in let x = anchorOf(a.to ?? ""); return !x.isEmpty && x < here }
-            ?? (here.isEmpty ? steps.first : nil)
-        previous = prev
-        next = steps.first { a in a.id != prev?.id && anchorOf(a.to ?? "") > here }
-            ?? (here.isEmpty ? steps.first { $0.id != prev?.id } : nil)
-        let modeInput = form?.inputs.first { $0.name == "view" }
-        mode = queryParam(page.path, "view").first ?? modeInput?.initial.stringValue ?? ""
+        let current = here.isEmpty ? isoDay(ComponentsClock.now()) : here
+        previous = steps.first { (queryParam($0.to ?? "", keys.anchor).first ?? "") < current }
+        next = steps.first { (queryParam($0.to ?? "", keys.anchor).first ?? "") > current }
+        let modeInput = selected?.inputs.first { $0.name == keys.view }
+        mode = queryParam(page.path, keys.view).first ?? modeInput?.initial.stringValue ?? ""
         modes = modeInput?.props.choices ?? []
         if form == nil, previous == nil, next == nil { return nil }
     }
 
     /// Opens today in the shown view.
-    func today(_ now: Date) -> QueryRequest? { go(mode, isoDay(now)) }
+    func today(_ now: Date, calendar: Calendar = .current) -> QueryRequest? { go(mode, isoDay(now, calendar: calendar)) }
 
     /// Opens view m at the shown anchor, or today.
-    func view(_ m: String, now: Date) -> QueryRequest? { go(m, here.isEmpty ? isoDay(now) : here) }
+    func view(_ m: String, now: Date, calendar: Calendar = .current) -> QueryRequest? { go(m, here.isEmpty ? isoDay(now, calendar: calendar) : here) }
 
     private func go(_ m: String, _ anchor: String) -> QueryRequest? {
         guard let form, let a = form.query else { return nil }
-        return QueryRequest(action: a, form: form.id, values: ["view": .string(m), "anchor": .string(anchor)])
+        return QueryRequest(action: a, form: form.id, values: [names.view: .string(m), names.anchor: .string(anchor)])
     }
 }
 
@@ -632,6 +646,7 @@ struct FilterEditor: View {
 
 /// The period controls: previous, today, next, and the view picker.
 struct PeriodButtons<P>: View {
+    @Environment(\.timeZone) private var timeZone
     @Environment(\.halyardStrings) private var strings
     let item: LensItem<P>
     let period: PeriodControls
@@ -642,7 +657,7 @@ struct PeriodButtons<P>: View {
         }
         .disabled(period.previous == nil)
         if period.form != nil {
-            Button(strings(.today)) { item.run(period.today(ComponentsClock.now())) }
+            Button(strings(.today)) { item.run(period.today(ComponentsClock.now(), calendar: zoneCalendar(timeZone))) }
         }
         Button { if let a = period.next { item.perform(a) } } label: {
             Label(strings(.next), systemImage: "chevron.right")
@@ -650,7 +665,7 @@ struct PeriodButtons<P>: View {
         .disabled(period.next == nil)
         if !period.modes.isEmpty {
             Picker(selection: Binding(get: { period.mode }, set: { m in
-                if m != period.mode { item.run(period.view(m, now: ComponentsClock.now())) }
+                if m != period.mode { item.run(period.view(m, now: ComponentsClock.now(), calendar: zoneCalendar(timeZone))) }
             })) {
                 ForEach(Array(period.modes.enumerated()), id: \.offset) { _, c in Text(verbatim: c.label).tag(c.value) }
             } label: {

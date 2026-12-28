@@ -1,5 +1,6 @@
+import { LocalizedElement } from "./localized";
 import type { InputControl, InputRenderer } from "@sourcehaven/halyard/lit";
-import { html, LitElement, nothing, type TemplateResult } from "lit";
+import { html, nothing, type TemplateResult } from "lit";
 import { t } from "./i18n";
 import { decodeVerdictV1, T, type Mark } from "./vocab";
 
@@ -51,7 +52,7 @@ function verdictView(v: Verdict | undefined): TemplateResult | typeof nothing {
  * A read-only input is a list with the chosen value marked. verdict@1 on
  * the input marks choices as right or wrong (vocabulary 8.3).
  */
-export class RadioElement extends LitElement {
+export class RadioElement extends LocalizedElement {
   static override properties = { control: { attribute: false } };
 
   control?: InputControl;

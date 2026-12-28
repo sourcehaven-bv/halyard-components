@@ -1,15 +1,16 @@
+import { LocalizedElement } from "./localized";
 import { tabbedBody } from "./tabs-view";
 import { type Action, type Block } from "@sourcehaven/halyard";
 import { itemName } from "./names";
 import { splitLead } from "./draw";
 import { plainClick, type Renderers } from "@sourcehaven/halyard/lit";
-import { html, LitElement, nothing, type TemplateResult } from "lit";
+import { html, nothing, type TemplateResult } from "lit";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { live } from "lit/directives/live.js";
 import { styleMap } from "lit/directives/style-map.js";
-import { addDays, anchorOf, covers, dayAt, daysBetween, instantAt, minutesAt, parseDay, periodLabel, shiftIso, stepAnchor, timeLabel, toEvent, viewDays, type CalEvent, type Day } from "./calendar";
-import { claimedActions, isSamePageNav } from "./claims";
-import { applyQuery, formCaption, isPeriodForm, isSourceForm, pageForms, splitForms } from "./forms";
+import { addDays, covers, dayAt, daysBetween, instantAt, minutesAt, parseDay, periodLabel, shiftIso, stepAnchor, timeLabel, toEvent, viewDays, type CalEvent, type Day } from "./calendar";
+import { claimedActions, periodControls } from "./claims";
+import { applyQuery, formCaption, calendarForms, pageForms, splitForms } from "./forms";
 import { colorClass, fieldText } from "./format";
 import { initialValue } from "./lensparts";
 import { fieldValue, icon, lensFrame, toneMark } from "./ui";
@@ -65,7 +66,7 @@ const dayNum = (d: Day): number => parseDay(d)!.getDate();
  * and the event being dragged with the cell under it. Light DOM, so the
  * stylesheet applies; the lens hands it the view on every draw.
  */
-export class HycCalendar extends LitElement {
+export class HycCalendar extends LocalizedElement {
   static override properties = { view: { attribute: false }, blocks: { attribute: false } };
   declare blocks: readonly Block[];
   declare view: ViewContext;
@@ -123,6 +124,10 @@ export class HycCalendar extends LitElement {
 
   /** Drops the dragged event on day d, at minutes past midnight in the time grid; fills start and end. */
   private dropOn(e: DragEvent, d: Day, minutes?: number): void {
+    this.runLocalized(() => this.reschedule(e, d, minutes));
+  }
+
+  private reschedule(e: DragEvent, d: Day, minutes?: number): void {
     const g = this.dragging;
     this.dragging = null;
     this.over = "";
@@ -158,33 +163,31 @@ export class HycCalendar extends LitElement {
     const label = periodLabel(mode, anchor);
     const actions = view.resolver.pageActions();
     const forms = pageForms(view.resolver, view.resolver.root);
-    const period = forms.find(isPeriodForm);
-    const navs = actions.filter((a) => isSamePageNav(a, view.page));
-    const prev = navs.find((a) => anchorOf(a.to!) && anchorOf(a.to!) < anchor) ?? null;
-    const next = navs.find((a) => anchorOf(a.to!) > anchor) ?? null;
-    const views = period?.fields.find((i) => i.name === "view")?.choices ?? [];
-    const searchInput = period?.fields.find((i) => i.type === "text") ?? null;
-    const sources = forms.find(isSourceForm) ?? null;
+    const { period, fields, prev, next } = periodControls(view.page, forms, actions);
+    const views = fields?.view.choices ?? [];
+    const searchInput = period?.fields.find(i => i.type === "text" && i !== fields?.view && i !== fields?.anchor) ?? null;
+    const { sources } = calendarForms(forms);
     const items = itemsOf(this.blocks);
     const selected = view.selected;
 
     /* The period form opens its query path: the same page with another query updates in place. */
     const go = (viewName: string, a: Day): void => {
-      if (!period) return;
+      if (!period || !fields) return;
       // What the user typed in the search box goes with the new period.
       const typed = this.typing.claim("q");
-      applyQuery(view, period, { ...(searchInput && "" in typed ? { [searchInput.name]: typed[""] } : {}), view: viewName, anchor: a });
+      applyQuery(view, period, { ...(searchInput && "" in typed ? { [searchInput.name]: typed[""] } : {}), [fields.view.name]: viewName, [fields.anchor.name]: a });
     };
     const search = (e: Event): void => {
       this.typing.input("q", (e.target as HTMLInputElement).value, (text) => {
         if (period && searchInput) applyQuery(view, period, { [searchInput.name]: text });
       });
     };
-    // Source toggles: one chip per choice. An input named "hide" lists the hidden sources, so a chip is on when its source is not in it.
+    // A pressed chip always represents a visible source.
     const sourceChips = (): TemplateResult | typeof nothing => {
       const input = sources?.fields[0];
       if (!sources || !input) return nothing;
-      const hides = input.name === "hide";
+      const selection = sources.query?.props?.["selection"];
+      const hides = selection === "exclude" || (selection !== "include" && input.name === "hide");
       const set = new Set(initialValue(input) as string[]);
       // A source without a swatch from the server takes slot i + 1 (slot 0 past the 12th).
       const sent = choiceColors(sources.query!.props, input.name);
@@ -367,13 +370,8 @@ if (!customElements.get("hyc-calendar")) customElements.define("hyc-calendar", H
 
 /**
  * Registers the `halyard-components.calendar@1` lens (vocabulary 11.2): a month, week or day
- * grid of the page's bars. The period controls are the server's page
- * actions: the query form with `view` and `anchor` drives Today and the
- * view switch, and the navigation actions to this page with another
- * anchor are Previous and Next. A text input of the period form is the
- * search box. A query form with one multichoice input is the sources,
- * drawn as coloured toggle chips; when the input is named `hide`, its
- * value lists the hidden sources. A bar with a `drag` action moves by
+ * grid of the page's bars. Period controls and source chips use the
+ * form bindings in vocabulary 5.1. A bar with a `drag` action moves by
  * dragging it to another day, or in week and day view to another time;
  * the drop fills `start` and `end`.
  */
@@ -384,7 +382,8 @@ export function registerCalendar(r: Renderers): void {
     (it) => {
       const view = viewOf(it.host);
       const { root: body, lead } = splitLead(view, it.root);
-      const { root, forms } = splitForms(view, body, (f) => isPeriodForm(f) || isSourceForm(f));
+      const { period, sources } = calendarForms(pageForms(view.resolver, view.resolver.root));
+      const { root, forms } = splitForms(view, body, f => f.id === period?.id || f.id === sources?.id);
       const content = tabbedBody(view, root, (node) => {
         // Calendar children are flat. Baseline entries have no date to place on the grid.
         const events = node.children.flatMap((n) => n.block?.type === T.record ? [n.block] : []);

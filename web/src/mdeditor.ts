@@ -1,3 +1,4 @@
+import { LocalizedElement } from "./localized";
 /*
  * The Markdown editor for `longtext` inputs with `format: markdown`,
  * registered through the core input hook (core 6.5), and for the thread
@@ -7,7 +8,7 @@
  */
 import type { SuggestChoice, SuggestQuery } from "@sourcehaven/halyard";
 import { msg, type InputControl, type InputRenderer, type Renderers } from "@sourcehaven/halyard/lit";
-import { html, LitElement, nothing, type TemplateResult } from "lit";
+import { html, nothing, type TemplateResult } from "lit";
 import { live } from "lit/directives/live.js";
 import { ref } from "lit/directives/ref.js";
 import { t } from "./i18n";
@@ -62,7 +63,7 @@ export type MdControl = Pick<InputControl, "id" | "labelId" | "part" | "value" |
  * from the text it last set, so the caret and undo history survive a
  * redraw.
  */
-export class HycMdEditor extends LitElement {
+export class HycMdEditor extends LocalizedElement {
   static override properties = { control: { attribute: false }, toolbar: { type: Boolean }, placeholder: { attribute: false } };
   declare control: MdControl | null;
   /** Example text shown while the editor is empty; never a value (core 6.5). */

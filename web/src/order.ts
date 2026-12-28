@@ -1,5 +1,6 @@
+import { LocalizedElement } from "./localized";
 import type { InputControl, InputRenderer } from "@sourcehaven/halyard/lit";
-import { html, LitElement, nothing, type PropertyValues, type TemplateResult } from "lit";
+import { html, nothing, type PropertyValues, type TemplateResult } from "lit";
 import { t } from "./i18n";
 
 /** The app input type that puts choices in an order (vocabulary 18). */
@@ -28,7 +29,7 @@ export function parseOrder(value: string, choices: readonly string[]): string[] 
  * (core 6.5.4). Focus stays on the same list where it can, so a keyboard
  * user can place the choices one after another.
  */
-export class OrderElement extends LitElement {
+export class OrderElement extends LocalizedElement {
   static override properties = { control: { attribute: false }, placed: { state: true } };
 
   control?: InputControl;

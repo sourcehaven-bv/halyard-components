@@ -1,72 +1,51 @@
-import { Resolver, type Action, type Page } from "@sourcehaven/halyard";
-import { isPeriodForm, isToolbarForm, pageForms, type FormField, type PageForm } from "./forms";
+import { parseQuery, Resolver, type Action, type Page } from "@sourcehaven/halyard";
+import { periodBindings, periodForm, isToolbarForm, pageForms, type FormField, type PageForm } from "./forms";
 import { pathOnly } from "./paths";
+import { dayAt, parseDay } from "./calendar";
 import { T } from "./vocab";
 
-/** Reports whether a only reopens the page's own path with another query, such as previous and next period. */
-export function isSamePageNav(a: Action, page: Page): boolean {
-  return a.kind !== "submit" && !!a.to && !a.to.includes("{") && pathOnly(a.to) === pathOnly(page.path) && a.to !== page.path;
-}
-
-/** The page forms of a valid page, for claims, which get only the page. */
 export function formsOf(page: Page): PageForm[] {
   const r = new Resolver(page);
   return pageForms(r, r.root);
 }
 
-/** The query params a period step may change. */
-const PERIOD_PARAMS: ReadonlySet<string> = new Set(["anchor", "view"]);
-
-function queryOf(path: string): URLSearchParams {
-  const i = path.indexOf("?");
-  return new URLSearchParams(i < 0 ? "" : path.slice(i + 1).split("#")[0]);
-}
-
-/** Returns the names of the query params whose values differ between a and b. */
-function changedParams(a: URLSearchParams, b: URLSearchParams): Set<string> {
-  const out = new Set<string>();
-  for (const k of new Set([...a.keys(), ...b.keys()])) {
-    const x = a.getAll(k);
-    const y = b.getAll(k);
-    if (x.length !== y.length || x.some((v, i) => v !== y[i])) out.add(k);
+/** Only remove the two actions actually used by the period buttons. */
+export function periodControls(page: Page, forms: readonly PageForm[], actions: readonly Action[]) {
+  const period = periodForm(forms);
+  const fields = period && periodBindings(period);
+  const anchor = fields?.anchor.name ?? "anchor";
+  const view = fields?.view.name ?? "view";
+  const query = new URLSearchParams(parseQuery(page.path));
+  const here = query.get(anchor) || String(fields?.anchor.value ?? "");
+  const mode = query.get(view) ?? String(fields?.view.value ?? "");
+  const shown = page.lens === T.calendar ? page.props?.["anchor"] : here;
+  const current = typeof shown === "string" && parseDay(shown) ? shown : dayAt(Date.now());
+  let prev: Action | undefined;
+  let next: Action | undefined;
+  for (const a of actions) {
+    if (a.kind !== "open" || a.form || a.region || !a.to || a.to.includes("{") || pathOnly(a.to) !== pathOnly(page.path)) continue;
+    const target = new URLSearchParams(parseQuery(a.to));
+    const date = target.get(anchor);
+    if (!date || !parseDay(date) || target.getAll(anchor).length !== 1) continue;
+    const keys = new Set([...target.keys(), ...query.keys()]);
+    keys.delete(anchor);
+    if ([...keys].some(k => {
+      const x = query.getAll(k), y = target.getAll(k);
+      return x.length !== y.length || x.some((v, i) => v !== y[i]);
+    })) continue;
+    if (date < current) prev ??= a;
+    if (date > current) next ??= a;
   }
-  return out;
+  return { period, fields, here, mode, prev, next };
 }
 
-/**
- * Reports whether a is a period step of a timeline or calendar: a same-page
- * link whose target carries an `anchor` query param, or, when the page has a
- * period form (forms), one that changes only `anchor` and `view`. Other
- * same-page links, such as a drilled gantt's "All work", stay in the header.
- */
-export function isPeriodStep(a: Action, page: Page, forms: readonly PageForm[] = formsOf(page)): boolean {
-  if (!isSamePageNav(a, page)) return false;
-  const to = queryOf(a.to!);
-  if (to.has("anchor")) return true;
-  if (!forms.some(isPeriodForm)) return false;
-  const changed = changedParams(queryOf(page.path), to);
-  return changed.size > 0 && [...changed].every((k) => PERIOD_PARAMS.has(k));
-}
-
-/**
- * Returns the ids of the page actions the lens draws itself, so the page
- * header leaves them out: the calendar's and timeline's period steps and
- * every page action of a menu. Page forms are not page actions; a lens
- * draws or leaves them through {@link splitForms}.
- */
 export function claimedActions(lens: string, page: Page): Set<string> {
-  const acts = (page.actions ?? []).filter((a) => a.scope.level === "page");
-  switch (lens) {
-    case T.calendar:
-      return new Set(acts.filter((a) => isSamePageNav(a, page)).map((a) => a.id));
-    case T.timeline: {
-      const forms = formsOf(page);
-      return new Set(acts.filter((a) => isPeriodStep(a, page, forms)).map((a) => a.id));
-    }
-    case T.nav:
-      return new Set(acts.map((a) => a.id));
+  if (lens === T.calendar || lens === T.timeline) {
+    const r = new Resolver(page);
+    const { prev, next } = periodControls(page, pageForms(r, r.root), r.pageActions());
+    return new Set([prev, next].flatMap(a => a ? [a.id] : []));
   }
-  return new Set();
+  return new Set(lens === T.nav ? (page.actions ?? []).filter(a => a.scope.level === "page").map(a => a.id) : []);
 }
 
 /** A toolbar input that sorts a list: its choices are fields, `-` first for descending. */

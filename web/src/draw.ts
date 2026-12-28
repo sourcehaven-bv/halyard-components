@@ -1,6 +1,7 @@
+import { LocalizedElement } from "./localized";
 import { type Block } from "@sourcehaven/halyard";
 import type { View } from "@sourcehaven/halyard/lit";
-import { html, LitElement, nothing } from "lit";
+import { html, nothing } from "lit";
 import { decorations } from "./decor";
 import { blockCard, CARD_TYPES, decorBox, unsupportedBlock, type CardOptions } from "./ui";
 import type { Part, ViewContext } from "./view";
@@ -34,7 +35,7 @@ export function defineOnce(name: string, ctor: CustomElementConstructor): void {
  * that Lit keeps in place. `draw` is set on every redraw; the element
  * draws it with itself as the state. Subclasses add the state fields.
  */
-export class StateElement extends LitElement {
+export class StateElement extends LocalizedElement {
   private fn: ((el: never) => Part) | null = null;
 
   /** The view of the element, given the element itself. */
