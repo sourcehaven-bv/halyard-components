@@ -5,17 +5,23 @@ import (
 	"encoding/json"
 	"net/http"
 	"strings"
+	"time"
 
 	halyard "github.com/sourcehaven-bv/halyard/go"
 	"github.com/sourcehaven-bv/halyard/go/domain/manifest"
 	"github.com/sourcehaven-bv/halyard/go/server"
 
 	"github.com/sourcehaven-bv/halyard-components/go/demo"
+	"github.com/sourcehaven-bv/halyard-components/go/keel"
 	"github.com/sourcehaven-bv/halyard-components/go/vocab"
 )
 
 // demoSeed fixes the demo's chaos generator. Its pages do not depend on it.
 const demoSeed = 7
+
+// keelNow is the clock of Keel, on the day of HALYARD_NOW
+// in the shoot scripts.
+var keelNow = time.Date(2026, 12, 4, 9, 41, 0, 0, time.UTC)
 
 // newHandler serves the demo at /demo, the passing fixtures together at
 // /fixtures, the gallery app at /widgets, every story at /story/<name>
@@ -32,6 +38,13 @@ func newHandler(stories []Story) (http.Handler, error) {
 		return nil, err
 	}
 	mux.Handle("/demo/", http.StripPrefix("/demo", dh))
+
+	// The clock is fixed, so the screenshots do not change by the day.
+	ch, err := keel.Handler(keel.New(func() time.Time { return keelNow }))
+	if err != nil {
+		return nil, err
+	}
+	mux.Handle("/keel/", http.StripPrefix("/keel", ch))
 
 	side := sidePage(stories)
 	all := &pages{title: "Fixtures", pages: map[string]*halyard.Page{}}

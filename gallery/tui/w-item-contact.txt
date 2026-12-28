@@ -1,0 +1,36 @@
+╭─ Engineering ────────────────────╮╭──────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│  ◂ Engineering ▸                 ││ Noor Smit                                                                                            │
+│  (AD) Ann de Vries · (BK) Bas K… ││ ──────────────────────────────────────────────────────────────────────────────────────────────────── │
+│                                  ││ ▌ Noor Smit                                                                                          │
+│  WORK                            ││ ▌   Mobile: +31 6 5550 1234                                                                          │
+│   ▣ Inbox                      3 ││ ▌   Work: +31 (0)20 555 0123                                                                         │
+│   ★ Next action                  ││ ▌   Email: noor@example.org                                                                          │
+│   # Bugs                     ▲ 5 ││ ▌   Website: https://example.org/lumen                                                               │
+│   ▥ Board                        ││ ▌   Visit: Keizersgracht 1, Amsterdam                                                                │
+│   ═ Gantt                        ││ ▌   Reception: 020 5550123 / 5550124                                                                 │
+│   ▦ Calendar                     ││ ▌   Buyer, Lumen Studio                                                                              │
+│   ◫ Dashboard                    ││                                                                                                      │
+│                                  ││                                                                                                      │
+│  OPEN WORK                       ││                                                                                                      │
+│   ▢ TKT-12 Fix login             ││                                                                                                      │
+│   ▢ DOC-3 Release notes          ││                                                                                                      │
+│                                  ││                                                                                                      │
+│  MORE                            ││                                                                                                      │
+│   ⌕ Search                       ││                                                                                                      │
+│   ⚙ Settings                     ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+╰──────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ r reload · enter open · esc menu · tab pane · q quit · ? help

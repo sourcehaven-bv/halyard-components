@@ -68,7 +68,7 @@ func thumbPath(_ thumb: String) -> String? {
 /// a list, every field on an item page, a bar outside a timeline or
 /// calendar. auto draws a record with a valid span as a bar, else as a row.
 enum RecordRole: Sendable {
-    case auto, card, row, detail, bar
+    case auto, card, row, detail, bar, agenda
 }
 
 extension EnvironmentValues {
@@ -79,6 +79,9 @@ extension EnvironmentValues {
     /// Set in a lens lead, where a text@1 is view text without a visible
     /// label (vocabulary 15).
     @Entry var viewText = false
+    /// The heading of the dashboard card around a metric@1, which does not
+    /// repeat it.
+    @Entry var cardTitle = ""
 }
 
 /// The decorations a record@1 reads in place (vocabulary 8): tone@1,
@@ -88,8 +91,10 @@ struct RecordDecor {
     var color: Components.Swatch?
     var thumb = ""
     var looks: [Components.Look] = []
+    var face: FaceName?
 
     init(_ block: Block) {
+        face = decorFace(block)
         tone = decorTone(block.decor)
         color = decorColor(block.decor)
         thumb = decorThumb(block.decor)
@@ -111,6 +116,7 @@ struct RecordView: View {
         case .row: RecordRow(item: item, decor: d)
         case .detail: RecordDetail(item: item, decor: d)
         case .bar: RecordBar(item: item, decor: d)
+        case .agenda: AgendaRow(item: item, decor: d)
         case .auto:
             if let span = item.props.span, validSpan(span) {
                 RecordBar(item: item, decor: d)
@@ -130,10 +136,12 @@ struct RecordCard: View {
         let p = item.props
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 6) {
+                item.checkBox()
                 ToneIcon(tone: decor.tone)
                 KeyText(key: p.key)
             }
             HStack(alignment: .top, spacing: 8) {
+                Face(decor.face, size: 24)
                 Thumb(path: decor.thumb)
                 NameText(item.name).font(.subheadline.weight(.medium)).fixedSize(horizontal: false, vertical: true)
             }
@@ -168,7 +176,9 @@ struct RecordRow: View {
 
     private var title: some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
-            ToneDot(tone: decor.tone)
+            item.checkBox()
+            if decor.tone != "neutral" { ToneDot(tone: decor.tone) }
+            Face(decor.face, size: 24)
             Thumb(path: decor.thumb)
             KeyText(key: item.props.key)
             VStack(alignment: .leading, spacing: 2) {
@@ -196,6 +206,7 @@ struct RecordDetail: View {
         let p = item.props
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
+                item.checkBox()
                 ToneDot(tone: decor.tone)
                 Thumb(path: decor.thumb)
                 KeyText(key: p.key)
@@ -352,13 +363,14 @@ struct RecordBar: View {
 /// A single value: large value, unit, smaller delta, coloured by tone.
 struct MetricView: View {
     @Environment(\.halyardPalette) private var palette
+    @Environment(\.cardTitle) private var cardTitle
     let item: BlockItem<Components.MetricV1>
 
     var body: some View {
         let p = item.props
         let tone = Tone(decorTone(item.block.decor))
         VStack(alignment: .leading, spacing: 4) {
-            NameText(item.name).font(.caption).foregroundStyle(.secondary)
+            if cardTitle.isEmpty || item.block.name != cardTitle { NameText(item.name).font(.caption).foregroundStyle(.secondary) }
             HStack(alignment: .firstTextBaseline, spacing: 4) {
                 ToneIcon(tone: tone.rawValue).font(.title3)
                 Text(verbatim: p.value).font(.system(size: 30, weight: .semibold, design: .rounded))
@@ -548,12 +560,13 @@ struct PresenceView: View {
 struct Initials: View {
     let name: String
     let agent: Bool
+    var size: CGFloat = 10
 
     var body: some View {
         let letters = name.split(separator: " ").prefix(2).compactMap(\.first).map(String.init).joined()
         let shape = agent ? AnyShape(RoundedRectangle(cornerRadius: 5)) : AnyShape(Circle())
         Text(verbatim: letters.uppercased())
-            .font(.system(size: 10, weight: .semibold))
+            .font(.system(size: size, weight: .semibold))
             .foregroundStyle(.white)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(color, in: shape)

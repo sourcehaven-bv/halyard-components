@@ -66,6 +66,11 @@ build() { # scheme destination
     -destination "$2" -derivedDataPath "$derived" build
 }
 
+# The brand theme of a story, or nothing: the Keel stories are drawn in Keel's.
+theme() { # name
+  case $1 in keel-*) echo keel ;; esac
+}
+
 # A shot of an earlier run, if there is one.
 earlier() { # client name
   [ -n "$baseline" ] && [ -f "$baseline/$1/$2.png" ] && echo "$baseline/$1/$2.png"
@@ -107,7 +112,7 @@ prepare_ios() {
 shoot_ios() { # device stories-file
   local dev=$1 cur="$2.cur.png" prev="$2.prev.png" name sbase path expect start since t ok
   while IFS=$'\t' read -r name sbase path; do
-    SIMCTL_CHILD_HALYARD_URL="$base$sbase" SIMCTL_CHILD_HALYARD_PATH="$path" SIMCTL_CHILD_HALYARD_NOW="$now" \
+    SIMCTL_CHILD_HALYARD_URL="$base$sbase" SIMCTL_CHILD_HALYARD_PATH="$path" SIMCTL_CHILD_HALYARD_NOW="$now" SIMCTL_CHILD_HALYARD_THEME="$(theme "$name")" \
       SIMCTL_CHILD_TZ=UTC xcrun simctl launch --terminate-running-process "$dev" "$bundle" "${app_args[@]}" >/dev/null
     expect=$(earlier ios "$name") || true
     start=$(ms)
@@ -154,7 +159,7 @@ if [[ " $platforms " == *" macos "* ]]; then
     wanted "$name" || continue
     rm -f "$out/macos/$name.png"
     status=0
-    HALYARD_URL="$base$sbase" HALYARD_PATH="$path" HALYARD_NOW="$now" HALYARD_SNAPSHOT_CROP=detail \
+    HALYARD_URL="$base$sbase" HALYARD_PATH="$path" HALYARD_NOW="$now" HALYARD_THEME="$(theme "$name")" HALYARD_SNAPSHOT_CROP=detail \
       HALYARD_SNAPSHOT="$out/macos/$name.png" HALYARD_SNAPSHOT_EXPECT="$(earlier macos "$name" || true)" \
       "$app" "${app_args[@]}" >/dev/null 2>"$work/app.log" ||
       status=$?

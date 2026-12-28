@@ -36,6 +36,7 @@ export class HycCellEdit extends LocalizedElement {
     field: { attribute: false },
     start: { attribute: false },
     label: { attribute: false },
+    words: { attribute: false },
     draft: { state: true },
     status: { state: true },
     slow: { state: true },
@@ -51,6 +52,8 @@ export class HycCellEdit extends LocalizedElement {
   declare start: string;
   /** The accessible name: the row label and the column label. */
   declare label: string;
+  /** The confirmed value as the page writes it, such as "Tomorrow 14:00". A date shows it until the user edits. */
+  declare words: string;
   /** What the user typed and did not keep yet, or null. */
   declare draft: string | null;
   declare status: "" | "saving" | "failed";
@@ -73,6 +76,7 @@ export class HycCellEdit extends LocalizedElement {
     this.field = "";
     this.start = "";
     this.label = "";
+    this.words = "";
     this.draft = null;
     this.status = "";
     this.slow = false;
@@ -260,6 +264,7 @@ export class HycCellEdit extends LocalizedElement {
           id: `${this.uid}-input`,
           value: this.shown,
           label: this.label,
+          words: this.shown === this.start && this.words !== this.start ? this.words : undefined,
           invalid: this.problems.length > 0,
           describedBy: this.problems.length ? err : undefined,
           set: (v) => this.setDraft(v),

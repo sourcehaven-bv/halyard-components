@@ -58,7 +58,8 @@ struct DashboardLens: View {
     /// A row is as tall as its tallest tile's content needs, estimated by block types.
     private func rowHeight(_ tiles: [TreeNode]) -> CGFloat {
         tiles.map { t in
-            48 + blocks(t).reduce(CGFloat(0)) { h, b in
+            // A tile table has a heading row.
+            48 + (tileColumns(blocks(t)) == nil ? 0 : 30) + blocks(t).reduce(CGFloat(0)) { h, b in
                 switch b.type {
                 case "halyard-components.metric@1": h + 70
                 case "halyard-components.chart@1": h + 220
@@ -99,7 +100,7 @@ struct TileView: View {
                     if b.type == recordType || b.type == "halyard.entry@1" {
                         item.view(for: b).environment(\.recordRole, .row)
                     } else {
-                        item.content(for: b)
+                        item.content(for: b).environment(\.cardTitle, m.name ?? "")
                     }
                 }
             }
@@ -158,7 +159,11 @@ struct TileTable: View {
             Divider()
             ForEach(rows) { b in
                 GridRow {
-                    title(b).reviewTarget(b.id)
+                    HStack(spacing: 6) {
+                        item.checkBox(b)
+                        title(b)
+                    }
+                    .reviewTarget(b.id)
                     ForEach(columns, id: \.field) { c in cell(b, c).reviewTarget(b.id) }
                 }
                 .font(.callout)

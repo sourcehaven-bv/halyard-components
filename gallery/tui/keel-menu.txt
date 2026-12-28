@@ -1,0 +1,36 @@
+╭─ Keel ───────────────────────────╮╭──────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ▎ ★ Today                        ││ Keel                                       p·n New task · p·p Plan a conversation · p·a Add a person │
+│   ☻ People                       ││ ──────────────────────────────────────────────────────────────────────────────────────────────────── │
+│   ≡ Tasks                      4 ││ ▎ ★ Today                                                                                            │
+│   ▦ Calendar                     ││   ☻ People                                                                                           │
+│                                  ││   ≡ Tasks                                                                                          4 │
+│  DIRECT REPORTS                  ││   ▦ Calendar                                                                                         │
+│   ☺ Noor Smit                    ││                                                                                                      │
+│   ☺ Daan Visser                  ││  DIRECT REPORTS                                                                                      │
+│   ☺ Yara Haddad                  ││   ☺ Noor Smit                                                                                        │
+│                                  ││   ☺ Daan Visser                                                                                      │
+│  WORK                            ││   ☺ Yara Haddad                                                                                      │
+│   ☺ Milan Kovač                  ││                                                                                                      │
+│   ☺ Sam Okoro                    ││  WORK                                                                                                │
+│                                  ││   ☺ Milan Kovač                                                                                      │
+│  FAMILY                          ││   ☺ Sam Okoro                                                                                        │
+│   ☺ Ines Postma                  ││                                                                                                      │
+│   ☺ Joost Postma                 ││  FAMILY                                                                                              │
+│                                  ││   ☺ Ines Postma                                                                                      │
+│  FRIENDS                         ││   ☺ Joost Postma                                                                                     │
+│   ☺ Sam Linden                   ││                                                                                                      │
+│   ☺ Femke Aalders                ││  FRIENDS                                                                                             │
+│                                  ││   ☺ Sam Linden                                                                                       │
+│  APP                             ││   ☺ Femke Aalders                                                                                    │
+│   ▢ About Keel                   ││                                                                                                      │
+│                                  ││  APP                                                                                                 │
+│                                  ││   ▢ About Keel                                                                                       │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+╰──────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ enter open · a actions · p page · : search · esc menu · tab pane · q quit · ? help

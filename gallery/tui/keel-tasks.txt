@@ -1,0 +1,36 @@
+╭─ Keel ───────────────────────────╮╭──────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│   ★ Today                        ││ Tasks                                                                                                │
+│   ☻ People                       ││ / Show  (none)                                                                                       │
+│ ▎ ≡ Tasks                      4 ││ ──────────────────────────────────────────────────────────────────────────────────────────────────── │
+│   ▦ Calendar                     ││   Find                                                                                               │
+│                                  ││     Search tasks: —                                                                                  │
+│  DIRECT REPORTS                  ││     Whose: —                                                                                         │
+│   ☺ Noor Smit                    ││     Status: —                                                                                        │
+│   ☺ Daan Visser                  ││     [ Show ]                                                                                         │
+│   ☺ Yara Haddad                  ││                                                                                                      │
+│                                  ││   Still open (2)                                                                                     │
+│  WORK                            ││   ▌   Return the running watch ›                                                                     │
+│   ☺ Milan Kovač                  ││   ▌   Due: Wed 2 Dec · Person: Femke Aalders · Whose: They promised · Status: To do                  │
+│   ☺ Sam Okoro                    ││       Read the first draft of the talk ›                                                             │
+│                                  ││       Due: ! Yesterday · Person: Daan Visser · Whose: I promised · Status: To do                     │
+│  FAMILY                          ││                                                                                                      │
+│   ☺ Ines Postma                  ││   Today (4)                                                                                          │
+│   ☺ Joost Postma                 ││       Finish the team plan ›                                                                         │
+│                                  ││       Due: Today 11:00 · Person: Milan Kovač · Whose: I promised · Status: To do                     │
+│  FRIENDS                         ││       Book a table for Ines ›                                                                        │
+│   ☺ Sam Linden                   ││       Due: Today 12:30 · Person: Ines Postma · Whose: I promised · Status: To do                     │
+│   ☺ Femke Aalders                ││       Ask Milan for the booking project ›                                                            │
+│                                  ││       Due: Today · Person: Noor Smit · Whose: I promised · Status: To do                             │
+│  APP                             ││       Send the notes of the research sessions ›                                                      │
+│   ▢ About Keel                   ││       Due: Today · Person: Noor Smit · Whose: They promised · Status: To do                          │
+│                                  ││                                                                                                      │
+│                                  ││   This week (4)                                                                                      │
+│                                  ││       Share the outline of the talk ›                                                                │
+│                                  ││       Due: Sunday · Person: Daan Visser · Whose: They promised · Status: To do                       │
+│                                  ││       Find a present for Daan ›                                                                      │
+│                                  ││       Due: Monday · Person: Daan Visser · Whose: I promised · Status: To do                          │
+│                                  ││       Send the data modelling course ›                                                               │
+│                                  ││       Due: Tuesday · Person: Yara Haddad · Whose: I promised · Status: To do                         │
+│                                  ││       Look up flights to Porto ›                                                                     │
+╰──────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ enter open · n New task · e edit · a actions · / filter · : search · esc menu · tab pane · q quit · ? help

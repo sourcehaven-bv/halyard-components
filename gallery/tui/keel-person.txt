@@ -1,0 +1,36 @@
+╭─ Keel ───────────────────────────╮╭──────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│   ★ Today                        ││ Noor Smit                                                                    p·p Plan a conversation │
+│   ☻ People                       ││ ──────────────────────────────────────────────────────────────────────────────────────────────────── │
+│   ≡ Tasks                      4 ││   Noor Smit                                                                                          │
+│   ▦ Calendar                     ││     Mobile: +31 6 5550 1234                                                                          │
+│                                  ││     Email: noor@example.org                                                                          │
+│  DIRECT REPORTS                  ││     Product designer                                                                                 │
+│ ▎ ☺ Noor Smit                    ││                                                                                                      │
+│   ☺ Daan Visser                  ││   Conversations                                                                                      │
+│   ☺ Yara Haddad                  ││       About every week. You last spoke on Friday 27 November. The next time is today at 14:00.       │
+│                                  ││   ▌   One-to-one today at 14:00 ›                                                                    │
+│  WORK                            ││   ▌   : Three topics                                                                                 │
+│   ☺ Milan Kovač                  ││                                                                                                      │
+│   ☺ Sam Okoro                    ││   To discuss                                                                                         │
+│                                  ││       Get designs to the engineers a week earlier                                                    │
+│  FAMILY                          ││       A day a week without meetings                                                                  │
+│   ☺ Ines Postma                  ││       : From Noor                                                                                    │
+│   ☺ Joost Postma                 ││       Who joins the booking project                                                                  │
+│                                  ││       : From Noor                                                                                    │
+│  FRIENDS                         ││       One private topic ›                                                                            │
+│   ☺ Sam Linden                   ││                                                                                                      │
+│   ☺ Femke Aalders                ││     Add a topic                                                                                      │
+│                                  ││       * Add a topic                                                                                  │
+│  APP                             ││       [ Add ]                                                                                        │
+│   ▢ About Keel                   ││                                                                                                      │
+│                                  ││   You promised                                                                                       │
+│                                  ││       Ask Milan for the booking project ›                                                            │
+│                                  ││       : Today · Status: To do                                                                        │
+│                                  ││                                                                                                      │
+│                                  ││   Noor promised                                                                                      │
+│                                  ││       Send the notes of the research sessions ›                                                      │
+│                                  ││       : Today · Status: To do                                                                        │
+│                                  ││                                                                                                      │
+│                                  ││   Before                                                                                             │
+╰──────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ enter open · a actions · p page · : search · esc menu · tab pane · q quit · ? help

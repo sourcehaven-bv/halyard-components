@@ -1,0 +1,30 @@
+{
+  "doc": "Test vectors for contact@1 channels (vocabulary 11.14): the links a client offers for a value, in order. No links means the client draws the value as text. maps is the link for an address on Apple platforms.",
+  "cases": [
+    {"kind": "phone", "value": "+31 20 555 01 23", "links": ["tel:+31205550123"]},
+    {"kind": "phone", "value": "+31 (0)20 555 0123", "links": ["tel:+31205550123"]},
+    {"kind": "phone", "value": "(020) 555-01.23", "links": ["tel:0205550123"]},
+    {"kind": "mobile", "value": "+31 6 5550 1234", "links": ["tel:+31655501234", "sms:+31655501234"]},
+    {"kind": "phone", "value": "020 5550123 / 5550124", "links": []},
+    {"kind": "phone", "value": "*21*0655501234#", "links": []},
+    {"kind": "phone", "value": "0655501234,,99", "links": []},
+    {"kind": "phone", "value": "0655501234;ext=1", "links": []},
+    {"kind": "phone", "value": "112", "links": []},
+    {"kind": "phone", "value": "+1234567890123456", "links": []},
+    {"kind": "phone", "value": "31+205550123", "links": []},
+    {"kind": "phone", "value": "٠٢٠٥٥٥٠١٢٣", "links": []},
+    {"kind": "phone", "value": "0800 FLOWERS", "links": []},
+    {"kind": "phone", "value": "", "links": []},
+    {"kind": "email", "value": "noor.smit+crm@example.org", "links": ["mailto:noor.smit+crm@example.org"]},
+    {"kind": "email", "value": "a@b", "links": []},
+    {"kind": "email", "value": "a@example.org?bcc=b@example.org", "links": []},
+    {"kind": "email", "value": "a%0ab@example.org", "links": []},
+    {"kind": "email", "value": "a#b@example.org", "links": []},
+    {"kind": "email", "value": "a@example.org,b@example.org", "links": []},
+    {"kind": "email", "value": "a@example..org", "links": []},
+    {"kind": "web", "value": "https://example.org/about", "links": ["https://example.org/about"]},
+    {"kind": "web", "value": "javascript:alert(1)", "links": []},
+    {"kind": "web", "value": "example.org", "links": []},
+    {"kind": "address", "value": "Keizersgracht 1 & 3, Amsterdam", "links": [], "maps": "https://maps.apple.com/?q=Keizersgracht%201%20%26%203%2C%20Amsterdam"}
+  ]
+}

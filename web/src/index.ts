@@ -12,6 +12,7 @@ export { registerBlocks } from "./blocks";
 export { registerBoard } from "./board";
 export { registerCalendar } from "./calendar-view";
 export { copyText, registerCopy, MAX_COPY } from "./copy";
+export { registerAgenda } from "./agenda";
 export { registerDashboard } from "./dashboard";
 export { registerItem } from "./item";
 export { datetimeInput, registerInputs, INPUT_COLOR, INPUT_DATETIME } from "./inputs";

@@ -127,6 +127,10 @@ func fixtures(t *testing.T) []fixture {
 	return out
 }
 
+// outlined names the lenses this client leaves to the app, which draws the
+// page as a list (vocabulary 11.16).
+var outlined = map[string]bool{vocab.TypeAgendaV1: true}
+
 // TestFixtures draws every fixture whose page fits its lens, moves
 // through it, and checks the frame fits and holds every block label it
 // shows.
@@ -134,7 +138,7 @@ func TestFixtures(t *testing.T) {
 	for _, fx := range fixtures(t) {
 		t.Run(fx.Name, func(t *testing.T) {
 			p := fx.Page
-			if p.Lens == "" || !check(p.Lens)(&p) {
+			if p.Lens == "" || outlined[p.Lens] || !check(p.Lens)(&p) {
 				return // the app draws the list
 			}
 			h := newHarness(t, &p)
@@ -160,7 +164,7 @@ func TestHostileTextNeverReachesTerminal(t *testing.T) {
 	ran := map[string]bool{}
 	for _, fx := range fixtures(t) {
 		p := fx.Page
-		if p.Lens == "" || !check(p.Lens)(&p) {
+		if p.Lens == "" || outlined[p.Lens] || !check(p.Lens)(&p) {
 			continue
 		}
 		b, _ := json.Marshal(p)

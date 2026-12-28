@@ -1,0 +1,25 @@
+{
+  "name": "Rows to tick off",
+  "group": "table",
+  "status": "built",
+  "covers": "Components: a check action on record@1 rows (vocabulary 5.6). The last row has no class, so no box.",
+  "check": "ok",
+  "outline": "- ! halyard-components.record@1: Send the quote\n- ! halyard-components.record@1: Call Noor\n- ! halyard-components.record@1: Read only\n",
+  "page": {
+    "halyard": "2.1",
+    "path": "/w/table-check",
+    "title": "Tasks",
+    "position": "p1",
+    "lens": "halyard-components.table@1",
+    "props": {"columns": [{"field": "status", "label": "Status"}, {"field": "due", "label": "Due"}]},
+    "blocks": [
+      {"id": "t1", "type": "halyard-components.record@1", "label": "Send the quote", "class": "can", "props": {"fields": [{"field": "status", "label": "Status", "value": "To do"}, {"field": "due", "label": "Due", "value": "Today"}]}},
+      {"id": "t2", "type": "halyard-components.record@1", "label": "Call Noor", "class": "can", "props": {"fields": [{"field": "status", "label": "Status", "value": "Done"}, {"field": "due", "label": "Due", "value": "Today"}]}},
+      {"id": "t3", "type": "halyard-components.record@1", "label": "Read only", "class": "none", "props": {"fields": [{"field": "status", "label": "Status", "value": "To do"}, {"field": "due", "label": "Due", "value": "Friday"}]}}
+    ],
+    "classes": {"can": {"actions": ["done"]}, "none": {"actions": []}},
+    "actions": [
+      {"id": "done", "kind": "submit", "label": "Mark as done", "scope": {"level": "block"}, "props": {"check": {"field": "status", "on": "Done"}}}
+    ]
+  }
+}

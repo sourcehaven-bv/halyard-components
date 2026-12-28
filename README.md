@@ -51,6 +51,7 @@ breaks readers.
 | `go/tuilens` | All eight lenses for the core terminal client, including `cmd/halyard-tui`. |
 | `go/demo`             | An in-memory ticket tracker served over Halyard.                |
 | `go/cmd/demo-server`  | Runs the demo server.                                           |
+| `go/keel`, `go/cmd/keel-server` | Keel, a mockup of an app for tasks and people, with invented data. See `spec/design/keel.md`. |
 | `go/cmd/demo-tui`     | Runs the terminal client against a server.                      |
 | `web/`                | `@sourcehaven/halyard-components`: Lit renderers for the web client in `@sourcehaven/halyard/lit`. |
 | `web/demo/`           | The Go server demo, fixture browser and in-memory team workshop. |

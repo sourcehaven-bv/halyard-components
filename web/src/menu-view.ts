@@ -11,6 +11,7 @@ import { defineOnce, drawBlock } from "./draw";
 import { glyph } from "./format";
 import { currentEntry, entryAction } from "./menu";
 import { externalTarget, sameOriginPath } from "./paths";
+import { face } from "./face";
 import { actionBar, icon, lensFrame, toneMark } from "./ui";
 import { viewOf, type ViewContext } from "./view";
 import {
@@ -25,8 +26,7 @@ import {
   lookMap,
   MAX_NAV_DEPTH,
   T,
-  type PlacesV1,
-} from "./vocab";
+  type PlacesV1, faceOf } from "./vocab";
 import { t } from "./i18n";
 import { msg } from "@sourcehaven/halyard/lit";
 
@@ -84,7 +84,7 @@ function menuLens(view: ViewContext, root: TreeNode, draw: (b: Block) => unknown
   const head =
     atHead && switcher.length
       ? nothing
-      : html`<div class="hy-menu-head">
+      : html`<div class=${`hy-menu-head${atHead ? " hyc-menu-plus" : ""}`}>
           ${switches}
           ${switcher.length || atHead ? nothing : html`<span class="hy-menu-title">${page.title}</span>`}
           ${plus}
@@ -314,6 +314,7 @@ function menuItem(view: ViewContext, block: Block, level: number): TemplateResul
       @contextmenu=${menu}>
       ${initial
         ? html`<span class="hy-nav-icon hy-nav-initial" aria-hidden="true">${initial}</span>`
+        : faceOf(block) ? face(view, faceOf(block))
         : icon(glyph(decorIcon(block.decor)), 16, "", "hy-nav-icon")}
       <bdi class="hy-nav-label" title=${itemName(block)}>${itemName(block)}</bdi>
       ${toneMark(tone, 12)}

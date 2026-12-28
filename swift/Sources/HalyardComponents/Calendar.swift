@@ -78,7 +78,7 @@ struct CalendarLens: View {
         let cal = zoneCalendar(timeZone)
         let anchor = parseInstant(item.props.anchor, calendar: cal)?.date ?? ComponentsClock.now()
         let days = periodDays(view: item.props.view.rawValue, anchor: anchor, calendar: cal)
-        let events = calendarEvents(item.root, calendar: cal)
+        let events = calendarEvents(item.withoutPageForms().root, calendar: cal)
         VStack(spacing: 0) {
             header(anchor, cal)
             switch item.props.view {
@@ -91,14 +91,29 @@ struct CalendarLens: View {
 
     private func header(_ anchor: Date, _ cal: Calendar) -> some View {
         // The same links the lens claims, so the toolbar does not draw them too.
-        let nav = calendarSteps(item.pageActions, item.page, item.pageFormList())
-        return HStack {
-            Text(anchor, format: inZone(item.props.view == .month ? .dateTime.month(.wide).year() : .dateTime.day().month(.wide).year(), cal))
-                .font(.title3.weight(.semibold))
-            Spacer()
-            ForEach(nav) { a in
+        let forms = item.pageFormList()
+        let nav = calendarSteps(item.pageActions, item.page, forms)
+        let period = forms.contains(where: isPeriodForm) ? PeriodControls(page: item.page, forms: forms, pageActions: item.pageActions) : nil
+        let title = Text(anchor, format: inZone(item.props.view == .month ? .dateTime.month(.wide).year() : .dateTime.day().month(.wide).year(), cal))
+            .font(.title3.weight(.semibold))
+        let controls = HStack {
+            if let period { PeriodButtons(item: item, period: period).labelStyle(.iconOnly) }
+            // The steps the period controls do not draw.
+            ForEach(nav.filter { $0.id != period?.previous?.id && $0.id != period?.next?.id }) { a in
                 Button { item.perform(a) } label: { Text(verbatim: a.label) }
             }
+        }
+        return ViewThatFits(in: .horizontal) {
+            HStack {
+                title.fixedSize()
+                Spacer()
+                controls
+            }
+            VStack(alignment: .leading, spacing: 8) {
+                title
+                controls
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .buttonStyle(.bordered)
         .padding(.horizontal)
@@ -207,15 +222,17 @@ struct EventChip<P>: View {
     let item: LensItem<P>
     let event: CalendarEvent
     var compact = false
+    @Environment(\.horizontalSizeClass) private var size
     @Environment(\.timeZone) private var timeZone
     @Environment(\.halyardPalette) private var palette
 
     var body: some View {
         let actions = item.blockActions(event.id)
         HStack(spacing: 4) {
-            if !event.range.allDay {
+            // A day column on a phone has no room for the time.
+            if !event.range.allDay, size != .compact {
                 Text(event.range.start, format: inZone(.dateTime.hour().minute(), zoneCalendar(timeZone)))
-                    .font(.caption2).foregroundStyle(.secondary)
+                    .font(.caption2).foregroundStyle(.secondary).lineLimit(1)
             }
             ToneIcon(tone: event.decor.tone).font(.caption2)
             Text(verbatim: strings.itemName(event.block.name)).font(.caption2).lineLimit(1)

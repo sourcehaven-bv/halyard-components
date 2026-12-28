@@ -1,0 +1,36 @@
+╭─ Keel ───────────────────────────╮╭──────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│   ★ Today                        ││ About Keel                                                                                           │
+│   ☻ People                       ││ ──────────────────────────────────────────────────────────────────────────────────────────────────── │
+│   ≡ Tasks                      4 ││   Keel remembers what you said to each other, and what you promised.                                 │
+│   ▦ Calendar                     ││                                                                                                      │
+│                                  ││   What Keel does not do                                                                              │
+│  DIRECT REPORTS                  ││     It never scores, ranks or compares people. It has no streaks. A late promise of someone else     │
+│   ☺ Noor Smit                    ││       is not shown as an alarm.                                                                      │
+│   ☺ Daan Visser                  ││                                                                                                      │
+│   ☺ Yara Haddad                  ││   Private topics                                                                                     │
+│                                  ││     Private topics stand on a page of their own. Other pages show only how many there are, and       │
+│  WORK                            ││       search leaves them out. A colleague may have a legal right to read what you write about them.  │
+│   ☺ Milan Kovač                  ││                                                                                                      │
+│   ☺ Sam Okoro                    ││   About this mockup                                                                                  │
+│                                  ││     This is a mockup. The people in it are invented, and changes are lost when the server stops.     │
+│  FAMILY                          ││                                                                                                      │
+│   ☺ Ines Postma                  ││                                                                                                      │
+│   ☺ Joost Postma                 ││                                                                                                      │
+│                                  ││                                                                                                      │
+│  FRIENDS                         ││                                                                                                      │
+│   ☺ Sam Linden                   ││                                                                                                      │
+│   ☺ Femke Aalders                ││                                                                                                      │
+│                                  ││                                                                                                      │
+│  APP                             ││                                                                                                      │
+│ ▎ ▢ About Keel                   ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+╰──────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ : search · esc menu · tab pane · q quit · ? help

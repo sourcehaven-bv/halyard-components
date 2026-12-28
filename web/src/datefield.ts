@@ -48,6 +48,8 @@ export interface DateControl {
   readonly label?: string;
   readonly required?: boolean;
   readonly placeholder?: string;
+  /** The value in words, such as "Tomorrow 14:00". A field without focus shows it instead of the date. */
+  readonly words?: string;
   /** Whether the owner marks the value as wrong, such as after a refusal. */
   readonly invalid?: boolean;
   /** The id of the owner's own problem text for this value. */
@@ -66,7 +68,7 @@ export interface DateControl {
  * stored date being cleared.
  */
 export class DateFieldElement extends LocalizedElement {
-  static override properties = { control: { attribute: false }, open: { state: true }, view: { state: true }, text: { state: true }, checked: { state: true } };
+  static override properties = { control: { attribute: false }, open: { state: true }, view: { state: true }, text: { state: true }, checked: { state: true }, editing: { state: true } };
 
   control?: DateControl;
   /** Whether the calendar is open. */
@@ -77,6 +79,8 @@ export class DateFieldElement extends LocalizedElement {
   text = "";
   /** Whether the user left the field or picked since typing: only then is a non-date marked. */
   checked = true;
+  /** Whether the text field has focus. */
+  editing = false;
   private focusDay = false;
   private current = "";
 
@@ -139,7 +143,22 @@ export class DateFieldElement extends LocalizedElement {
     if (v !== this.current) this.set(v);
   }
 
+  /** Puts the date in the field at once, so text the owner selects on focus is the date and not its words. */
+  private onFocus = (e: FocusEvent): void => {
+    this.editing = true;
+    const el = e.target as HTMLInputElement;
+    if (el.value !== this.text) el.value = this.text;
+  };
+
+  /** What the field shows: the value in words at rest, else the text to edit. */
+  private get display(): string {
+    const c = this.control;
+    const rest = !this.editing && !this.open && this.current === c?.value && this.text === this.shownText();
+    return (rest && c?.words) || this.text;
+  }
+
   private onBlur = (e: FocusEvent): void => {
+    this.editing = false;
     // Moving to the calendar button or the calendar is not leaving the field.
     const to = e.relatedTarget as Node | null;
     if (to && this.contains(to)) return;
@@ -387,7 +406,7 @@ export class DateFieldElement extends LocalizedElement {
     return html`<div class="hyc-date" @focusout=${this.onLeave}>
       <input id=${c.id} class="hyc-date-text" type="text" autocomplete="off" ?required=${c.required} aria-label=${c.label || nothing}
         placeholder=${c.placeholder || hint} aria-invalid=${invalid ? "true" : nothing} aria-describedby=${[c.describedBy, own ? err : form].filter(Boolean).join(" ")}
-        .value=${live(this.text)} @input=${this.onText} @change=${(e: Event) => e.stopPropagation()} @blur=${this.onBlur} @keydown=${this.onFieldKey} />
+        .value=${live(this.display)} @focus=${this.onFocus} @input=${this.onText} @change=${(e: Event) => e.stopPropagation()} @blur=${this.onBlur} @keydown=${this.onFieldKey} />
       <button type="button" class="hyc-date-button" aria-label=${t("chooseDate")} aria-haspopup="dialog" aria-expanded=${this.open ? "true" : "false"}
         aria-controls=${dialog} @pointerdown=${this.keepFocus} @mousedown=${this.keepFocus} @click=${() => (this.open ? this.close(false) : this.show())}>${CALENDAR_ICON}</button>
       ${this.open ? this.calendar(dialog) : nothing}

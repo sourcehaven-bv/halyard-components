@@ -56,4 +56,5 @@ const (
 	CalendarShape  = "calendar_shape"
 	DashboardShape = "dashboard_shape"
 	ThreadShape    = "thread_shape"
+	AgendaShape    = "agenda_shape"
 )

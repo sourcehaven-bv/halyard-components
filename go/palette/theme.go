@@ -1,6 +1,7 @@
 package palette
 
 //go:generate go run ../cmd/themegen -in ../../spec/themes/coral.json -css ../../web/demo/themes/coral.css -swift ../../swift/Tests/HalyardComponentsTests/CoralTheme.gen.swift
+//go:generate go run ../cmd/themegen -in ../../spec/themes/keel.json -css ../../web/demo/themes/keel.css -swift ../../swift/HalyardApp/Sources/KeelTheme.gen.swift
 
 import (
 	"bytes"

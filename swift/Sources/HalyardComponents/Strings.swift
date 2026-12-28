@@ -13,6 +13,7 @@ enum CMsg: CaseIterable, Sendable {
     case orderPlaced, orderPool, orderNone, orderAll
     case unplaced, votes, yourVote, connections
     case flip, cardFront, cardBack
+    case contactCall, contactText, contactMail, contactMap, contactWeb
 }
 
 let componentTables: [String: [CMsg: String]] = [
@@ -31,6 +32,7 @@ let componentTables: [String: [CMsg: String]] = [
         .orderPlaced: "Your order", .orderPool: "To place", .orderNone: "Nothing placed yet.", .orderAll: "All placed.",
         .unplaced: "Unplaced", .votes: "Votes", .yourVote: "Your vote", .connections: "Connections",
         .flip: "Flip the card", .cardFront: "Front", .cardBack: "Back",
+        .contactCall: "Call", .contactText: "Message", .contactMail: "Mail", .contactMap: "Directions", .contactWeb: "Website",
     ],
     "nl": [
         .edited: "bewerkt", .agent: " (agent)", .finished: "Klaar", .failed: "Mislukt", .running: "Bezig", .name: "Naam",
@@ -47,6 +49,7 @@ let componentTables: [String: [CMsg: String]] = [
         .orderPlaced: "Jouw volgorde", .orderPool: "Nog te plaatsen", .orderNone: "Nog niets geplaatst.", .orderAll: "Alles geplaatst.",
         .unplaced: "Niet geplaatst", .votes: "Stemmen", .yourVote: "Jouw stem", .connections: "Verbindingen",
         .flip: "Kaart omdraaien", .cardFront: "Voorkant", .cardBack: "Achterkant",
+        .contactCall: "Bel", .contactText: "Bericht", .contactMail: "Mail", .contactMap: "Route", .contactWeb: "Website",
     ],
 ]
 

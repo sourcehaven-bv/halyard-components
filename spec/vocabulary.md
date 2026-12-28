@@ -274,6 +274,11 @@ more contrast) and colour vision setting.
   It SHOULD NOT do so otherwise. Slot shapes never use tone icons.
 - A swatch is never drawn as a tone: no tone icon, no emphasis by slot.
 
+**Exception.** The initials of a `face@1` (section 8) have no slot on the
+wire. The client takes the slot from the name, so a person keeps one
+colour on every page of any server. The colour is an aid to spot a row,
+and the initials and the label always say who it is.
+
 ### 2.2 Tones and scales
 
 **Tones.** One list of tones, everywhere a `tone` appears. Its values are
@@ -535,7 +540,8 @@ decoders; no type uses it.
   first choice whose value equals `raw`, else whose label equals the field
   `value`, else whose value equals the field `value`. A `boolean` is
   checked when that value is `true`. A `choice` whose value matches no
-  choice shows no pick.
+  choice shows no pick. A `date` without focus or change MAY show the
+  field's `value`, such as "Tomorrow 14:00"; with focus it shows the date.
 - **Keep.** The user keeps the input as core 6.5.4 says: `text`, `number`
   and `date` on Enter or on leaving the cell, `choice` on a pick and
   `boolean` on each toggle. Typing alone never sends. Escape drops the
@@ -707,6 +713,41 @@ An `open` action without `form`, scoped to `halyard.section@1` or
   value, it is a plain markup action with its label. So is it in the
   terminal.
 
+### 5.6 Check action
+
+A block action of kind `submit` whose `props.check` names a field is the
+**check** of a `record@1`: a box that shows and sets one state, such as a
+task that is done.
+
+```json
+{"id": "done", "kind": "submit", "label": "Mark as done", "scope": {"level": "block"},
+ "props": {"check": {"field": "status", "on": "Done"}}}
+```
+
+- The box is on when the `value` of the record's field `field` equals
+  `on`, else off. A record without that field has no box.
+- Only the block's first check counts, and only where the class lists it
+  in `actions` (core 6.3). An action with a `confirm`, a `form` or `many`,
+  or without `field` or `on`, is a plain action. So is a check in a client
+  that does not know it, and on a block that is not a `record@1`.
+- A click sends the action with the block as `subject` and `values`
+  `{"done": "true"}` or `{"done": "false"}`: the wanted state. A server MUST
+  store the state it is sent, and stores a state already set unchanged. It
+  refuses any other value with `invalid` at `/values/done`. Without the
+  value it answers `needs_input` (core 7.2); it MUST NOT switch the state,
+  since the user may see an old page.
+- The client shows the wanted state at once and ignores further clicks
+  until the outcome. On any outcome but `stored` it goes back. After
+  `stored` it keeps the state until the next page, which may say otherwise,
+  as for a repeating task. A client that cannot see that a new page holds
+  the same record shows the page's state again after a few seconds.
+- The box is a checkbox with the record's label as its accessible name. It
+  stands before the title and after a bulk selection box (core 6.8). A
+  table, an agenda, a dashboard card, a board card and an item page draw it. The lens
+  leaves the action out of the menu it draws for the record.
+- When the record leaves the list, focus goes to the next box, else to the
+  one before.
+
 ## 6. Lens shape check
 
 `CheckLens(page)` returns `ok` or the first problem:
@@ -721,6 +762,7 @@ An `open` action without `form`, scoped to `halyard.section@1` or
 | `calendar@1` | `calendar_shape` | The page has markup other than page forms, `anchor` is set and is not a date, or a block is neither `entry@1` nor a `record@1` with a valid `span`. |
 | `dashboard@1` | `dashboard_shape` | A root child is not a `group@1`, or a group holds markup or a block other than `metric@1`, `chart@1`, `record@1` and `entry@1`. |
 | `thread@1` | `thread_shape` | A root child is neither a `message@1` or `entry@1` block nor a `group@1` or `section@1` that holds only such blocks and is not a lead block. |
+| `agenda@1` | `agenda_shape` | A block outside the lead is not a `record@1`, `text@1`, `rhythm@1`, `contact@1` or `entry@1`, or the markup is not a `group@1` or `halyard.section@1` that holds only such blocks and forms, nor an `aside@1` that holds only such blocks and groups. |
 
 The check leaves out page forms and the blocks in them, and the lead
 (section 1). Any other block before the body, or a lead type after the
@@ -793,7 +835,7 @@ Decorations that no longer apply are dropped.
 A decoration is presentation only (core 20). A client may always ignore
 one, so a page must make sense without it. `surface@1` and `shade@1`
 apply to every block and every markup kind. So do `tone@1` and `color@1`.
-`thumb@1` applies to `record@1` blocks and to pages (core 20.4) only. `icon@1` applies to `record@1` and `text@1` blocks and `tab@1` markup only. `looks@1` applies to
+`thumb@1` applies to `record@1` blocks and to pages (core 20.4) only. `icon@1` applies to `record@1` and `text@1` blocks and `tab@1` markup only. `face@1` applies to `record@1` and `contact@1` blocks only. `looks@1` applies to
 `record@1`, `halyard.input@1`, `flow@1` and `chart@1` blocks only (section 8.1).
 `verdict@1` applies to `halyard.input@1` blocks only (section 8.3).
 `implied@1` applies to `halyard.form@1`, `halyard.section@1` and `group@1` markup only (section 8.4).
@@ -817,6 +859,13 @@ apply to every block and every markup kind. So do `tone@1` and `color@1`.
   nothing. The state must also be in the label or in a field, because a
   client may ignore the decoration. A client drops it on layout markup. On `group@1` it colours the group's
   heading.
+- `face@1` draws a round picture or initials before the label of a
+  `record@1` or `contact@1`: whose face it is. `name` gives the initials
+  and their colour (section 2.1); without it the label does. `path` is a
+  server path under the rules of `thumb@1`, and a picture that does not
+  load leaves the initials. The face is hidden from assistive
+  technology, as the label names the person. In a `nav@1` lens it takes
+  the place of the entry's icon.
 - `color@1` gives the whole item a recognition colour, such as the colour
   of a bar or an event. Its `color` is a swatch (section 2.1). The colour
   has no meaning and no order: `tone@1` and the fields carry the meaning.
@@ -1712,6 +1761,89 @@ Rules for servers:
   right to change each field.
 - Give the form action a fixed label, such as "Apply changes".
 
+### 11.14 Contact
+
+`contact@1` says how to reach a person or company. The block's label is the
+name, `detail` a second line, and each of the `channels` a `kind`, a `label`
+and a `value` as people write it:
+
+```json
+{"id":"noor","type":"halyard-components.contact@1","label":"Noor Smit",
+ "props":{"detail":"Buyer, Lumen Studio","channels":[
+   {"kind":"mobile","label":"Mobile","value":"+31 6 5550 1234"},
+   {"kind":"email","label":"Work","value":"noor@example.org"}]}}
+```
+
+The server sends no link. The client builds it from the value, so the value
+the user sees is what opens:
+
+| Kind | Opens | Rule for the value |
+|---|---|---|
+| `phone` | A call (`tel:`). | In a number that starts with `+`, one `(0)` is left out. Spaces, `-`, `.`, `(` and `)` are removed. What remains is an optional `+` and 5 to 15 ASCII digits. |
+| `mobile` | A call or a text message (`sms:`). | As `phone`. |
+| `email` | A new mail (`mailto:`). | ASCII letters, digits, `.`, `_`, `+` and `-`, then `@`, then a host name of letters, digits and `-` with at least one `.`. |
+| `web` | The page. | As a field link of kind web (section 2). |
+| `address` | A map, where the platform has one; the value is one percent-encoded query value. | Any text. |
+
+- A value that breaks its rule is drawn as text and opens nothing. A client
+  MUST NOT cut a value or open a part of it.
+- A web address shows the full address and asks first, as a field link
+  does. The other kinds open without a question, unlike a `mailto:` field
+  link, because the block always shows the value itself.
+- A button that does not show its value has it in its accessible name.
+- The block belongs on an item page or an agenda. When its label is also the
+  page title, a client on a phone draws the name once and keeps the page
+  heading for assistive technology. The fallback is an `entry@1` with a
+  field per channel.
+
+`fixtures/contact/channels.json` has test vectors.
+
+### 11.15 Rhythm
+
+`rhythm@1` shows how often something happens, such as the talks with one
+person: a line of time from `from` to `to`, a dot for each of its
+`moments`, and one for `next`.
+
+- `summary` says the same in words. The client always draws it, and it is
+  the accessible text of the whole line. The dots are hidden from
+  assistive technology, except a dot that is a link.
+- The line has no tone, no count and no score. A server MUST NOT use it to
+  tell the user that they are late.
+- `next` is drawn filled when `planned`, and open when it is only
+  expected.
+- A client leaves out a moment outside `from` and `to`, or with a date it
+  cannot read. When `from` is not before `to`, it draws the summary alone.
+- A moment with a `path` opens that page. Its accessible name is its
+  `label` with its date.
+
+### 11.16 Agenda
+
+`agenda@1` is a page that reads as a day: its lead as an opening sentence,
+then groups of records in one column. A `halyard-components.aside@1` with
+its groups stands beside the column on a wide screen and below it on a
+narrow one. Its label is not drawn; it is the accessible name of the column.
+
+- A record shows, from the start: its start time, when its `span` has a
+  time of day; the box of its check action (section 5.6); its `face@1` or
+  `icon@1`; then the label, `text` and fields.
+- When one record of a group has a time, all rows of that group leave
+  room for it, and so for a box or a face. The labels line up.
+- A row with a check box leaves out the field the box changes, as the box
+  shows it. Other lenses keep the field.
+- A tone on a field is coloured text here, not a chip.
+- A form in a group is drawn in its place. When its label is the label of
+  the group, the client does not draw it twice.
+
+**One-line form.** A client draws a form on one line when it has one
+submit action, one `text` input with a `placeholder`, and besides that
+input only `choice` inputs. The line starts with a plus that sends the
+form. Its name is the label of the action. The labels of the form and
+its inputs are not drawn, but stay as accessible names. Enter in the text
+sends the form too. On a phone, the quick add of a table is drawn the
+same way.
+
+The terminal client does not claim this lens. It draws the outline.
+
 ## 12. Markdown
 
 These rules apply to every Markdown prop, such as `text@1` and
@@ -1830,6 +1962,8 @@ that the list was cut.
 | `copy@1` `text` | 4096 characters; a longer text is not copied at all |
 | `download@1` `name` | 255 characters |
 | `changes@1` `rows` | 100 rows; `label` 200 characters, `from` and `to` 2000 each |
+| `rhythm@1` `moments` | 60 moments |
+| `contact@1` `channels` | 20 channels; `value` 320 characters, `address` 1000, `web` 2048. A longer value is drawn as text and opens nothing |
 | Action `help` in a menu (section 15) | 120 characters shown |
 | `record@1` `markers` | 20 markers per record |
 | `edit` `choices` | 200 choices per action |

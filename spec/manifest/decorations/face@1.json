@@ -1,0 +1,19 @@
+{
+  "doc": "A round picture or initials before the label: whose face, or which thing, it is. The colour of the initials follows from the name and carries no meaning.",
+  "appliesTo": [
+    "halyard-components.record@1",
+    "halyard-components.contact@1"
+  ],
+  "props": {
+    "name": {
+      "type": "string",
+      "default": "",
+      "doc": "The name the initials come from. Empty: the block's label."
+    },
+    "path": {
+      "type": "string",
+      "default": "",
+      "doc": "A server path to a picture. A client ignores any other value (vocabulary 8). Empty: initials."
+    }
+  }
+}

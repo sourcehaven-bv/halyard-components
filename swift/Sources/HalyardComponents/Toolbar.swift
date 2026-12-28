@@ -67,6 +67,12 @@ func isToolbarForm(_ f: PageForm) -> Bool {
     f.query != nil && !isPeriodForm(f) && f.inputs.allSatisfy { toolbarInputs.contains(inputKind($0)) }
 }
 
+/// The calendar draws only the selected period form. Leave other forms above it.
+func calendarKeep(_ forms: [PageForm]) -> Set<ID> {
+    guard let selected = periodForm(forms) else { return [] }
+    return [selected.id]
+}
+
 /// The page forms a list lens draws itself: every toolbar form, and with
 /// period the period controls (timeline). Other page forms, such as a
 /// table's quick add, are drawn above the lens.

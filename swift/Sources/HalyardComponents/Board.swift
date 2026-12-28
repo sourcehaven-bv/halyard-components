@@ -209,7 +209,8 @@ struct CardShell: View {
     @State private var targeted = false
 
     var body: some View {
-        let actions = item.blockActions(block.id)
+        let actions = item.menuActions(block)
+        let check = recordCheck(block, item.blockActions(block.id))
         item.content(for: block)
             .environment(\.recordRole, .card)
             .padding(12)
@@ -229,7 +230,12 @@ struct CardShell: View {
                 return item.bulkDrop(id, on: lane) || item.orderedDrop(id, on: lane, before: block.id)
             } isTargeted: { targeted = $0 }
             .accessibilityElement(children: .combine)
-            .accessibilityActions { ActionItems(actions: actions) { item.perform($0, subject: block.id) } }
+            .accessibilityActions {
+                ActionItems(actions: actions) { item.perform($0, subject: block.id) }
+                if let check {
+                    Button { item.perform(check.action, subject: block.id, values: checkValues(!check.on)) } label: { Text(verbatim: check.action.label) }
+                }
+            }
     }
 }
 

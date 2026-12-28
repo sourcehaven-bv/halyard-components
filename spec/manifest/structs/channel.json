@@ -1,0 +1,27 @@
+{
+  "doc": "One way to reach a person or company (vocabulary 11.14).",
+  "members": {
+    "kind": {
+      "type": "enum",
+      "values": [
+        "phone",
+        "mobile",
+        "email",
+        "web",
+        "address"
+      ],
+      "default": "address",
+      "doc": "What the value is. It sets the icon and what the client can open. An unknown kind reads as address."
+    },
+    "label": {
+      "type": "string",
+      "default": "",
+      "doc": "What to call it, such as Work."
+    },
+    "value": {
+      "type": "string",
+      "default": "",
+      "doc": "The number, address or URL as people write it. The client builds the link; the server sends no URL of its own."
+    }
+  }
+}

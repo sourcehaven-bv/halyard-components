@@ -129,6 +129,15 @@ private func checkShape(_ p: Page, _ root: TreeNode, _ lens: String) -> String? 
         for c in root.children where !kind(c, groupType) || !holds(c, ["halyard-components.metric@1", "halyard-components.chart@1", recordType, "halyard.entry@1"]) {
             return "dashboard_shape"
         }
+    case "halyard-components.agenda@1":
+        // Blocks, groups and sections of blocks and forms, and asides that hold either.
+        let types = [recordType, "halyard-components.text@1", "halyard-components.rhythm@1", "halyard-components.contact@1", "halyard.entry@1"]
+        func part(_ n: TreeNode) -> Bool {
+            isBlock(n, types) || ((kind(n, groupType) || kind(n, "halyard.section@1")) && n.children.allSatisfy { isBlock($0, types) || isPageForm($0) })
+        }
+        for c in root.children where !part(c) && !(kind(c, "halyard-components.aside@1") && c.children.allSatisfy(part)) {
+            return "agenda_shape"
+        }
     case "halyard-components.thread@1":
         for c in root.children {
             if isBlock(c, ["halyard-components.message@1", "halyard.entry@1"]) { continue }

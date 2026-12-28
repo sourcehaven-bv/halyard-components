@@ -8,12 +8,14 @@ import "./follow";
 import "./wizard";
 import { renderedDiff, sides } from "./diff";
 import { qrCode } from "./qr";
+import { rhythm } from "./rhythm";
+import { contact } from "./contact";
 import { changesTable } from "./changes";
 import { directedDiagram } from "./diagram";
 import { sortingBoard } from "./workshop";
 import { flashcard } from "./flashcard";
 import { changeRuns, navigateOf } from "./navigate";
-import { cleanLine, fieldText, initials } from "./format";
+import { cleanLine, fieldText, hue, initials } from "./format";
 import { slotStrong, toneIcon } from "./palette";
 import { actionBar, toneMark, toneMarkSvg } from "./ui";
 import { viewOf, type ViewContext } from "./view";
@@ -25,6 +27,8 @@ import {
   decodeDiagramV1,
   decodeQrV1,
   decodeChangesV1,
+  decodeContactV1,
+  decodeRhythmV1,
   type ClustersV1,
   type MatrixV1,
   type DiagramV1,
@@ -67,6 +71,8 @@ export function registerBlocks(r: Renderers): void {
   r.block(T.steps, decodeStepsV1, (it) => steps(viewOf(it.host), it.block, it.props));
   r.block(T.clusters, decodeClustersV1, (it) => workshopBlock(viewOf(it.host), it.block, it.props));
   r.block(T.matrix, decodeMatrixV1, (it) => workshopBlock(viewOf(it.host), it.block, it.props));
+  r.block(T.rhythm, decodeRhythmV1, (it) => rhythm(viewOf(it.host), it.block, it.props));
+  r.block(T.contact, decodeContactV1, (it) => contact(viewOf(it.host), it.block, it.props));
   r.block(T.qr, decodeQrV1, ({ host, block, props }) => {
     const view = viewOf(host);
     return html`<section data-hy-block=${block.id} tabindex="0" @focusin=${() => view.select(block.id)}>
@@ -395,11 +401,6 @@ function flow(view: ViewContext, block: Block, p: FlowV1): TemplateResult {
     </svg>
     ${hiddenFields(p.fields)}
   </figure>`;
-}
-
-/** A hue from a name, so a person keeps one colour. */
-export function hue(s: string): number {
-  return [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
 }
 
 /**

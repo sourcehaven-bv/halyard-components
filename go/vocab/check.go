@@ -5,6 +5,7 @@ import (
 
 	halyard "github.com/sourcehaven-bv/halyard/go"
 	"github.com/sourcehaven-bv/halyard/go/domain/action"
+	"github.com/sourcehaven-bv/halyard/go/domain/baseline"
 	"github.com/sourcehaven-bv/halyard/go/domain/manifest"
 	"github.com/sourcehaven-bv/halyard/go/domain/page"
 )
@@ -143,6 +144,8 @@ func checkShape(p *halyard.Page, root *page.Node) (bool, string) {
 		problem = checkDashboard(root)
 	case TypeThreadV1:
 		problem = checkThread(root)
+	case TypeAgendaV1:
+		problem = checkAgenda(root)
 	}
 	if problem != "" {
 		return false, problem
@@ -333,6 +336,37 @@ func checkDashboard(root *page.Node) string {
 	for _, c := range root.Children {
 		if !isKind(c, TypeGroupV1) || !holds(c, TypeMetricV1, TypeChartV1, TypeRecordV1, TypeEntry) {
 			return DashboardShape
+		}
+	}
+	return ""
+}
+
+// checkAgenda allows blocks, groups and sections of blocks and forms, and
+// asides that hold either.
+func checkAgenda(root *page.Node) string {
+	types := []string{TypeRecordV1, TypeTextV1, TypeRhythmV1, TypeContactV1, TypeEntry}
+	part := func(n *page.Node) bool {
+		if !isKind(n, TypeGroupV1) && !isKind(n, TypeSection) {
+			return isBlock(n, types...)
+		}
+		for _, c := range n.Children {
+			if !isBlock(c, types...) && !isKind(c, baseline.TypeFormV1) {
+				return false
+			}
+		}
+		return true
+	}
+	for _, c := range root.Children {
+		if part(c) {
+			continue
+		}
+		if !isKind(c, TypeAsideV1) {
+			return AgendaShape
+		}
+		for _, d := range c.Children {
+			if !part(d) {
+				return AgendaShape
+			}
 		}
 	}
 	return ""

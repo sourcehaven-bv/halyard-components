@@ -2,6 +2,7 @@ import { isQuote, linkName, type Action, type Block, type Decorated, type Markup
 import { itemName, labelOf } from "./names";
 import { html, nothing, svg, type TemplateResult } from "lit";
 import { unsafeSVG } from "lit/directives/unsafe-svg.js";
+import { checkBox, checkOf } from "./check";
 import { decorClass } from "./decor";
 import { fieldText, glyph } from "./format";
 import { icons } from "./icons";
@@ -9,6 +10,7 @@ import { confirmExternal, markdown } from "./markdown";
 import { tickOf } from "./tasks";
 import { firstNavigation, problemsAbout, type ViewContext } from "./view";
 import { knownTone, scaleStyle, slotToken, toneIcon, toneToken, type Tone } from "./palette";
+import { face } from "./face";
 import { blockProps, decorIcon, decorLooks, labelIcons, lookOf, markupProps, T, thumbPath, typeClass, type FieldLink, type FieldLook } from "./vocab";
 import type { TextId } from "./i18n";
 import { t } from "./i18n";
@@ -59,7 +61,7 @@ function saving(view: ViewContext, actionId: string): boolean {
  * Closes the menu that holds a list once an item in it is clicked. It
  * listens in the capture phase, because action buttons stop the click.
  */
-const closeOnClick = {
+export const closeOnClick = {
   handleEvent(e: Event): void {
     (e.currentTarget as HTMLElement).closest("details")?.removeAttribute("open");
   },
@@ -453,7 +455,9 @@ export function blockCard(view: ViewContext, block: Block, opts: CardOptions = {
   const url = to ? view.href(to) : null;
   // A tick is drawn as the task boxes of the text, not as a button (vocabulary 5.3).
   const tick = block.type === T.text && p.markdown ? tickOf(all) : null;
-  const actions = all.filter((a) => (a !== nav || !url) && a !== tick && a !== edit);
+  // A check is the box before the title (vocabulary 5.6).
+  const check = checkOf(block, all);
+  const actions = all.filter((a) => (a !== nav || !url) && a !== tick && a !== edit && a !== check?.action);
   const shown = new Set(fields.map((f) => f.field).filter(Boolean));
   const problems = view.problems.filter((pr) => {
     if (pr.subject !== block.id) return false;
@@ -491,11 +495,12 @@ export function blockCard(view: ViewContext, block: Block, opts: CardOptions = {
   return html`<article class=${cls.filter(Boolean).join(" ")} tabindex="0" data-hy-block=${block.id} aria-label=${block.label || nothing}
     @focus=${sel.focus} @click=${sel.click}>
     ${edit ? editCorner(view, edit, perf) : nothing}
-    ${file ? fileButton(view, file, label, fields[0]!.value ?? "", perf) : html`<header class="hy-block-head" ?hidden=${!titled && !p.key && !p.thumb && !(opts.menu && actions.length)}>
+    ${file ? fileButton(view, file, label, fields[0]!.value ?? "", perf) : html`<header class="hy-block-head" ?hidden=${!titled && !p.key && !p.thumb && !check && !(opts.menu && actions.length)}>
       <span class="hy-tone-dot" aria-hidden="true"></span>
+      ${checkBox(view, block, check)}
       ${p.key ? html`<span class="hy-key">${p.key}</span>` : nothing}
       ${opts.relation && !p.thumb ? icon(glyph(decorIcon(block.decor)) || "link", 16, "", "hy-relation-icon") : nothing}
-      ${thumbnail(view, p.thumb)}
+      ${face(view, p.face)}${thumbnail(view, p.thumb)}
       ${toneMark(p.tone)}
       ${!titled ? nothing : url ? html`<a class="hy-title hy-title-link" href=${url} @click=${follow}>${label}</a>` : html`<span class="hy-title">${label}</span>`}
       ${opts.menu && actions.length

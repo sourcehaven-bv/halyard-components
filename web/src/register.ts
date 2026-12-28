@@ -11,6 +11,7 @@ import { registerBoard } from "./board";
 import { registerCalendar } from "./calendar-view";
 import { registerCopy } from "./copy";
 import { registerDownload } from "./download";
+import { registerAgenda } from "./agenda";
 import { registerDashboard } from "./dashboard";
 import { registerInputs } from "./inputs";
 import { registerItem } from "./item";
@@ -79,6 +80,7 @@ export function registerComponents(r: Renderers, opts: ComponentOptions = {}): R
   registerTimeline(r);
   registerCalendar(r);
   registerDashboard(r);
+  registerAgenda(r);
   registerTabs(r);
   registerCopy(r);
   registerDownload(r);
@@ -165,6 +167,7 @@ function registerDecorations(r: Renderers): void {
   // lens reads them through blockProps and draws them in place. looks@1 on
   // a record is read the same way.
   for (const name of [v.T.tone, v.T.color]) r.decoration(name, (p) => ok(p as never), (content) => html`${content}`);
+  r.decoration(v.T.face, v.decodeFaceV1, (content) => html`${content}`);
   // On a page, thumb@1 draws its image before the title (vocabulary 8).
   r.decoration(v.T.thumb, v.decodeThumbV1, (content, p, at) =>
     at.on === "page" ? html`<span class="hy-title-thumb">${titleThumb(at.asset, p.path)}${content}</span>` : html`${content}`,

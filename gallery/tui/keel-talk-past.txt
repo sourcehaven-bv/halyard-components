@@ -1,0 +1,36 @@
+╭─ Keel ───────────────────────────╮╭──────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ▎ ★ Today                        ││ One-to-one with Noor                                                                                 │
+│   ☻ People                       ││ ──────────────────────────────────────────────────────────────────────────────────────────────────── │
+│   ≡ Tasks                      4 ││   You spoke on Friday 27 November. The next time is today at 14:00.                                  │
+│   ▦ Calendar                     ││                                                                                                      │
+│                                  ││   Discussed                                                                                          │
+│  DIRECT REPORTS                  ││   ▌   What we learned from the customer interviews                                                   │
+│   ☺ Noor Smit                    ││   ▌   : From Noor                                                                                    │
+│   ☺ Daan Visser                  ││       Holiday in the last week of December                                                           │
+│   ☺ Yara Haddad                  ││       : From Noor                                                                                    │
+│                                  ││                                                                                                      │
+│  WORK                            ││   Agreed                                                                                             │
+│   ☺ Milan Kovač                  ││       Ask Milan for the booking project ›                                                            │
+│   ☺ Sam Okoro                    ││       : You · : Today · Status: To do                                                                │
+│                                  ││       Send the notes of the research sessions ›                                                      │
+│  FAMILY                          ││       : Noor · : Today · Status: To do                                                               │
+│   ☺ Ines Postma                  ││                                                                                                      │
+│   ☺ Joost Postma                 ││   Notes                                                                                              │
+│                                  ││     The research with six customers went well. Noor wants more say in what we build next. The        │
+│  FRIENDS                         ││       handover to the engineers still feels late: designs arrive in the same week as the work.       │
+│   ☺ Sam Linden                   ││                                                                                                      │
+│   ☺ Femke Aalders                ││   With                                                                                               │
+│                                  ││       Noor Smit ›                                                                                    │
+│  APP                             ││       : Product designer                                                                             │
+│   ▢ About Keel                   ││                                                                                                      │
+│                                  ││   Last time                                                                                          │
+│                                  ││       Fri 20 Nov ›                                                                                   │
+│                                  ││       Talked about the new team layout. Noor is happy with it, and would like one day a week         │
+│                                  ││         without meetings.                                                                            │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+╰──────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ enter Remove · e edit · a actions · p page · : search · esc menu · tab pane · q quit · ? help

@@ -70,8 +70,8 @@ enum EditState: Equatable {
     }
 }
 
-/// A table cell drawn as an inline edit. Text, number and date keep on
-/// Return or on leaving the field, a choice on a pick, a boolean on each
+/// A table cell drawn as an inline edit. Text and number keep on Return or
+/// on leaving the field, a date on a pick in its calendar, a choice on a pick, a boolean on each
 /// toggle (core 6.5.4); typing alone never sends. Escape drops the draft.
 /// The cell says that it is saving only when that takes long, and says not
 /// saved with the refusal's problems under the cell, keeping the value sent.
@@ -141,6 +141,8 @@ struct InlineEditCell: View {
             }
             .labelsHidden()
             .accessibilityLabel(Text(verbatim: label))
+        case .date:
+            DateCell(text: draft == nil && sent != shown ? row.cell(column.field)?.value ?? "" : shown, day: shown, label: label) { set($0) }
         default:
             TextField(text: Binding(get: { shown }, set: { draft = $0; hint = nil })) { Text(verbatim: label) }
                 .textFieldStyle(.plain)
@@ -193,5 +195,48 @@ struct InlineEditCell: View {
             // A newer keep of this cell owns the state.
             if sent == v, state == .saving { state = EditState(out) }
         }
+    }
+}
+
+/// A date in a table cell: its text, which opens a calendar to pick a day
+/// or clear it.
+private struct DateCell: View {
+    @Environment(\.halyardStrings) private var strings
+    /// The day as the page says it, such as "Today 11:00".
+    let text: String
+    /// The day as `YYYY-MM-DD`, or empty.
+    let day: String
+    let label: String
+    let pick: (String) -> Void
+    @State private var open = false
+
+    var body: some View {
+        Button { open = true } label: {
+            Text(verbatim: text.isEmpty ? "–" : text).lineLimit(1)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(verbatim: label))
+        .accessibilityValue(Text(verbatim: text))
+        .popover(isPresented: $open, arrowEdge: .bottom) {
+            VStack(alignment: .trailing) {
+                DatePicker(selection: Binding(get: { parseInstant(day)?.date ?? ComponentsClock.now() }, set: { choose(isoDay($0)) }),
+                    displayedComponents: .date) { Text(verbatim: label) }
+                    .datePickerStyle(.graphical)
+                    .labelsHidden()
+                    #if os(iOS)
+                    .frame(width: 320, height: 330)
+                    #endif
+                if !day.isEmpty { Button(strings(.clear)) { choose("") } }
+            }
+            .padding()
+            .presentationCompactAdaptation(.popover)
+        }
+    }
+
+    private func choose(_ v: String) {
+        open = false
+        pick(v)
     }
 }

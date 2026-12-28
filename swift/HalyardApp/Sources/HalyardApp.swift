@@ -9,6 +9,9 @@ import SwiftUI
 @main
 struct HalyardClientApp: App {
     @State private var settings = ServerSettings()
+    /// The theme named in HALYARD_THEME, from a closed list. Any other name
+    /// is ignored.
+    private let theme: HalyardTheme? = ["keel": .keel][ProcessInfo.processInfo.environment["HALYARD_THEME"] ?? ""]
 
     init() {
         #if DEBUG && os(macOS)
@@ -19,6 +22,7 @@ struct HalyardClientApp: App {
     var body: some Scene {
         WindowGroup {
             RootView(settings: settings)
+                .halyardTheme(theme)
         }
         .defaultSize(width: 1440, height: 900)
         #if os(macOS)

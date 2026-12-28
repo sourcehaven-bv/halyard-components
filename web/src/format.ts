@@ -97,3 +97,8 @@ export function glyph(name: string): string {
 export function colorClass(slot: number | null | undefined): string {
   return slot === null || slot === undefined ? "" : `hy-slotted ${slotToken(slot)}`;
 }
+
+/** A hue from a name, so a person keeps one colour. */
+export function hue(s: string): number {
+  return [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
+}

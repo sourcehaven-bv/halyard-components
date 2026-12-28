@@ -1,0 +1,36 @@
+{
+  "name": "Rhythm as its summary",
+  "outline": "- Conversations\n  > About every week. You last spoke on Thursday 17 December.\n",
+  "declared": "- Conversations\n  > About every week. You last spoke on Thursday 17 December.\n",
+  "page": {
+    "halyard": "2.1",
+    "path": "/people/noor",
+    "title": "Noor Smit",
+    "position": "p1",
+    "blocks": [
+      {
+        "id": "rhythm",
+        "type": "halyard-components.rhythm@1",
+        "label": "Conversations",
+        "props": {
+          "summary": "About every week. You last spoke on Thursday 17 December.",
+          "from": "2026-11-20",
+          "to": "2027-01-05",
+          "moments": [
+            {
+              "at": "2026-12-10",
+              "label": "One-to-one"
+            },
+            {
+              "at": "2026-12-17",
+              "label": "One-to-one",
+              "path": "/talks/k2"
+            }
+          ],
+          "next": "2026-12-24",
+          "planned": true
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+╭─ Keel ───────────────────────────╮╭──────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ▎ ★ Today                        ││ Today                                                                                                │
+│   ☻ People                       ││ ──────────────────────────────────────────────────────────────────────────────────────────────────── │
+│   ≡ Tasks                      4 ││   You speak Noor at 14:00 and Milan at 16:00, and have four promises to keep.                        │
+│   ▦ Calendar                     ││                                                                                                      │
+│                                  ││   Add something                                                                                      │
+│  DIRECT REPORTS                  ││   ▌ * Add “Call Noor friday 14:00”                                                                   │
+│   ☺ Noor Smit                    ││     [ Add ]                                                                                          │
+│   ☺ Daan Visser                  ││                                                                                                      │
+│   ☺ Yara Haddad                  ││   Still open                                                                                         │
+│                                  ││       Read the first draft of the talk ›                                                             │
+│  WORK                            ││       : Daan Visser · Due: ! yesterday · Status: To do                                               │
+│   ☺ Milan Kovač                  ││                                                                                                      │
+│   ☺ Sam Okoro                    ││   Friday 4 December                                                                                  │
+│                                  ││       Finish the team plan ›                                                                         │
+│  FAMILY                          ││       : Milan Kovač · Status: To do                                                                  │
+│   ☺ Ines Postma                  ││       2026-12-04T11:00:00Z → 2026-12-04T11:15:00Z                                                    │
+│   ☺ Joost Postma                 ││       Book a table for Ines ›                                                                        │
+│                                  ││       : Ines Postma · Status: To do                                                                  │
+│  FRIENDS                         ││       2026-12-04T12:30:00Z → 2026-12-04T12:45:00Z                                                    │
+│   ☺ Sam Linden                   ││       Noor Smit ›                                                                                    │
+│   ☺ Femke Aalders                ││       : One-to-one · : Three topics                                                                  │
+│                                  ││       2026-12-04T14:00:00Z → 2026-12-04T14:30:00Z                                                    │
+│  APP                             ││       Milan Kovač ›                                                                                  │
+│   ▢ About Keel                   ││       : One-to-one · : Two topics                                                                    │
+│                                  ││       2026-12-04T16:00:00Z → 2026-12-04T16:30:00Z                                                    │
+│                                  ││       Ask Milan for the booking project ›                                                            │
+│                                  ││       : Noor Smit · Status: To do                                                                    │
+│                                  ││                                                                                                      │
+│                                  ││   Waiting for                                                                                        │
+│                                  ││       Return the running watch ›                                                                     │
+│                                  ││       Waiting for: Femke Aalders · Status: To do                                                     │
+│                                  ││       Send the notes of the research sessions ›                                                      │
+│                                  ││       Waiting for: Noor Smit · Status: To do                                                         │
+╰──────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ enter edit · n Plan a conversation · : search · esc menu · tab pane · q quit · ? help

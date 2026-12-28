@@ -1,0 +1,36 @@
+╭─ Keel ───────────────────────────╮╭──────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│   ★ Today                        ││ Edit task                                                                                            │
+│   ☻ People                       ││ ──────────────────────────────────────────────────────────────────────────────────────────────────── │
+│ ▎ ≡ Tasks                      4 ││ ▌ What *: Ask Milan for the booking project                                                          │
+│   ▦ Calendar                     ││   Whose *: Me                                                                                        │
+│                                  ││   Person: Noor Smit                                                                                  │
+│  DIRECT REPORTS                  ││   Due: 2026-12-04                                                                                    │
+│   ☺ Noor Smit                    ││   Time: 14:00                                                                                        │
+│   ☺ Daan Visser                  ││   Notes: - [x] Write down what Noor would lead - [ ] Ask who covers the design system - [ ] Tell     │
+│   ☺ Yara Haddad                  ││     Noor what Milan said                                                                             │
+│                                  ││     A line that starts with - [ ] becomes a box to tick.                                             │
+│  WORK                            ││   [ Save ]                                                                                           │
+│   ☺ Milan Kovač                  ││                                                                                                      │
+│   ☺ Sam Okoro                    ││                                                                                                      │
+│                                  ││                                                                                                      │
+│  FAMILY                          ││                                                                                                      │
+│   ☺ Ines Postma                  ││                                                                                                      │
+│   ☺ Joost Postma                 ││                                                                                                      │
+│                                  ││                                                                                                      │
+│  FRIENDS                         ││                                                                                                      │
+│   ☺ Sam Linden                   ││                                                                                                      │
+│   ☺ Femke Aalders                ││                                                                                                      │
+│                                  ││                                                                                                      │
+│  APP                             ││                                                                                                      │
+│   ▢ About Keel                   ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+│                                  ││                                                                                                      │
+╰──────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ enter edit · : search · esc menu · tab pane · q quit · ? help

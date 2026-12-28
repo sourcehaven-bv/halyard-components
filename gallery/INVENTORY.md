@@ -26,20 +26,20 @@ The "sample sends" column says whether the sample application's Halyard mapping
 | Category | Rows | Covered | Built | Missing | Needs core |
 |---|---|---|---|---|---|
 | Values | 24 | 20 | 4 | 0 | 0 |
-| Inputs | 23 | 17 | 6 | 0 | 0 |
+| Inputs | 26 | 18 | 8 | 0 | 0 |
 | Board | 8 | 6 | 2 | 0 | 0 |
-| Table | 6 | 5 | 1 | 0 | 0 |
+| Table | 7 | 5 | 2 | 0 | 0 |
 | Calendar | 3 | 3 | 0 | 0 | 0 |
 | Timeline | 2 | 1 | 1 | 0 | 0 |
 | Dashboard | 8 | 7 | 1 | 0 | 0 |
 | Thread | 6 | 4 | 2 | 0 | 0 |
 | History | 4 | 4 | 0 | 0 | 0 |
-| Item | 17 | 11 | 6 | 0 | 0 |
+| Item | 24 | 11 | 13 | 0 | 0 |
 | Navigation | 9 | 7 | 2 | 0 | 0 |
-| Overlays | 7 | 6 | 1 | 0 | 0 |
+| Overlays | 8 | 6 | 2 | 0 | 0 |
 | Feedback | 4 | 4 | 0 | 0 | 0 |
 | Toolbar | 2 | 2 | 0 | 0 | 0 |
-| **All** | **123** | **97** | **26** | **0** | **0** |
+| **All** | **135** | **98** | **37** | **0** | **0** |
 
 ## Rows
 
@@ -122,6 +122,7 @@ The "sample sends" column says whether the sample application's Halyard mapping
 |---|---|---|---|---|---|---|---|
 | Grouped table | `src/views/ListView.vue`<br>`src/components/lists/EntityList.vue`<br>`pkg/table/RlTable.vue`<br>`RlTableSection.vue`<br>`RlTableRow.vue` | Sections of rows with a title column and configured columns; collapse and 'show more' per section. | Sort by header (shift for more keys); j/k, Enter opens; select rows. | Components: `table@1` with `group@1`, toolbar sort form (vocabulary 5.1), `count`. | Covered | yes | `w-table-grouped` |
 | Toggle cell | `src/components/lists/ListToggleCell.vue` | A checkbox or switch in a cell. | Click flips the value at once; it reverts on error. | Components: a field action drawn as the cell value (vocabulary 5) with `optimistic: set`. | Covered | yes | `w-table-toggle-cell` |
+| Rows to tick off | Tasks app | A check box before a row's title. | Click the box to mark the row as done; it reverts on a refusal. | Components: a block action on `record@1` with `props.check` (vocabulary 5.6). | Built | no | `w-table-check` |
 | Bulk action bar | `pkg/data/RlBulkActionBar.vue` | The selected count, actions (add to pile, export, delete) and Clear. | Select rows; run an action for all; Escape clears. | Core: bulk actions (`many: true`, 6.8). | Covered | yes | `w-table-bulk` |
 | Pagination | `src/components/lists/Pagination.vue`<br>`pkg/data/RlPagination.vue` | Page numbers with an ellipsis, previous and next. | Click a page, previous or next. | Components: page actions with `intent: replace` and the page number in `footer`. | Covered | yes | `w-table-pagination` |
 | Spreadsheet grid | `src/views/GridView.vue` | Rows per owner, one column per weekday, row and day totals, an add-row form. | Edit cells in place; arrow keys; paste a block; save on leave; previous and next week. | Components: `table@1` whose day cells are `number` inline edits (`props.edit`, vocabulary 5.2); a totals row without the edit class; page actions for the weeks. | Built | no | `w-table-grid` |
@@ -199,6 +200,8 @@ The "sample sends" column says whether the sample application's Halyard mapping
 | Command output | `src/components/entity/CommandModal.vue`<br>`src/components/common/ScriptErrorPanel.vue` | Streaming output lines, a status, files to download; a script error with message, file:line and stack. | Download; copy; close. | Components: `log@1`, `download@1`, `text@1`. | Covered | yes | `w-item-command-output` |
 | Flashcard | None: for a practice-test app | A card with a front and a back, such as a word and its translation, and an optional picture on the back. | Click, Space or Enter flips it; Knew it and Not yet show once the back shows. | Components: `flashcard@1` with block actions (vocabulary 11.10). | Built | no | `w-flashcard` |
 | QR code | Event invitation | A QR code with a readable address. | Scan the code or copy the link. | `qr@1` (vocabulary 11.12). | Built | no | `w-qr` |
+| Contact | Keel | A person with numbers, addresses and pages. | Call, write, open the page or the map. | `contact@1` (vocabulary 11.14). | Built | no | `w-item-contact` |
+| Agenda | Keel | A day or a person as one flowing page: an opening sentence, records with times, boxes and faces, a rhythm of talks and an aside. | Tick a task, add a line, open a record. | `agenda@1`, `rhythm@1`, `face@1` (vocabulary 11.15, 11.16). | Built | no | `w-agenda-day` |
 | Team workshop | Team retrospective example | Grouped ideas, priorities and process diagram. | Review placements and the steps in the process. | `steps@1`, `clusters@1`, `matrix@1` and `diagram@1` (vocabulary 11.11). | Built | no | `w-workshop` |
 | Assignment by drop | Coral DPIA mockup: people onto questions, measures onto risks | A pool of people beside questions, each with its assigned people; measures beside risks. | Drag a person onto several questions (the person stays); remove one with its button; drag a measure onto a risk. The block's twin picks the target by keyboard. | Core `drop` gesture on the item lens with `props.keep` (vocabulary 3), `group@1` targets, a block action to remove. | Built | no | `w-assign` |
 
