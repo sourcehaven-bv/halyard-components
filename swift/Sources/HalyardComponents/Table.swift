@@ -109,6 +109,8 @@ struct WideTable: View {
                 }
             }
         }
+        .onChange(of: picked, initial: true) { _, ids in item.commandSelection(ids) }
+        .onDisappear { item.commandSelection([]) }
         .contextMenu(forSelectionType: ID.self) { ids in
             if ids.count == 1, let id = ids.first, let block = item.page.blocks.first(where: { $0.id == id }) {
                 ActionItems(actions: item.menuActions(block)) { item.perform($0, subject: id) }
