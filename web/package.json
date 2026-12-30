@@ -52,6 +52,6 @@
     "@milkdown/preset-gfm": "7.27.0",
     "@milkdown/prose": "7.27.0",
     "@milkdown/utils": "7.27.0",
-    "re2js": "^2.13.0"
+    "re2js": "^2.13.1"
   }
 }
