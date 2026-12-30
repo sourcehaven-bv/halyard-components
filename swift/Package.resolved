@@ -1,5 +1,5 @@
 {
-  "originHash" : "a81fb67f85bc821d31b990e4576394152e7612b0066c6d61e1fca4ec49a762dc",
+  "originHash" : "2b7ee64f179985c0c942c17c5d80168eeb94ec811f8ab4680a64e42204cfba66",
   "pins" : [
     {
       "identity" : "buttermilk",
@@ -14,7 +14,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/sourcehaven-bv/halyard",
       "state" : {
-        "revision" : "399538dbe71d4a4a1c5508dedc7c1079a608c190"
+        "revision" : "6996d6fdd22f506a065fc0ea1065ea62f675e4af"
       }
     },
     {
