@@ -146,8 +146,9 @@ struct LaneView: View {
                     }
                     if let f = quickAdd { QuickAdd(item: item, form: f) }
                 }
-                .frame(width: 300)
-                .containerRelativeFrame(.horizontal) { w, _ in min(300, w * 0.86) }
+                .padding(10)
+                .containerRelativeFrame(.horizontal) { w, _ in min(340, w * 0.84) }
+                .background(.quaternary.opacity(0.35), in: .rect(cornerRadius: 16))
             }
         }
         .background(targeted ? accent.opacity(0.08) : .clear, in: RoundedRectangle(cornerRadius: 8))
@@ -177,7 +178,12 @@ struct LaneView: View {
             Spacer()
             let actions = item.markupActions(m.id)
             if !actions.isEmpty { ActionMenu(actions: actions, subject: m.id) }
-            Button { collapsed = true } label: { Image(systemName: "chevron.left") }
+            Button { collapsed = true } label: {
+                Image(systemName: "chevron.left")
+                    #if os(iOS)
+                    .frame(width: 44, height: 44).contentShape(Rectangle())
+                    #endif
+            }
                 .buttonStyle(.borderless)
                 .accessibilityLabel(Text(verbatim: strings.collapse(strings.itemName(m.name))))
         }
@@ -186,6 +192,11 @@ struct LaneView: View {
 
     private func list(_ cards: [Block], _ m: Markup, _ p: Components.GroupV1?) -> some View {
         LazyVStack(alignment: .leading, spacing: 8) {
+            if cards.isEmpty && (p?.count ?? 0) <= 0 {
+                Text(verbatim: strings(.none)).font(.callout).foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, minHeight: 56)
+                    .overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(.quaternary, style: StrokeStyle(lineWidth: 1, dash: [5, 4])) }
+            }
             ForEach(cards) { card in
                 CardShell(item: item, block: card, lane: m.id).reviewTarget(card.id)
             }

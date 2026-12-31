@@ -96,141 +96,227 @@ func timelineBounds(_ rows: [TimelineRow], today: Date = ComponentsClock.now(), 
     return (start, min(max(days, 14), 3660))
 }
 
-/// timeline@1: a gantt chart. Labels on the left, bars on a day axis with
-/// group summary bars, depends arrows and a today line. Bars with a drag
-/// action move by dragging the body, and resize by their ends.
+/// Keep both rulers in the same scroll view as the bars. Only the visible
+/// dates are painted, even when the schedule covers several years.
 struct TimelineLens: View {
-    @Environment(\.timeZone) private var timeZone
-    @Environment(\.halyardStrings) private var strings
     let item: LensItem<Components.TimelineV1>
-    @State private var dayWidth: CGFloat = 28
+    @Environment(\.halyardStrings) private var strings
+    @State private var day: CGFloat = 28
+    @State private var width: CGFloat = 230
+    @GestureState private var adjustment: CGFloat = 0
+    @State private var hovered: ID?
+    @FocusState private var focused: ID?
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
+    #if os(iOS)
+    @ScaledMetric(relativeTo: .subheadline) private var rowHeight: CGFloat = 50
+    #else
     private let rowHeight: CGFloat = 34
-    private let labelWidth: CGFloat = 230
+    #endif
+    private let header: CGFloat = 46
+
+    @Environment(\.timeZone) private var timeZone
 
     var body: some View {
-        let cal = zoneCalendar(timeZone)
-        let rows = timelineRows(item.root, calendar: cal)
-        let bounds = timelineBounds(rows, calendar: cal)
-        VStack(spacing: 0) {
-            HStack {
-                Spacer()
-                Button { dayWidth = max(6, dayWidth / 1.5) } label: { Image(systemName: "minus.magnifyingglass") }
-                    .accessibilityLabel(Text(verbatim: strings(.zoomOut)))
-                Button { dayWidth = min(80, dayWidth * 1.5) } label: { Image(systemName: "plus.magnifyingglass") }
-                    .accessibilityLabel(Text(verbatim: strings(.zoomIn)))
-            }
-            .buttonStyle(.borderless)
-            .padding(.horizontal)
-            .padding(.vertical, 4)
-            // One scroll view for both axes: the labels scroll with the bars.
-            ScrollViewReader { proxy in
-                ScrollView([.vertical, .horizontal]) {
-                    ZStack(alignment: .topLeading) {
-                        // The axis is drawn in chunks: one canvas over years of days is too large to draw.
-                        HStack(spacing: 0) {
-                            ForEach(Array(stride(from: 0, to: bounds.days, by: 14)), id: \.self) { first in
-                                Axis(start: cal.date(byAdding: .day, value: first, to: bounds.start) ?? bounds.start,
-                                    days: min(14, bounds.days - first), dayWidth: dayWidth,
-                                    height: 30 + CGFloat(rows.count) * rowHeight)
-                                    .id("axis\(first)")
-                            }
-                        }
-                        .padding(.leading, labelWidth)
-                        LazyVStack(alignment: .leading, spacing: 0) {
-                            Color.clear.frame(height: 30)
-                            ForEach(rows) { row in
-                                HStack(spacing: 0) {
-                                    label(row).reviewTarget(row.id)
-                                        .frame(width: labelWidth)
-                                        .background(.background)
-                                    BarTrack(item: item, row: row, origin: bounds.start, dayWidth: dayWidth).reviewTarget(row.id)
-                                        .frame(width: CGFloat(bounds.days) * dayWidth, height: rowHeight, alignment: .leading)
+        let calendar = zoneCalendar(timeZone)
+        let rows = timelineRows(item.root, calendar: calendar)
+        let bounds = timelineBounds(rows, calendar: calendar)
+        GeometryReader { pane in
+            #if os(iOS)
+            let limit = max(112, pane.size.width * 0.38)
+            #else
+            let limit = max(130, pane.size.width * 0.55)
+            #endif
+            let base = min(width, limit)
+            let ruler = min(max(base + adjustment, 130), limit)
+            let today = calendar.dateComponents([.day], from: bounds.start, to: ComponentsClock.now()).day ?? 0
+            let focus = (0..<bounds.days).contains(today) ? today : 0
+            let start = max(0, CGFloat(focus) * day - (pane.size.width - ruler) / 2)
+            let size = CGSize(width: max(pane.size.width, ruler + CGFloat(bounds.days) * day),
+                              height: max(pane.size.height, header + CGFloat(rows.count) * rowHeight))
+            ScrollViewReader { reader in
+                ScrollView([.horizontal, .vertical]) {
+                    GeometryReader { content in
+                        let frame = content.frame(in: .scrollView)
+                        let x = -frame.minX
+                        let y = -frame.minY
+                        let visible = max(0, pane.size.width - ruler)
+                        ZStack(alignment: .topLeading) {
+                            TimelineDates(origin: bounds.start, day: day, scroll: x, header: false)
+                                .frame(width: visible, height: pane.size.height)
+                                .offset(x: ruler + x, y: y)
+                                .allowsHitTesting(false)
+                            LazyVStack(alignment: .leading, spacing: 0) {
+                                ForEach(rows) { row in
+                                    BarTrack(item: item, row: row, origin: bounds.start, dayWidth: day)
+                                        .reviewTarget(row.id)
+                                        .frame(width: size.width - ruler, height: rowHeight, alignment: .leading)
                                 }
                             }
-                        }
-                        if CGFloat(bounds.days) * dayWidth < 16_000 {
-                            Arrows(links: dependsLinks, rows: rows, origin: bounds.start, dayWidth: dayWidth, rowHeight: rowHeight)
-                                .padding(.leading, labelWidth)
+                            .padding(.leading, ruler).padding(.top, header)
+                            if size.width < 16_000 && size.height < 16_000 {
+                                Arrows(links: (item.page.links ?? []).filter { $0.kind == "halyard-components.depends@1" },
+                                       rows: rows, origin: bounds.start, dayWidth: day, rowHeight: rowHeight)
+                                    .padding(.leading, ruler).padding(.top, header - 30)
+                                    .allowsHitTesting(false)
+                            }
+                            LazyVStack(spacing: 0) {
+                                ForEach(rows) { row in
+                                    label(row).reviewTarget(row.id)
+                                }
+                            }
+                            .padding(.top, header)
+                            .frame(width: ruler, height: size.height, alignment: .top)
+                            .background(.background)
+                            .offset(x: x)
+                            HStack(spacing: 0) {
+                                Text(verbatim: strings(.name)).font(.subheadline.weight(.semibold))
+                                    .foregroundStyle(.secondary).padding(.leading, 14)
+                                    .frame(width: ruler, alignment: .leading)
+                                TimelineDates(origin: bounds.start, day: day, scroll: x, header: true)
+                                    .frame(width: visible).clipped()
+                            }
+                            .frame(height: header)
+                            .background(.background)
+                            .overlay(alignment: .bottom) { Divider() }
+                            .offset(x: x, y: y)
+                            #if os(iOS)
+                            Rectangle().fill(.separator).frame(width: 1, height: pane.size.height)
+                                .offset(x: ruler + x, y: y)
+                            #else
+                            separator(height: pane.size.height, base: base, limit: limit)
+                                .offset(x: ruler + x - 4, y: y)
+                            #endif
+                            Color.clear.frame(width: 1, height: 1).id("initialDate")
+                                .padding(.leading, start)
                                 .allowsHitTesting(false)
                         }
+                        .frame(width: size.width, height: size.height, alignment: .topLeading)
                     }
+                    .frame(width: size.width, height: size.height)
                 }
                 .onAppear {
-                    // Start near today, or at the first bar when today is outside the range.
-                    let today = cal.dateComponents([.day], from: bounds.start, to: ComponentsClock.now()).day ?? 0
-                    let first = rows.compactMap(\.span).map(\.start).min().map {
-                        cal.dateComponents([.day], from: bounds.start, to: $0).day ?? 0
-                    } ?? 0
-                    let target = (0..<bounds.days).contains(today) ? today : first
-                    if target > 40 { proxy.scrollTo("axis\(max(0, target - 10) / 14 * 14)", anchor: .topLeading) }
+                    if start > 0 { reader.scrollTo("initialDate", anchor: .topLeading) }
                 }
             }
         }
+        .clipped()
         .safeAreaInset(edge: .top) { Notices(problems: item.problems, warnings: item.warnings) }
+        .toolbar {
+            ToolbarItemGroup { zoom }
+        }
     }
 
-    private var dependsLinks: [Halyard.Link] {
-        (item.page.links ?? []).filter { $0.kind == "halyard-components.depends@1" }
+    @ViewBuilder private var zoom: some View {
+        Button { day = max(6, day / 1.5) } label: {
+            Label(strings(.zoomOut), systemImage: "minus.magnifyingglass")
+        }.disabled(day <= 6).help(strings(.zoomOut))
+        Button { day = min(80, day * 1.5) } label: {
+            Label(strings(.zoomIn), systemImage: "plus.magnifyingglass")
+        }.disabled(day >= 80).help(strings(.zoomIn))
     }
 
-    @ViewBuilder
+    #if os(macOS)
+    private func separator(height: CGFloat, base: CGFloat, limit: CGFloat) -> some View {
+        Rectangle().fill(.separator).frame(width: 1, height: height).frame(width: 8)
+            .contentShape(Rectangle())
+            .onHover { inside in
+                if inside { NSCursor.resizeLeftRight.push() } else { NSCursor.pop() }
+            }
+            .gesture(DragGesture(coordinateSpace: .global)
+                .updating($adjustment) { value, state, _ in state = value.translation.width }
+                .onEnded { value in width = min(max(base + value.translation.width, 130), limit) })
+            .accessibilityLabel(strings(.name))
+            .accessibilityAdjustableAction { direction in
+                width = min(max(base + (direction == .increment ? 12 : -12), 130), limit)
+            }
+    }
+
+    #endif
+
     private func label(_ row: TimelineRow) -> some View {
         let actions = row.block.map { item.blockActions($0.id) } ?? item.markupActions(row.id)
-        HStack(spacing: 6) {
-            if row.block == nil { Image(systemName: "chevron.down").font(.caption2).foregroundStyle(.secondary) }
+        let group = row.block == nil
+        return HStack(spacing: 5) {
             KeyText(key: row.key)
-            Text(verbatim: row.label).font(row.block == nil ? .subheadline.weight(.semibold) : .subheadline).lineLimit(1)
+            Text(verbatim: row.label).font(.subheadline.weight(group ? .semibold : .regular))
+                #if os(iOS)
+                .lineLimit(2)
+                #else
+                .lineLimit(1).help(Text(verbatim: row.label))
+                #endif
             Spacer(minLength: 0)
-            if !actions.isEmpty { ActionMenu(actions: actions, subject: row.id) }
+            #if os(macOS)
+            if !actions.isEmpty {
+                ActionMenu(actions: actions, subject: row.id)
+                    .focused($focused, equals: row.id)
+                    .opacity(voiceOver || hovered == row.id || focused == row.id ? 1 : 0)
+            }
+            #endif
         }
-        .padding(.leading, 8 + CGFloat(row.depth) * 12)
+        .padding(.leading, 14 + CGFloat(row.depth) * 14)
         .padding(.trailing, 6)
         .frame(height: rowHeight)
         .contentShape(Rectangle())
+        #if os(macOS)
+        .onHover { inside in
+            if inside { hovered = row.id } else if hovered == row.id { hovered = nil }
+        }
+        #else
+        .accessibilityActions { ActionItems(actions: actions) { item.perform($0, subject: row.id) } }
+        #endif
         .onTapGesture { if let b = row.block, let a = item.primaryAction(b.id) { item.perform(a, subject: b.id) } }
         .contextMenu { ActionItems(actions: actions) { item.perform($0, subject: row.id) } }
     }
 }
 
-/// Day ticks, month labels and the today line.
-struct Axis: View {
+private struct TimelineDates: View {
     @Environment(\.timeZone) private var timeZone
-    let start: Date
-    let days: Int
-    let dayWidth: CGFloat
-    let height: CGFloat
+    let origin: Date
+    let day: CGFloat
+    let scroll: CGFloat
+    let header: Bool
 
     var body: some View {
-        Canvas { ctx, size in
-            let cal = zoneCalendar(timeZone)
-            let step = dayWidth < 12 ? 7 : 1
-            for i in stride(from: 0, to: days, by: step) {
-                guard let d = cal.date(byAdding: .day, value: i, to: start) else { continue }
-                let x = CGFloat(i) * dayWidth
-                let weekend = cal.isDateInWeekend(d)
-                if weekend, step == 1 {
-                    ctx.fill(Path(CGRect(x: x, y: 30, width: dayWidth, height: size.height - 30)), with: .color(.secondary.opacity(0.06)))
+        Canvas { context, size in
+            let calendar = zoneCalendar(timeZone)
+            let first = Int(floor(scroll / day))
+            let today = ComponentsClock.now()
+            for index in first...first + Int(ceil(size.width / day)) {
+                guard let date = calendar.date(byAdding: .day, value: index, to: origin) else { continue }
+                let x = CGFloat(index) * day - scroll
+                let current = calendar.isDate(date, inSameDayAs: today)
+                let start = calendar.component(.day, from: date) == 1
+                let tick = day >= 20 || calendar.component(.weekday, from: date) == calendar.firstWeekday
+                if header {
+                    if start || index == first {
+                        let text = context.resolve(Text(date, format: inZone(.dateTime.month(.abbreviated).year(), calendar)).font(.caption.weight(.semibold)))
+                        let left = max(0, x) + 6
+                        if let end = calendar.dateInterval(of: .month, for: date)?.end,
+                           let remaining = calendar.dateComponents([.day], from: date, to: end).day,
+                           left + text.measure(in: size).width <= min(size.width, x + CGFloat(remaining) * day) {
+                            context.draw(text, at: CGPoint(x: left, y: 12), anchor: .leading)
+                        }
+                    }
+                    if tick {
+                        context.draw(Text(date, format: inZone(.dateTime.day(), calendar)).font(.caption)
+                            .foregroundColor(current ? .red : .secondary), at: CGPoint(x: x + day / 2, y: 30))
+                    }
+                    if current {
+                        context.fill(Path(ellipseIn: CGRect(x: x + day / 2 - 3, y: size.height - 6, width: 6, height: 6)), with: .color(.red))
+                    }
+                } else {
+                    if calendar.isDateInWeekend(date) {
+                        context.fill(Path(CGRect(x: x, y: 0, width: day, height: size.height)), with: .color(.secondary.opacity(0.055)))
+                    }
+                    if tick || start {
+                        context.fill(Path(CGRect(x: x, y: 0, width: 1, height: size.height)), with: .color(.secondary.opacity(start ? 0.24 : 0.11)))
+                    }
+                    if current {
+                        context.fill(Path(CGRect(x: x + day / 2 - 0.5, y: 0, width: 1, height: size.height)), with: .color(.red.opacity(0.72)))
+                    }
                 }
-                ctx.stroke(Path { $0.move(to: CGPoint(x: x, y: 22)); $0.addLine(to: CGPoint(x: x, y: size.height)) },
-                    with: .color(.secondary.opacity(0.12)))
-                let dayNumber = cal.component(.day, from: d)
-                if dayWidth >= 18 || dayNumber == 1 || step == 7 {
-                    ctx.draw(Text(verbatim: "\(dayNumber)").font(.caption2).foregroundStyle(.secondary), at: CGPoint(x: x + dayWidth / 2, y: 22))
-                }
-                if dayNumber == 1 || i == 0 {
-                    ctx.draw(Text(d, format: inZone(.dateTime.month(.abbreviated).year(), cal)).font(.caption.weight(.semibold)),
-                        at: CGPoint(x: x + 2, y: 8), anchor: .leading)
-                }
-            }
-            let today = cal.dateComponents([.day], from: start, to: cal.startOfDay(for: ComponentsClock.now())).day ?? -1
-            if today >= 0, today < days {
-                let x = CGFloat(today) * dayWidth + dayWidth / 2
-                ctx.stroke(Path { $0.move(to: CGPoint(x: x, y: 28)); $0.addLine(to: CGPoint(x: x, y: size.height)) },
-                    with: .color(.red.opacity(0.7)), lineWidth: 1.5)
             }
         }
-        .frame(width: CGFloat(days) * dayWidth, height: height)
-        .accessibilityHidden(true)
     }
 }
 

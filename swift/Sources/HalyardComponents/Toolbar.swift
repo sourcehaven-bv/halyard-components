@@ -307,6 +307,7 @@ struct ListToolbarFrame<P, Content: View>: View {
 /// period controls. In a region, where the page has no toolbar of its own,
 /// the controls are a bar above the lens.
 struct ListToolbarModifier<P>: ViewModifier {
+    @Environment(\.halyardStrings) private var strings
     let item: LensItem<P>
     let toolbar: ListToolbar
     @State private var editing: ToolbarInput.ID?
@@ -314,8 +315,8 @@ struct ListToolbarModifier<P>: ViewModifier {
     func body(content: Content) -> some View {
         let inline = item.region != nil
         let searchable = inline ? nil : toolbar.searches.first
-        let fields = toolbar.searches.filter { $0.id != searchable?.id }
-        let chips = toolbar.filters.filter(\.isSet)
+        let fields = inline || !compact ? toolbar.searches.filter { $0.id != searchable?.id } : []
+        let chips = filters.filter(\.isSet)
         content
             .modifier(SearchableIf(item: item, input: searchable, drawer: toolbar.period != nil))
             #if os(iOS)
@@ -327,7 +328,11 @@ struct ListToolbarModifier<P>: ViewModifier {
                     ToolbarItemGroup(placement: .automatic) { menus }
                     if let p = toolbar.period {
                         #if os(iOS)
-                        ToolbarItemGroup(placement: .bottomBar) { PeriodButtons(item: item, period: p) }
+                        ToolbarItem(placement: .primaryAction) {
+                            Menu { PeriodButtons(item: item, period: p) } label: {
+                                Label(strings(.scale), systemImage: "calendar")
+                            }
+                        }
                         #else
                         ToolbarItemGroup(placement: .navigation) { PeriodButtons(item: item, period: p) }
                         #endif
@@ -351,15 +356,26 @@ struct ListToolbarModifier<P>: ViewModifier {
                     .background(.bar)
                 }
             }
-            .sheet(item: Binding(get: { editing.flatMap { id in toolbar.filters.first { $0.id == id } } },
+            .sheet(item: Binding(get: { editing.flatMap { id in filters.first { $0.id == id } } },
                 set: { editing = $0?.id })) { f in
                 FilterEditor(filter: f) { item.run($0) }
             }
     }
 
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
+    private var compact: Bool { sizeClass == .compact }
+
+    // Only the primary search needs a permanent field on a phone. Keep
+    // extra text criteria editable with the filters, including active chips.
+    private var filters: [ToolbarInput] {
+        guard compact, item.region == nil else { return toolbar.filters }
+        return toolbar.filters + toolbar.searches.dropFirst()
+    }
+
     @ViewBuilder private var menus: some View {
         if let s = toolbar.sort { SortMenu(item: item, sort: s) }
-        if !toolbar.filters.isEmpty { FilterMenu(item: item, filters: toolbar.filters) { editing = $0 } }
+        if !filters.isEmpty { FilterMenu(item: item, filters: filters) { editing = $0 } }
     }
 }
 
@@ -579,7 +595,7 @@ struct FilterChip<P>: View {
         let value = filter.valueText
         HStack(spacing: 4) {
             let text = Text(verbatim: value.isEmpty ? filter.label : "\(filter.label): \(value)").lineLimit(1)
-            if ["date", "number"].contains(filter.kind) {
+            if ["date", "number", "text"].contains(filter.kind) {
                 Button(action: edit) { text }.buttonStyle(.plain)
             } else {
                 text
@@ -641,7 +657,7 @@ struct FilterEditor: View {
         }
         .padding()
         .frame(minWidth: 300)
-        .presentationDetents([.medium])
+        .presentationDetents([.medium, .large])
     }
 
     private func apply() {
