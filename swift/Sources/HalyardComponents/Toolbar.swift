@@ -352,6 +352,9 @@ struct ListToolbarModifier<P>: ViewModifier {
                         }
                         .padding(.horizontal)
                         .padding(.vertical, 6)
+                        #if os(iOS)
+                        .padding(.bottom, chips.isEmpty ? 0 : 6)
+                        #endif
                     }
                     .background(.bar)
                 }
@@ -607,7 +610,7 @@ struct FilterChip<P>: View {
         }
         .font(.callout)
         .padding(.horizontal, 8)
-        .padding(.vertical, 3)
+        .padding(.vertical, 5)
         .background(accent.opacity(0.12), in: Capsule())
     }
 }

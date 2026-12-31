@@ -86,6 +86,9 @@ struct CalendarLens: View {
             case .week, .day: DayColumns(item: item, days: days, events: events, cal: cal)
             }
         }
+        #if os(iOS)
+        .padding(.bottom, 12)
+        #endif
         .safeAreaInset(edge: .top) { Notices(problems: item.problems, warnings: item.warnings) }
     }
 
