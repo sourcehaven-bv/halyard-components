@@ -71,6 +71,12 @@ func touches(_ e: CalendarEvent, _ day: Date, calendar cal: Calendar = .current)
 /// period in the page props and the period controls as page actions; events
 /// with a drag action move to another day by dragging.
 struct CalendarLens: View {
+    #if os(iOS)
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+    private var headerPadding: CGFloat { verticalSizeClass == .compact ? 0 : 8 }
+    #else
+    private let headerPadding: CGFloat = 8
+    #endif
     let item: LensItem<Components.CalendarV1>
     @Environment(\.timeZone) private var timeZone
 
@@ -82,10 +88,19 @@ struct CalendarLens: View {
         VStack(spacing: 0) {
             header(anchor, cal)
             switch item.props.view {
-            case .month: MonthGrid(item: item, days: days, anchor: anchor, events: events, cal: cal)
+            case .month:
+                GeometryReader { area in
+                    ScrollView {
+                        MonthGrid(item: item, days: days, anchor: anchor, events: events, cal: cal)
+                            .frame(minHeight: area.size.height)
+                    }
+                }
             case .week, .day: DayColumns(item: item, days: days, events: events, cal: cal)
             }
         }
+        #if os(iOS)
+        .padding(.bottom, 12)
+        #endif
         .safeAreaInset(edge: .top) { Notices(problems: item.problems, warnings: item.warnings) }
     }
 
@@ -117,7 +132,7 @@ struct CalendarLens: View {
         }
         .buttonStyle(.bordered)
         .padding(.horizontal)
-        .padding(.vertical, 8)
+        .padding(.vertical, headerPadding)
     }
 }
 
@@ -155,6 +170,12 @@ struct MonthGrid: View {
 
 /// One day of the month grid: its number and its events; a drop moves an event here.
 struct DayCell: View {
+    #if os(iOS)
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+    private var compact: Bool { verticalSizeClass == .compact }
+    #else
+    private let compact = false
+    #endif
     @Environment(\.halyardAccent) private var accent
     let item: LensItem<Components.CalendarV1>
     let day: Date
@@ -164,14 +185,17 @@ struct DayCell: View {
     @State private var targeted = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            number
-            ForEach(Array(events.prefix(4))) { e in EventChip(item: item, event: e, compact: true).reviewTarget(e.id) }
-            if events.count > 4 { Text(verbatim: "+\(events.count - 4)").font(.caption2).foregroundStyle(.secondary) }
-            Spacer(minLength: 0)
+        let layout = compact ? AnyLayout(HStackLayout(alignment: .top, spacing: 2))
+                             : AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
+        layout {
+            number.fixedSize()
+            VStack(alignment: .leading, spacing: 2) {
+                ForEach(Array(events.prefix(4))) { e in EventChip(item: item, event: e, compact: true).reviewTarget(e.id) }
+                if events.count > 4 { Text(verbatim: "+\(events.count - 4)").font(.caption2).foregroundStyle(.secondary) }
+            }
         }
-        .padding(3)
-        .frame(maxWidth: .infinity, minHeight: 84, maxHeight: .infinity, alignment: .topLeading)
+        .padding(compact ? 1 : 3)
+        .frame(maxWidth: .infinity, minHeight: compact ? 24 : 84, maxHeight: .infinity, alignment: .topLeading)
         .background(fill)
         .dropDestination(for: String.self) { ids, _ in
             guard let id = (ids.first.map { ID($0) }) else { return false }

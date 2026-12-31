@@ -325,7 +325,11 @@ struct ListToolbarModifier<P>: ViewModifier {
             #endif
             .toolbar {
                 if !inline {
+                    #if os(iOS)
+                    ToolbarItemGroup(placement: UIDevice.current.userInterfaceIdiom == .phone ? .secondaryAction : .automatic) { menus }
+                    #else
                     ToolbarItemGroup(placement: .automatic) { menus }
+                    #endif
                     if let p = toolbar.period {
                         #if os(iOS)
                         ToolbarItem(placement: .primaryAction) {
@@ -352,6 +356,9 @@ struct ListToolbarModifier<P>: ViewModifier {
                         }
                         .padding(.horizontal)
                         .padding(.vertical, 6)
+                        #if os(iOS)
+                        .padding(.bottom, chips.isEmpty ? 0 : 6)
+                        #endif
                     }
                     .background(.bar)
                 }
@@ -547,6 +554,19 @@ struct FilterMenu<P>: View {
     let edit: (ToolbarInput.ID) -> Void
 
     var body: some View {
+        #if os(iOS)
+        // The phone's More menu already groups secondary actions.
+        if UIDevice.current.userInterfaceIdiom == .phone, item.region == nil, filters.count == 1, let only = filters.first {
+            control(only)
+        } else {
+            grouped
+        }
+        #else
+        grouped
+        #endif
+    }
+
+    @ViewBuilder private var grouped: some View {
         let set = filters.contains(where: \.isSet)
         Menu {
             ForEach(filters) { f in control(f) }
@@ -607,7 +627,7 @@ struct FilterChip<P>: View {
         }
         .font(.callout)
         .padding(.horizontal, 8)
-        .padding(.vertical, 3)
+        .padding(.vertical, 5)
         .background(accent.opacity(0.12), in: Capsule())
     }
 }

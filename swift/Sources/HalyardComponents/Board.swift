@@ -147,7 +147,17 @@ struct LaneView: View {
                     if let f = quickAdd { QuickAdd(item: item, form: f) }
                 }
                 .padding(10)
-                .containerRelativeFrame(.horizontal) { w, _ in min(340, w * 0.84) }
+                .containerRelativeFrame(.horizontal) { w, _ in
+                    #if os(iOS)
+                    // Keep a peek at the next lane on narrow screens. Fit whole lanes when possible.
+                    let capacity = ((w - 16) / (194 + 16)).rounded(.down)
+                    if capacity >= 2 {
+                        let lanes = item.root.children.filter { $0.markup?.kind == groupType }.count
+                        return min(340, (w - 16) / min(capacity, CGFloat(max(1, lanes))) - 16)
+                    }
+                    #endif
+                    return min(340, w * 0.84)
+                }
                 .background(.quaternary.opacity(0.35), in: .rect(cornerRadius: 16))
             }
         }
