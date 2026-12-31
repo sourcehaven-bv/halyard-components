@@ -45,13 +45,13 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "@milkdown/core": "7.27.0",
-    "@milkdown/ctx": "7.27.0",
-    "@milkdown/plugin-history": "7.27.0",
-    "@milkdown/preset-commonmark": "7.27.0",
-    "@milkdown/preset-gfm": "7.27.0",
-    "@milkdown/prose": "7.27.0",
-    "@milkdown/utils": "7.27.0",
+    "@milkdown/core": "7.28.0",
+    "@milkdown/ctx": "7.28.0",
+    "@milkdown/plugin-history": "7.28.0",
+    "@milkdown/preset-commonmark": "7.28.0",
+    "@milkdown/preset-gfm": "7.28.0",
+    "@milkdown/prose": "7.28.0",
+    "@milkdown/utils": "7.28.0",
     "re2js": "^2.13.1"
   }
 }
