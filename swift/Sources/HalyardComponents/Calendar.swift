@@ -172,11 +172,9 @@ struct MonthGrid: View {
 struct DayCell: View {
     #if os(iOS)
     @Environment(\.verticalSizeClass) private var verticalSizeClass
-    private var minimumHeight: CGFloat { verticalSizeClass == .compact ? 24 : 84 }
-    private var cellPadding: CGFloat { verticalSizeClass == .compact ? 1 : 3 }
+    private var compact: Bool { verticalSizeClass == .compact }
     #else
-    private let minimumHeight: CGFloat = 84
-    private let cellPadding: CGFloat = 3
+    private let compact = false
     #endif
     @Environment(\.halyardAccent) private var accent
     let item: LensItem<Components.CalendarV1>
@@ -187,14 +185,17 @@ struct DayCell: View {
     @State private var targeted = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            number
-            ForEach(Array(events.prefix(4))) { e in EventChip(item: item, event: e, compact: true).reviewTarget(e.id) }
-            if events.count > 4 { Text(verbatim: "+\(events.count - 4)").font(.caption2).foregroundStyle(.secondary) }
-            Spacer(minLength: 0)
+        let layout = compact ? AnyLayout(HStackLayout(alignment: .top, spacing: 2))
+                             : AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
+        layout {
+            number.fixedSize()
+            VStack(alignment: .leading, spacing: 2) {
+                ForEach(Array(events.prefix(4))) { e in EventChip(item: item, event: e, compact: true).reviewTarget(e.id) }
+                if events.count > 4 { Text(verbatim: "+\(events.count - 4)").font(.caption2).foregroundStyle(.secondary) }
+            }
         }
-        .padding(cellPadding)
-        .frame(maxWidth: .infinity, minHeight: minimumHeight, maxHeight: .infinity, alignment: .topLeading)
+        .padding(compact ? 1 : 3)
+        .frame(maxWidth: .infinity, minHeight: compact ? 24 : 84, maxHeight: .infinity, alignment: .topLeading)
         .background(fill)
         .dropDestination(for: String.self) { ids, _ in
             guard let id = (ids.first.map { ID($0) }) else { return false }
