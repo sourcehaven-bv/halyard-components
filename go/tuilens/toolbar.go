@@ -1,6 +1,7 @@
 package tuilens
 
 import (
+	"github.com/sourcehaven-bv/halyard-components/go/vocab"
 	halyard "github.com/sourcehaven-bv/halyard/go"
 	"github.com/sourcehaven-bv/halyard/go/domain/action"
 	"github.com/sourcehaven-bv/halyard/go/domain/baseline"
@@ -54,4 +55,37 @@ func toolbarForm(p *halyard.Page) string {
 		return id
 	}
 	return ""
+}
+
+// The host opens the first query with /. Planning pages can also
+// offer a second query (e.g. sources or scale), reached through F2.
+// Leave unsupported pages to the outline so every input stays reachable.
+type planForm struct{ id, label string }
+
+func planningForms(p *halyard.Page) []planForm {
+	if p.Lens != vocab.TypeCalendarV1 && p.Lens != vocab.TypeTimelineV1 {
+		return nil
+	}
+	res, err := action.NewResolver(p)
+	if err != nil {
+		return nil
+	}
+	var forms []planForm
+	for _, m := range p.Markup {
+		acts := res.FormActions(m.ID)
+		if len(acts) == 0 {
+			continue
+		}
+		if m.Parent != "" || len(forms) >= 2 || len(acts) != 1 || !action.IsQueryForm(acts[0]) {
+			return nil
+		}
+		for _, b := range res.FormInputs(m.ID) {
+			in, _, _ := baseline.DecodeInputV1(b.Props)
+			if !toolbarInputs[in.Input] {
+				return nil
+			}
+		}
+		forms = append(forms, planForm{m.ID, acts[0].Label})
+	}
+	return forms
 }

@@ -2,6 +2,7 @@ package tuilens
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 	"time"
 
@@ -14,8 +15,7 @@ import (
 // calendar draws calendar@1 (vocabulary 11.2): a month grid, a week of
 // day columns, or a day list, for the period the server built. The client
 // builds no calendar paths: the period controls are a page form and page
-// actions. A page with a form has input blocks, so the core TUI draws it as
-// the outline (core 6.5). Arrows move through the events.
+// actions. Arrows move through the events, including days with overflow.
 type calendar struct {
 	base
 	// selLine is the selected event's line in the last View, or -1.
@@ -105,8 +105,15 @@ func (c *calendar) SetPage(p *tui.LensPage) {
 			}
 			e.to = maxTime(e.to, e.from)
 		}
-		idx := len(c.events)
 		c.events = append(c.events, e)
+	}
+	slices.SortStableFunc(c.events, func(a, b event) int {
+		if d := a.from.Compare(b.from); d != 0 {
+			return d
+		}
+		return strings.Compare(a.clock, b.clock)
+	})
+	for idx, e := range c.events {
 		// Bounded: a bar adds at most 62 days of entries.
 		lo, hi := c.period()
 		for d := maxTime(e.from, lo); !d.After(e.to) && !d.After(hi); d = d.AddDate(0, 0, 1) {
@@ -199,16 +206,28 @@ func (c *calendar) View(width, height int, st tui.LensState) string {
 
 func (c *calendar) draw(width, height int, st tui.LensState) string {
 	c.selLine = -1
-	out := []string{stBold.Render(c.title()) + stDim.Render(fmt.Sprintf("  %d events · arrows move", len(c.events)))}
-	switch c.view {
-	case vocab.CalendarV1ViewDay:
+	summary := say("No events.")
+	if len(c.events) == 1 {
+		summary = say("1 event")
+	} else if len(c.events) > 1 {
+		summary = fmt.Sprintf(say("%d events"), len(c.events))
+	}
+	if width >= 55 && c.Selected() != "" && c.view != vocab.CalendarV1ViewDay {
+		summary += "  ·  " + c.events[c.sel].label
+	}
+	out := []string{cut(stBold.Render(c.title())+stDim.Render("  "+summary), width)}
+	if c.view == vocab.CalendarV1ViewDay {
 		out = append(out, c.dayList(width, height-1, st)...)
-	case vocab.CalendarV1ViewWeek:
-		out = append(out, c.grid(width, height-1, 1, st)...)
-	default:
+	} else {
 		from, to := c.period()
-		weeks := int(to.Sub(from).Hours()/24+1) / 7
-		out = append(out, c.grid(width, height-1, max(1, weeks), st)...)
+		weeks := max(1, int(to.Sub(from).Hours()/24+1)/7)
+		// A readable day needs a date and an event. In a split pane or
+		// short window switch to an agenda rather than cutting off days.
+		if width < 55 || height < 2+weeks*2 {
+			out = append(out, c.agenda(width, height-1, st)...)
+		} else {
+			out = append(out, c.grid(width, height-1, weeks, st)...)
+		}
 	}
 	if c.selLine >= height {
 		c.selLine = -1
@@ -219,6 +238,9 @@ func (c *calendar) draw(width, height int, st tui.LensState) string {
 func (c *calendar) eventText(i int, w int, st tui.LensState) string {
 	e := c.events[i]
 	s := mark(e.color, e.tone) + " "
+	if i == c.sel && s == "  " {
+		s = tui.Styles.Marker.Render("▌ ")
+	}
 	if st.Marked[e.id] {
 		s = stMarked.Render("◆") + " "
 	}
@@ -227,6 +249,22 @@ func (c *calendar) eventText(i int, w int, st tui.LensState) string {
 	}
 	s += e.label
 	return highlight(cut(s, w), i == c.sel, w)
+}
+
+func (c *calendar) agenda(width, height int, st tui.LensState) []string {
+	if len(c.events) == 0 {
+		return nil
+	}
+	var lines []string
+	top := window(0, c.sel, len(c.events), max(1, height))
+	for i := top; i < min(len(c.events), top+height); i++ {
+		lead := "  "
+		if i == c.sel {
+			c.selLine = 1 + len(lines)
+		}
+		lines = append(lines, lead+stDim.Render(c.events[i].from.Format("Mon 02 Jan"))+"  "+c.eventText(i, max(1, width-14), st))
+	}
+	return lines
 }
 
 // grid draws weeks of seven day columns.
@@ -239,7 +277,11 @@ func (c *calendar) grid(width, height, weeks int, st tui.LensState) []string {
 		names = append(names, fit(from.AddDate(0, 0, d).Format("Mon"), cw))
 	}
 	out = append(out, stDim.Render(strings.Join(names, " ")))
-	cellH := max(2, (height-1)/weeks)
+	rules := height >= weeks*3
+	cellH := (height - 1) / weeks
+	if rules {
+		cellH = height/weeks - 1
+	}
 	now := today()
 	for w := range weeks {
 		cols := make([][]string, 7)
@@ -257,17 +299,24 @@ func (c *calendar) grid(width, height, weeks int, st tui.LensState) []string {
 			lines := []string{num}
 			evs := c.byDay[dd]
 			room := cellH - 1
-			for j, i := range evs {
-				if j == room-1 && len(evs) > room {
-					lines = append(lines, stDim.Render(fmt.Sprintf("+%d more", len(evs)-j)))
-					break
-				}
+			visible := evs
+			overflow := len(evs) > room
+			if overflow {
+				// Keep the selected event visible even on a busy day.
+				count := max(1, room-1)
+				start := max(0, indexOf(evs, c.sel)-count+1)
+				visible = evs[start : start+count]
+			}
+			for _, i := range visible {
 				if i == c.sel && c.selLine < 0 {
 					// 1 for the title line above the grid; a multi-day
 					// event counts where it is first drawn.
 					c.selLine = 1 + len(out) + len(lines)
 				}
 				lines = append(lines, c.eventText(i, cw, st))
+			}
+			if overflow && room > 1 {
+				lines = append(lines, stDim.Render(fmt.Sprintf("+%d more", len(evs)-len(visible))))
 			}
 			cols[d] = lines
 		}
@@ -282,7 +331,9 @@ func (c *calendar) grid(width, height, weeks int, st tui.LensState) []string {
 			}
 			out = append(out, strings.Join(parts, stDim.Render("│")))
 		}
-		out = append(out, stDim.Render(strings.Repeat("─", min(width, 7*cw+6))))
+		if rules && w < weeks-1 {
+			out = append(out, stDim.Render(strings.Repeat("─", min(width, 7*cw+6))))
+		}
 		if len(out) >= height {
 			break
 		}
@@ -295,7 +346,7 @@ func (c *calendar) dayList(width, height int, st tui.LensState) []string {
 	var out []string
 	evs := c.byDay[c.anchor]
 	if len(evs) == 0 {
-		return []string{stDim.Render("  No events.")}
+		return nil
 	}
 	top := window(0, max(0, indexOf(evs, c.sel)), len(evs), height)
 	for _, i := range evs[top:] {

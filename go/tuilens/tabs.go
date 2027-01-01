@@ -17,14 +17,15 @@ import (
 // it draws a tab bar and gives the inner lens a page of the open tab's
 // children only. < and > switch tabs. Other pages pass through.
 type tabbed struct {
-	env    tui.LensEnv
-	text   bool // draws the page's lead and footer (vocabulary 15)
-	inner  tui.LensView
-	lead   []*halyard.Block
-	tabs   []*halyard.Markup
-	open   string // the user's choice
-	active string
-	full   *tui.LensPage
+	env       tui.LensEnv
+	text      bool // draws the page's lead and footer (vocabulary 15)
+	inner     tui.LensView
+	lead      []*halyard.Block
+	tabs      []*halyard.Markup
+	open      string // the user's choice
+	active    string
+	full      *tui.LensPage
+	secondary planForm
 	// above is the lines drawn above the inner lens in the last View.
 	above int
 }
@@ -80,7 +81,17 @@ func (t *tabbed) SetPage(p *tui.LensPage) {
 			p = rest
 		}
 	}
-	if id := toolbarForm(p.Page); id != "" {
+	t.secondary = planForm{}
+	if forms := planningForms(p.Page); len(forms) > 0 {
+		for _, form := range forms {
+			if rest, err := withoutForm(p, form.id); err == nil {
+				p = rest
+			}
+		}
+		if len(forms) > 1 {
+			t.secondary = forms[1]
+		}
+	} else if id := toolbarForm(p.Page); id != "" {
 		if rest, err := withoutForm(p, id); err == nil {
 			p = rest
 		}
@@ -209,6 +220,9 @@ func (t *tabbed) tabView(width, height int, st tui.LensState) string {
 }
 
 func (t *tabbed) Key(k string) (bool, tea.Cmd) {
+	if k == "f2" && t.secondary.id != "" && t.env.EditForm != nil {
+		return true, t.env.EditForm(t.secondary.id)
+	}
 	if t.tabs != nil && (k == "<" || k == ">") {
 		cur := 0
 		for i, m := range t.tabs {

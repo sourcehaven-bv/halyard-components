@@ -207,7 +207,7 @@ func (v *listLens) View(width, height int, st tui.LensState) string {
 func (v *listLens) view(width, height int, st tui.LensState) string {
 	v.height = height
 	var lines []string
-	if v.head != nil {
+	if v.head != nil && len(v.l.items) > 0 {
 		lines = v.head(width)
 	}
 	v.l.selCount = 0
@@ -215,7 +215,10 @@ func (v *listLens) view(width, height int, st tui.LensState) string {
 	lines = append(lines, v.l.view(width, height-len(lines), st.Marked)...)
 	v.selFirst, v.selCount = head+v.l.selFirst, v.l.selCount
 	if len(v.l.items) == 0 {
-		lines = append(lines, stDim.Render("  Nothing here yet."))
+		footer, _ := v.p.Page.Props["footer"].(string)
+		if strings.TrimSpace(footer) == "" || height < 6 {
+			lines = append(lines, stDim.Render("  "+say("Nothing here yet.")))
+		}
 	}
 	return joinLines(lines, height)
 }

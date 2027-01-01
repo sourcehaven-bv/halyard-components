@@ -20,13 +20,15 @@ var keyLabels = map[string]string{
 	"fold":     "in-/uitklappen",
 	"switch":   "wisselen",
 	"zoom":     "zoomen",
-	"period":   "periode",
-	"back":     "terug",
-	"next":     "volgende",
-	"previous": "vorige",
-	"changes":  "wijzigingen",
-	"contents": "inhoud",
-	"flip":     "omdraaien",
+	"1 event":  "1 afspraak", "%d events": "%d afspraken", "No events.": "Geen afspraken.",
+	"Nothing here yet.": "Nog niets hier.",
+	"period":            "periode",
+	"back":              "terug",
+	"next":              "volgende",
+	"previous":          "vorige",
+	"changes":           "wijzigingen",
+	"contents":          "inhoud",
+	"flip":              "omdraaien",
 
 	"Front":                "Voorkant",
 	"Back":                 "Achterkant",
@@ -128,6 +130,9 @@ func (v *menuLens) Keys() []tui.KeyHint {
 }
 
 func (t *timeline) Keys() []tui.KeyHint {
+	if t.from.IsZero() {
+		return t.listLens.Keys()
+	}
 	return append([]tui.KeyHint{
 		hint("period", "[", "]"),
 		hint("zoom", "+", "-"),
@@ -137,6 +142,9 @@ func (t *timeline) Keys() []tui.KeyHint {
 
 func (t *tabbed) Keys() []tui.KeyHint {
 	var out []tui.KeyHint
+	if t.secondary.id != "" {
+		out = append(out, tui.KeyHint{Keys: []string{"f2"}, Label: t.secondary.label})
+	}
 	if t.tabs != nil {
 		out = append(out, hint("tab", "<", ">"))
 	}

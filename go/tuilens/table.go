@@ -84,6 +84,9 @@ func (t *table) rows() []item {
 				t.measure(blk)
 			}
 			items = append(items, item{id: blk.ID, selectable: true, draw: func(w int, sel, marked bool) []string {
+				if t.stacked(w) {
+					return t.compactRow(blk, w, sel, marked)
+				}
 				return []string{t.line(blk, w, marked, t.p.Problems[blk.ID], sel, t.cells.on(blk.ID))}
 			}})
 		}
@@ -158,8 +161,7 @@ func (g *grid) measure(blk *halyard.Block) {
 	}
 }
 
-// layout fits the title and the columns into width. The title shrinks
-// first, to no less than 16 cells.
+// layout fits the name and columns into the available cells.
 func (g *grid) layout(width int) []int {
 	ws := make([]int, len(g.widths))
 	total := 0
@@ -170,9 +172,9 @@ func (g *grid) layout(width int) []int {
 		ws[i] = max(3, w)
 		total += ws[i] + 2
 	}
-	avail := width - 4
+	avail := width - 2 // four leading cells, no gap after the last column
 	for total > avail {
-		// Shrink the widest column.
+		// Preserve the row name until other columns have shared the pressure.
 		wi := 0
 		if ws[0] <= 16 {
 			for i := range ws {
@@ -205,7 +207,72 @@ func (g *grid) headings(width int) string {
 }
 
 func (t *table) heading(width int) []string {
-	return []string{"    " + t.headings(width), stDim.Render(strings.Repeat("─", width))}
+	if t.stacked(width) {
+		return nil
+	}
+	head := t.headings(width)
+	if strings.TrimSpace(ansi.Strip(head)) == "" {
+		return nil
+	}
+	return []string{"    " + head, stDim.Render(strings.Repeat("─", width))}
+}
+
+// A narrow terminal can fit the name or the values, but often not
+// both. Keep columns in order and label each value on its own row.
+func (t *table) stacked(width int) bool {
+	if width >= 60 || len(t.cols) == 0 {
+		return false
+	}
+	needed := 4 + t.widths[0]
+	for _, w := range t.widths[1:] {
+		needed += 2 + w
+	}
+	return needed > width
+}
+
+func (t *table) compactRow(b *halyard.Block, w int, sel, marked bool) []string {
+	lead := "  "
+	switch {
+	case t.p.Problems[b.ID]:
+		lead = tui.Styles.Problem.Render("⚠ ")
+	case marked:
+		lead = stMarked.Render("◆ ")
+	case sel:
+		lead = tui.Styles.Marker.Render("▌ ")
+	}
+	key, tone := rowKey(b)
+	title := itemName(b)
+	if key != "" {
+		title += "  " + stKey.Render(key)
+	}
+	lines := []string{highlight(cut(lead+toneDot(tone)+" "+title, w), sel, w)}
+	fs := rowFields(b)
+	var lk look
+	if b.Type == vocab.TypeRecordV1 {
+		p, _, _ := vocab.DecodeRecordV1(b.Props)
+		lk = recordLook(b, p)
+	}
+	for i, c := range t.cols {
+		cursor := sel && t.cells.on(b.ID) == i
+		prefix := "    "
+		if cursor {
+			prefix = "  › "
+		}
+		label := one(c.Label)
+		if label == "" {
+			label = one(c.Field)
+		}
+		prefix += stDim.Render(cut(label, max(3, w/2)) + ": ")
+		value, show := t.shown(b.ID, c.Field)
+		if !show {
+			if fieldValue(fs, c.Field) == "" && t.cellEdit(b.ID, c.Field) == nil && !cursor {
+				continue
+			}
+			value = lk.cell(fs, c.Field, max(1, w-lipgloss.Width(prefix)), false)
+		}
+		lines = append(lines, highlight(cut(prefix+value, w), cursor, w))
+	}
+	return lines
 }
 
 // line draws row b in width. cursor is the column of the cell cursor,
@@ -239,6 +306,9 @@ func (g *grid) line(b *halyard.Block, width int, marked, problem, sel bool, curs
 		parts = append(parts, fit(lk.cell(fs, c.Field, w, c.Align == "end" || c.Align == "right"), w))
 	}
 	lead := "  "
+	if sel {
+		lead = tui.Styles.Marker.Render("▌ ")
+	}
 	if marked {
 		lead = stMarked.Render("◆ ")
 	}
