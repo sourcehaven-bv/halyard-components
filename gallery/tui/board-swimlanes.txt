@@ -4,7 +4,7 @@
 │                                  ││ ▸ High (2)                                                                                           │
 │  WORK                            ││ Ready (1)                       │Doing (0)                       │Done (1)                           │
 │   ▣ Inbox                      3 ││ ────────────────────────────────│────────────────────────────────│────────────────────────────────   │
-│   ★ Next action                  ││   T-1                           │  (empty)                       │✓ T-3                              │
+│   ★ Next action                  ││ ▌ T-1                           │  (empty)                       │✓ T-3                              │
 │   # Bugs                     ▲ 5 ││  Fix login                      │                                │ Ship v1                           │
 │ ▎ ▥ Board                        ││                                 │                                │                                   │
 │   ═ Gantt                        ││ ▸ Low (1)                                                                                            │

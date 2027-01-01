@@ -127,7 +127,7 @@ func (t *timeline) rows() []item {
 				if marked {
 					label = strings.Repeat(" ", depth) + stMarked.Render("◆")
 				} else if toneIcon(tone) != "" {
-					label = strings.Repeat(" ", depth) + toneDot(tone)
+					label = strings.Repeat(" ", depth) + toneDot(tone) + " "
 				}
 				label += itemName(blk)
 				if key != "" && lipgloss.Width(label)+lipgloss.Width(one(key))+3 <= labelW {

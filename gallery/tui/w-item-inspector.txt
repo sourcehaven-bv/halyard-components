@@ -3,7 +3,7 @@
 │  (AD) Ann de Vries · (BK) Bas K… ││ ──────────────────────────────────────────────────────────────────────────────────────────────────── │
 │                                  ││                          Status         Assignee      Due                                            │
 │  WORK                            ││ ──────────────────────────────────────────────────────────────────────────────────────────────────── │
-│   ▣ Inbox                      3 ││     TKT-12 Fix login      In progress   Bas Kok       Dec 10, 2026                                   │
+│   ▣ Inbox                      3 ││ ▌   TKT-12 Fix login      In progress   Bas Kok       Dec 10, 2026                                   │
 │   ★ Next action                  ││     TKT-14 Rate limiter   Ready         Ann de Vries  Dec 14, 2026                                   │
 │   # Bugs                     ▲ 5 ││                                                                                                      │
 │   ▥ Board                        ││                                                                                                      │

@@ -4,7 +4,7 @@
 │                                  ││ Showing open work of the platform team.                                                              │
 │  WORK                            ││ Ready (14)                                                                                           │
 │   ▣ Inbox                      3 ││ ──────────────────────────────────────────────────────────────────────────────────────────────────── │
-│   ★ Next action                  ││   TKT-12                                                                                             │
+│   ★ Next action                  ││ ▌ TKT-12                                                                                             │
 │   # Bugs                     ▲ 5 ││  Fix login                                                                                           │
 │   ▥ Board                        ││                                                                                                      │
 │   ═ Gantt                        ││   TKT-14                                                                                             │

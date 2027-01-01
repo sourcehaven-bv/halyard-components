@@ -3,7 +3,7 @@
 │ ▎   Board                        ││ ──────────────────────────────────────────────────────────────────────────────────────────────────── │
 │     Board by priority            ││ Backlog (30)            │Ready (10)              │Planning (2)            │! Blocked (0)             │
 │     Board, 5 per lane            ││ ────────────────────────│────────────────────────│────────────────────────│────────────────────────  │
-│     Timeline                     ││ ◷ TKT-0HLG9H            │◷ TKT-0K5YH             │◷ TKT-2NO1LXC           │  (empty)                 │
+│     Timeline                     ││ ▌ TKT-0HLG9H            │◷ TKT-0K5YH             │◷ TKT-2NO1LXC           │  (empty)                 │
 │     Table                        ││  count_related() predic…│ Add documents: block +…│ halyard test: stub and…│                          │
 │                                  ││  enhancement · low · l  │ test · low · m         │ enhancement · low · s  │                          │
 │                                  ││ ◷ TKT-0IGI4V            │◷ TKT-00SFFP            │◷ TKT-6GRZHXD           │                          │

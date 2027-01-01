@@ -4,7 +4,7 @@
 │                                  ││ Ready (2)                       │◐ Doing (1)                     │✓ Done (1)                         │
 │  WORK                            ││ 8 h                             │3 h                             │5 h                                │
 │   ▣ Inbox                      3 ││ ────────────────────────────────│────────────────────────────────│────────────────────────────────   │
-│   ★ Next action                  ││   TKT-12                        │◐ TKT-15                        │✓ TKT-9                            │
+│   ★ Next action                  ││ ▌ TKT-12                        │◐ TKT-15                        │✓ TKT-9                            │
 │   # Bugs                     ▲ 5 ││  Fix login                      │ Audit log                      │ Session store                     │
 │   ▥ Board                        ││   High                          │                                │                                   │
 │   ═ Gantt                        ││   TKT-14                        │                                │                                   │

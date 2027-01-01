@@ -3,7 +3,7 @@
 │  (AD) Ann de Vries · (BK) Bas K… ││ ──────────────────────────────────────────────────────────────────────────────────────────────────── │
 │                                  ││                          Priority  Type                                                              │
 │  WORK                            ││ ──────────────────────────────────────────────────────────────────────────────────────────────────── │
-│   ▣ Inbox                      3 ││     TKT-12 Fix login      High      Bug                                                              │
+│   ▣ Inbox                      3 ││ ▌   TKT-12 Fix login      High      Bug                                                              │
 │   ★ Next action                  ││     TKT-14 Rate limiter   Medium    Feature                                                          │
 │   # Bugs                     ▲ 5 ││     TKT-15 Audit log      Low       Chore                                                            │
 │   ▥ Board                        ││                                                                                                      │

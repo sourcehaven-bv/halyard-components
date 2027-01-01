@@ -3,7 +3,7 @@
 │  (AD) Ann de Vries · (BK) Bas K… ││ ──────────────────────────────────────────────────────────────────────────────────────────────────── │
 │                                  ││                          Billable  Blocker                                                           │
 │  WORK                            ││ ──────────────────────────────────────────────────────────────────────────────────────────────────── │
-│   ▣ Inbox                      3 ││     TKT-12 Fix login     Yes       No                                                                │
+│   ▣ Inbox                      3 ││ ▌   TKT-12 Fix login     Yes       No                                                                │
 │   ★ Next action                  ││     TKT-14 Rate limiter  No        Yes                                                               │
 │   # Bugs                     ▲ 5 ││                                                                                                      │
 │   ▥ Board                        ││                                                                                                      │

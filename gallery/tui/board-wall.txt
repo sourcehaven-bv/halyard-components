@@ -4,7 +4,7 @@
 │                                  ││ ▾ Doing (2)                                      │▸ ✓ Done (31)                                      │
 │  WORK                            ││ 11 points                                        │96 points                                          │
 │   ▣ Inbox                      3 ││ ─────────────────────────────────────────────────│─────────────────────────────────────────────────  │
-│   ★ Next action                  ││ ▲ TKT-12                                         │  collapsed                                        │
+│   ★ Next action                  ││ ▌ TKT-12                                         │  collapsed                                        │
 │   # Bugs                     ▲ 5 ││  Fix login                                       │                                                   │
 │ ▎ ▥ Board                        ││  bug · 3                                         │                                                   │
 │   ═ Gantt                        ││ ◐ TKT-3                                          │                                                   │
