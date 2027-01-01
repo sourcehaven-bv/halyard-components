@@ -95,6 +95,41 @@ func (t *table) rows() []item {
 	return items
 }
 
+// A record may carry the state of a single leading control. Keep its
+// marker distinct from the table's bulk-selection diamond and cursor.
+// The state is explicit, never inferred from field names or values.
+func rowMarker(b *halyard.Block, tone string) string {
+	checked, ok := b.Props["checked"].(bool)
+	if !ok {
+		return toneDot(tone)
+	}
+	style, _ := b.Props["rowControl"].(string)
+	var off, on string
+	switch style {
+	case "completion":
+		off, on = "○", "✓"
+		if tone == vocab.ToneActive {
+			off = "◐"
+		}
+	case "checkbox":
+		off, on = "□", "☑"
+	case "favourite":
+		off, on = "☆", "★"
+	case "pin":
+		off, on = "▽", "▼"
+	case "flag":
+		off, on = "⚐", "⚑"
+	case "switch":
+		off, on = "○", "●"
+	default:
+		return toneDot(tone)
+	}
+	if checked {
+		return toneStyle(tone, true).Render(on)
+	}
+	return toneColor(tone).Render(off)
+}
+
 // rowKey returns the key and tone of a record@1 block.
 func rowKey(b *halyard.Block) (key, tone string) {
 	if b.Type == vocab.TypeRecordV1 {
@@ -245,7 +280,7 @@ func (t *table) compactRow(b *halyard.Block, w int, sel, marked bool) []string {
 	if key != "" {
 		title += "  " + stKey.Render(key)
 	}
-	lines := []string{highlight(cut(lead+toneDot(tone)+" "+title, w), sel, w)}
+	lines := []string{highlight(cut(lead+rowMarker(b, tone)+" "+title, w), sel, w)}
 	fs := rowFields(b)
 	var lk look
 	if b.Type == vocab.TypeRecordV1 {
@@ -315,7 +350,7 @@ func (g *grid) line(b *halyard.Block, width int, marked, problem, sel bool, curs
 	if problem {
 		lead = tui.Styles.Problem.Render("⚠ ")
 	}
-	lead += toneDot(tone) + " "
+	lead += rowMarker(b, tone) + " "
 	if sel && cursor >= 0 && cursor < len(g.cols) {
 		// The cursor cell stands between brackets in the column gaps, not reversed.
 		k := 1
