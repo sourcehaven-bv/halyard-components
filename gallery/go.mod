@@ -14,7 +14,7 @@ require (
 	charm.land/bubbletea/v2 v2.4.1
 	github.com/charmbracelet/colorprofile v0.4.3
 	github.com/charmbracelet/ultraviolet v0.0.0-20261204153200-39a299002c94
-	github.com/charmbracelet/x/ansi v0.12.2
+	github.com/charmbracelet/x/ansi v0.12.3
 	github.com/charmbracelet/x/vt v0.1.2
 	github.com/sourcehaven-bv/halyard-components/go v0.0.0
 	github.com/sourcehaven-bv/halyard-components/go/tuilens v0.0.0
