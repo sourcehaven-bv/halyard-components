@@ -1609,3 +1609,51 @@ a.hyc-rhythm-moment:hover::after { background: var(--hy-theme-color-text); }
 /* The change from one page to another: the document fades, and an item both pages show moves. */
 .hy-turning::view-transition-old(root), .hy-turning::view-transition-new(root) { animation-duration: var(--hy-turn, 200ms); }
 .hy-turning::view-transition-group(*) { animation-duration: var(--hy-turn-move, 300ms); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }
+
+.hyc-row-toggle {
+  background: transparent;
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+  border: none;
+  padding: 0;
+  width: 1.65rem;
+  height: 1.65rem;
+  color: var(--hy-theme-color-text-muted);
+  vertical-align: middle;
+  &[aria-pressed=true] { color: var(--hy-theme-color-accent); }
+  &[aria-pressed=true] svg { fill: currentColor; }
+  &[role=checkbox] {
+    border: 1.5px solid currentColor;
+    border-radius: .28rem;
+    width: 1.2rem;
+    height: 1.2rem;
+    &[aria-checked=true] { background: var(--hy-theme-color-accent); color: var(--hy-theme-color-bg); }
+  }
+  &[data-kind=completion] {
+    border-radius: 50%;
+    &[aria-checked=true] { background: var(--hy-theme-color-success-fg); }
+    &[aria-checked=false][data-active] { color: var(--hy-theme-color-accent); background: radial-gradient(currentColor 37%, transparent 42%); }
+  }
+  &[role=switch] {
+    border-radius: 1rem;
+    width: 2rem;
+    height: 1.2rem;
+    background: currentColor;
+    justify-items: start;
+    &::before { content: ""; width: .9rem; height: .9rem; margin-inline: .15rem; border-radius: 50%; background: var(--hy-theme-color-bg); }
+    &[aria-checked=true] { color: var(--hy-theme-color-accent); justify-items: end; }
+  }
+  &:disabled { cursor: default; opacity: .7; }
+}
+.hyc-row-pill {
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 550;
+  padding: .3rem .55rem;
+  border-radius: 1rem;
+  border: none;
+  color: var(--hy-theme-color-text);
+  background: color-mix(in srgb, var(--hy-theme-color-accent) 11%, var(--hy-theme-color-bg));
+  max-width: 10rem;
+}

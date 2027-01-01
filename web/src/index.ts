@@ -36,3 +36,4 @@ export { phaseNavigation } from "./blocks";
 export { directedDiagram, diagramLayout } from "./diagram";
 export { sortingBoard } from "./workshop";
 export { qrCode } from "./qr";
+export { rowToggle, rowChoicePill, type RowControlStyle } from "./row-control";
