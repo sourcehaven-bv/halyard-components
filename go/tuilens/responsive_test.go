@@ -33,7 +33,7 @@ func TestResponsiveCalendar(t *testing.T) {
 func TestPlanningSecondQuery(t *testing.T) {
 	p := fixtureNamed(t, "calendar.json")
 	m := p.Markup[0]
-	m.ID, m.Start, m.End, m.Label = "form:date", m.End, m.End, "Date"
+	m.ID, m.Start, m.Label = "form:date", m.End, "Date"
 	p.Markup[0].End = p.Markup[0].Start
 	p.Markup = append(p.Markup, m)
 	a := p.Actions[0]
