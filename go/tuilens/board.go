@@ -542,6 +542,9 @@ func (b *board) card(c *halyard.Block, w int, st tui.LensState) []string {
 		fields = fieldsLine(rowFields(c), false, look{})
 	}
 	l1 := toneDot(tone)
+	if k.selected {
+		l1 = tui.Styles.Marker.Render("▌")
+	}
 	if k.marked {
 		l1 = stMarked.Render("◆")
 	}

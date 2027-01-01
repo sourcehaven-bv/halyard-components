@@ -107,14 +107,21 @@ func Register(r *tui.Renderers, opts ...Option) {
 	tui.LensForms(r, vocab.TypeBoardV1, func(p *halyard.Page) []string {
 		return boardForms(p)
 	})
-	for _, name := range []string{vocab.TypeTableV1, vocab.TypeTimelineV1} {
+	for _, name := range []string{vocab.TypeCalendarV1, vocab.TypeTimelineV1} {
 		tui.LensForms(r, name, func(p *halyard.Page) []string {
-			if id := toolbarForm(p); id != "" {
-				return []string{id}
+			var ids []string
+			for _, f := range planningForms(p) {
+				ids = append(ids, f.id)
 			}
-			return nil
+			return ids
 		})
 	}
+	tui.LensForms(r, vocab.TypeTableV1, func(p *halyard.Page) []string {
+		if id := toolbarForm(p); id != "" {
+			return []string{id}
+		}
+		return nil
+	})
 }
 
 // boardForms are the forms the board claims: its lane forms and its

@@ -7,6 +7,7 @@ import (
 	"time"
 
 	tea "charm.land/bubbletea/v2"
+	"charm.land/lipgloss/v2"
 	"github.com/sourcehaven-bv/halyard/go/client/tui"
 	"github.com/sourcehaven-bv/halyard/go/domain/page"
 
@@ -126,12 +127,13 @@ func (t *timeline) rows() []item {
 				if marked {
 					label = strings.Repeat(" ", depth) + stMarked.Render("◆")
 				} else if toneIcon(tone) != "" {
-					label = strings.Repeat(" ", depth) + toneDot(tone)
+					label = strings.Repeat(" ", depth) + toneDot(tone) + " "
 				}
-				if key != "" {
-					label += stKey.Render(one(key)) + " "
+				label += itemName(blk)
+				if key != "" && lipgloss.Width(label)+lipgloss.Width(one(key))+3 <= labelW {
+					label += "  " + stKey.Render(one(key))
 				}
-				return []string{t.barLine(label+itemName(blk), span, plan, marks, tone, color, w, sel)}
+				return []string{t.barLine(label, span, plan, marks, tone, color, w, sel)}
 			}})
 		}
 	}
@@ -234,6 +236,11 @@ func (t *timeline) barLine0(label string, span, plan *vocab.Span, marks []vocab.
 		b.WriteString(st.Render(string(axis[i:k])))
 		i = k
 	}
+	if sel {
+		label = tui.Styles.Marker.Render("▌") + label
+	} else {
+		label = " " + label
+	}
 	s := fit(label, labelW) + " " + b.String()
 	return highlight(s, sel, width)
 }
@@ -268,6 +275,9 @@ func planNote(span, plan *vocab.Span, marks []vocab.PlacedMarker) string {
 
 // axis draws the month and day ruler over the chart.
 func (t *timeline) axis(width int) []string {
+	if t.from.IsZero() {
+		return nil
+	}
 	n := t.cells(width)
 	key := fmt.Sprint(t.start, t.perCell, width)
 	if key != t.axisKey {
@@ -276,14 +286,21 @@ func (t *timeline) axis(width int) []string {
 	}
 	months := []rune(strings.Repeat(" ", n))
 	days := []rune(strings.Repeat(" ", n))
-	prev := -1
+	prev, next := -1, 0
 	for i := 0; i < n; i++ {
 		d := t.start.AddDate(0, 0, i*t.perCell)
 		if int(d.Month()) != prev {
 			prev = int(d.Month())
-			for j, r := range []rune(d.Format("Jan 2006")) {
-				if i+j < n {
-					months[i+j] = r
+			// Skip a partial first month when the next month starts
+			// inside its label. Never overwrite an earlier label.
+			if i >= next && i+3 <= n {
+				label := d.Format("Jan 2006")
+				if i+len(label) > n {
+					label = d.Format("Jan")
+				}
+				if i != 0 || d.AddDate(0, 0, len(label)*t.perCell).Month() == d.Month() {
+					copy(months[i:], []rune(label))
+					next = i + len(label) + 1
 				}
 			}
 		}
@@ -299,6 +316,9 @@ func (t *timeline) axis(width int) []string {
 }
 
 func (t *timeline) Key(k string) (bool, tea.Cmd) {
+	if t.from.IsZero() {
+		return t.listLens.Key(k)
+	}
 	switch k {
 	case "+", "=":
 		t.perCell = max(1, t.perCell/2)

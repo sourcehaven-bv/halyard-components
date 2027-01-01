@@ -1,13 +1,13 @@
 ╭─ Engineering ────────────────────╮╭──────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │  ◂ Engineering ▸                 ││ Timeline                                                                                             │
 │  (AD) Ann de Vries · (BK) Bas K… ││ ──────────────────────────────────────────────────────────────────────────────────────────────────── │
-│                                  ││ 1d/cell · +/- · [ ]          Dec 2026                       Jan 2027                       Feb 202   │
+│                                  ││ 1d/cell · +/- · [ ]          Dec 2026                       Jan 2027                       Feb       │
 │  WORK                            ││                                    |      |      |      |      |      |      |      |      |         │
-│   ▣ Inbox                      3 ││ ▸ Core                       ━━━━━━━━━━━━━━                                                          │
-│   ★ Next action                  ││  ✓Design                     ███┊                                                                    │
-│   # Bugs                     ▲ 5 ││  ◐Build                         ██▓▓▓▓▓                                                              │
-│   ▥ Board                        ││ ▸ Docs                          ┊   ━━━━━                                                            │
-│   ═ Gantt                        ││   Write guide                   ┊   ▓▓▓▓▓                                                            │
+│   ▣ Inbox                      3 ││ ▌▸ Core                      ━━━━━━━━━━━━━━                                                          │
+│   ★ Next action                  ││   ✓ Design                   ███┊                                                                    │
+│   # Bugs                     ▲ 5 ││   ◐ Build                       ██▓▓▓▓▓                                                              │
+│   ▥ Board                        ││  ▸ Docs                         ┊   ━━━━━                                                            │
+│   ═ Gantt                        ││    Write guide                  ┊   ▓▓▓▓▓                                                            │
 │   ▦ Calendar                     ││                                                                                                      │
 │   ◫ Dashboard                    ││                                                                                                      │
 │                                  ││                                                                                                      │

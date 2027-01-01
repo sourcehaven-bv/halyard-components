@@ -58,18 +58,34 @@ func highlight(s string, selected bool, width int) string {
 	return stSel.Render(ansi.Strip(fit(s, width)))
 }
 
+func selectionSGR(fg, bg string) string {
+	style := lipgloss.NewStyle().Foreground(lipgloss.Color(fg)).Background(lipgloss.Color(bg))
+	return strings.TrimSuffix(style.Render("x"), "x\x1b[m")
+}
+
 // selSGR starts a selected line (stSel); idleSGR replaces it in a pane
-// without the keyboard, so only the focused pane shows the reversed bar
+// without the keyboard, so only the focused pane shows the highlight bar
 // and the selection elsewhere stays in view, underlined.
 var (
-	selSGR  = strings.TrimSuffix(stSel.Render("x"), "x\x1b[m")
-	idleSGR = "\x1b[4m"
+	darkSelection  = selectionSGR("#E4FAF6", "#21434B")
+	lightSelection = selectionSGR("#14394A", "#D6EFEB")
+	selSGR         = strings.TrimSuffix(stSel.Render("x"), "x\x1b[m")
+	idleSGR        = "\x1b[4m"
 )
 
 // idle returns s, a lens view, with its selection drawn as idle when the
 // pane is not focused.
 func idle(s string, focused bool) string {
 	if focused {
+		// Keep reverse video on limited palettes, where the terminal
+		// knows the user's foreground and background colours best.
+		if d := disp(); d.exact() && selSGR != "" {
+			pair := darkSelection
+			if d.Light {
+				pair = lightSelection
+			}
+			return strings.ReplaceAll(s, selSGR, pair)
+		}
 		return s
 	}
 	if selSGR != "" {

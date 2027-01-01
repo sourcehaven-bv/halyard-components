@@ -3,7 +3,7 @@
 │  (AD) Ann de Vries · (BK) Bas K… ││ ──────────────────────────────────────────────────────────────────────────────────────────────────── │
 │                                  ││                  Status    Assignee    Due                                                           │
 │  WORK                            ││ ──────────────────────────────────────────────────────────────────────────────────────────────────── │
-│   ▣ Inbox                      3 ││     R-41 Job 41   Failed   Import bot  Dec 3, 2026                                                   │
+│   ▣ Inbox                      3 ││ ▌   R-41 Job 41   Failed   Import bot  Dec 3, 2026                                                   │
 │   ★ Next action                  ││     R-42 Job 42   Done     Import bot  Dec 3, 2026                                                   │
 │   # Bugs                     ▲ 5 ││ Page 3 of 12                                                                                         │
 │   ▥ Board                        ││                                                                                                      │

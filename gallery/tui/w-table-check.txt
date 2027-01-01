@@ -3,7 +3,7 @@
 │  (AD) Ann de Vries · (BK) Bas K… ││ ──────────────────────────────────────────────────────────────────────────────────────────────────── │
 │                                  ││                      Status  Due                                                                     │
 │  WORK                            ││ ──────────────────────────────────────────────────────────────────────────────────────────────────── │
-│   ▣ Inbox                      3 ││     Send the quote   To do   Today                                                                   │
+│   ▣ Inbox                      3 ││ ▌   Send the quote   To do   Today                                                                   │
 │   ★ Next action                  ││     Call Noor        Done    Today                                                                   │
 │   # Bugs                     ▲ 5 ││     Read only        To do   Friday                                                                  │
 │   ▥ Board                        ││                                                                                                      │
